@@ -1,4 +1,4 @@
-# Folders organization
+# Folders structure
 
 This is the overall framework folder structure:
 
