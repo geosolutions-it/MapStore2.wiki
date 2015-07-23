@@ -24,3 +24,4 @@ Deploy the generated mapstore.war file (in web/target) to your favourite J2EE co
  * [Infrastructure](https://github.com/geosolutions-it/MapStore2/wiki/Infrastrusture-and-general-architecture)
  * [Building and developing](https://github.com/geosolutions-it/MapStore2/wiki/Building-and-developing)
  * [Frontend building tools and configuration](https://github.com/geosolutions-it/MapStore2/wiki/Frontend-building-tools-and-configuration)
+ * [Developing MapStore 2]
