@@ -29,4 +29,9 @@ This is the overall framework folder structure:
     +-- actions    (Flux actions)
     +-- stores     (Flux stores)
     +-- examples   (example applications)
+        +-- viewer
+        |   +-- index.html
+        |   +-- app.jsx
+        |   +-- ...
+        +-- ...
 ```
