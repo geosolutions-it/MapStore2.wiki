@@ -14,4 +14,4 @@ MapStore 2 is based on OpenLayers 3, Leaflet and ReactJS, and is licensed under 
 TBD (put donwload links here)
 
 # Documentation
- * [Developers Guide]
+ * [Developers Guide](https://github.com/geosolutions-it/MapStore2/wiki/Developers-Guide)
