@@ -15,3 +15,4 @@ TBD (put donwload links here)
 
 # Documentation
  * [Developers Guide](https://github.com/geosolutions-it/MapStore2/wiki/Developers-Guide)
+ * [Users Guide] TBD
