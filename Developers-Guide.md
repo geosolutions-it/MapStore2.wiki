@@ -9,6 +9,7 @@ Install NodeJS, if needed, from [here](https://nodejs.org/).
 Start the demo locally:
 
 `npm install`
+
 `npm start`
 
 Install latest Maven, if needed, from [here](https://maven.apache.org/download.cgi) (version 3.1.0 is required).
@@ -21,3 +22,4 @@ Deploy the generated mapstore.war file (in web/target) to your favourite J2EE co
 
 # Developers documentation
  * [Infrastructure](https://github.com/geosolutions-it/MapStore2/wiki/Infrastrusture-and-general-architecture)
+ * [Building and developing]
