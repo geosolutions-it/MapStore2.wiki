@@ -9,7 +9,11 @@ The backend is a suite of web services, developed in Java and deployed into a J2
 
 The frontend is based on the [ReactJS](https://facebook.github.io/react/) library and the [Flux](https://facebook.github.io/flux/) architecture.
 
-It allows plugging different mapping libraries (with **Leaflet** and **OpenLayers 3** as our first implementation targets) abstracting libraries implementation details using ReactJS _web components_ and _event based communication_.
+![Flux infrastructure](https://facebook.github.io/flux/img/flux-simple-f8-diagram-with-client-action-1300w.png)
+
+It allows plugging different mapping libraries (with **Leaflet** and **OpenLayers 3** as our first implementation targets) abstracting libraries implementation details using ReactJS _web components_ and _actions based communication_.
+
+![MapStore 2 - Frontend](https://docs.google.com/drawings/d/1k8Qja6ZFeOpoW3WqbZJvU3f7PvKpL-oTGq0vErQng44/pub?w=480&h=360)
 
 # Backend
 
