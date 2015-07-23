@@ -1,0 +1,59 @@
+Due to the dual nature of the project (Java backend and Javascript frontend) building and developing using the MapStore 2 framework requires two distinct set of tools, [Apache Maven](https://maven.apache.org/) for Java and [NPM](https://www.npmjs.com/) for Javascript.
+
+A basic knowledge of both tools is required.
+
+# Developing and debugging the MapStore 2 framework
+To start developing the MapStore 2 framework you have to:
+ * download developer tools and frontend dependencies locally:
+
+`npm install`
+
+After a while (depending on the network bandwidth) the full set of dependencies and tools will be downloaded to the **node_modules** subfolder.
+
+ * start a development instance of the framework and example applications:
+
+`npm start`
+
+This will start your favourite browser with the MapStore HomePage loaded.
+
+The HomePage contains links to the available demo applications.
+
+## Frontend debugging
+The development instance uses file watching and live reload, so each time a MapStore 2 file is changed, the browser will reload the updated application.
+
+Use your favourite editor / IDE to develop and debug on the browser as needed.
+
+## Backend services debugging
+TBD
+
+## Frontend testing
+To run the MapStore 2 frontend test suite you can use:
+
+`npm test`
+
+You can also have a continuosly running watching test runner, that will execute the complete suite each time a file is changed, launching:
+
+`npm run continuoustest`
+
+# General building and deploying
+Maven is the main tool for building and deploying a complete application. It takes care of:
+ * building the java libraries and webapp(s)
+ * calling NPM as needed to take care of the frontend builds
+ * launching both backend and frontend test suites
+ * creating the final war for deploy into a J2EE container (e.g. Tomcat)
+
+To create the final war, you have several options:
+ * full build, including submodules (e.g. GeoStore)
+
+`./build.sh`
+
+or
+
+`mvn clean install -Pgeostore,extjs,postgres,h2_disk`
+
+ * fast build (will use the last compiled version of submodules)
+
+`mvn clean install`
+
+# Developing and application based on the MapStore 2 framework
+TBD
