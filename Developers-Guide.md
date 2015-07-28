@@ -21,7 +21,7 @@ Build the deployable war:
 Deploy the generated mapstore.war file (in web/target) to your favourite J2EE container (e.g. Tomcat).
 
 # Developers documentation
- * [Infrastructure](https://github.com/geosolutions-it/MapStore2/wiki/Infrastrusture-and-general-architecture)
+ * [Infrastructure](https://github.com/geosolutions-it/MapStore2/wiki/Infrastructure-and-general-architecture)
  * [Building and developing](https://github.com/geosolutions-it/MapStore2/wiki/Building-and-developing)
  * [Frontend building tools and configuration](https://github.com/geosolutions-it/MapStore2/wiki/Frontend-building-tools-and-configuration)
  * [Developing with MapStore 2](https://github.com/geosolutions-it/MapStore2/wiki/Developing-with-MapStore-2)
