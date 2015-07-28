@@ -35,6 +35,10 @@ You can also have a continuosly running watching test runner, that will execute 
 
 `npm run continuoustest`
 
+To run ESLint checks launch:
+
+`npm run lint`
+
 # General building and deploying
 Maven is the main tool for building and deploying a complete application. It takes care of:
  * building the java libraries and webapp(s)
