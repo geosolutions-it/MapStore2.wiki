@@ -14,7 +14,7 @@ After a while (depending on the network bandwidth) the full set of dependencies 
 
 `npm start`
 
-This will start your favourite browser with the MapStore HomePage loaded.
+Then point your preferred browser to [http://localhost:8081](http://localhost:8081).
 
 The HomePage contains links to the available demo applications.
 
