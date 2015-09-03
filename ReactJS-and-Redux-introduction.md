@@ -63,4 +63,17 @@ var MyComponent = React.createClass({
 });
 ```
 
-#Redux
+# Redux
+Redux, and its companion react-redux are used to handle the application state and bind it to ReactJS components.
+
+Redux promotes a unidirectional dataflow (inspired by the Flux architecture) and immutable state transformation using reducers, to achieve predictable and reproducable application behaviour.
+
+A single, global, **Store** is delegated to contain all the application state.
+
+The state can be changed dispatching **Actions** to the store.
+
+Each action produces a new state (the state is never changed, a new state is produced and that is the new application state), through the usage of one or more **reducers**.
+
+**(Smart) Components** can be connected to the store and be notified when the state changes, so that views are automatically updated.
+
+## Reducers
