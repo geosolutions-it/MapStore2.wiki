@@ -6,9 +6,10 @@ This is the overall framework folder structure:
 +-- package.json
 +-- pom.xml
 +-- build.sh
-+-- karma.conf.js
++-- karma.conf.*.js
 +-- tests.webpack.js
 +-- webpack.config.js
++-- prod-webpack.config.js
 +-- .eslintrc
 +-- .editorconfig
 +-- .travis.yml
@@ -26,19 +27,28 @@ This is the overall framework folder structure:
     |        +-- resources   
     +-- client
     |   +-- index.html (demo application home page) 
-        +-- components (ReactJS components)
+        +-- containers (ReactJS High Order Components)
+        +-- components (ReactJS dumb components)
         |   +-- category
         |   |   +-- <component>.jsx (ReactJS component)
         |   |   +-- ...
         |   |   +-- __tests__       (unit tests folder)
         |   |       +-- <component>-test.jsx 
         |   +-- ...
-        +-- actions    (Flux actions)
-        +-- stores     (Flux stores)
+        +-- actions    (Redux actions)
+        +-- reducers   (Redux reducers)
+        +-- stores     (Redux stores)
+        +-- translations (i18n localization files)
+        |  +-- data.en-US
+        |  ...
         +-- examples   (example applications)
              +-- viewer
              |   +-- index.html
              |   +-- app.jsx
+             |   +-- containers (app specific HOC)
+             |   +-- components (app specific dumb components)
+             |   +-- stores     (app specific stores)
+             |   +-- reducers   (app specific reducers)
              |   +-- ...
              +-- ...
 ```
