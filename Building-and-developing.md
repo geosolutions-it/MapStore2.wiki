@@ -23,6 +23,18 @@ The development instance uses file watching and live reload, so each time a MapS
 
 Use your favourite editor / IDE to develop and debug on the browser as needed.
 
+We suggest to use one of the following:
+ * [Atom](https://atom.io/) with the following plugins:
+  * editorconfig
+  * linter
+  * linter-eslint
+  * react
+  * lcovinfo
+ * [Sublime Text Editor](http://www.sublimetext.com/) with the following plugins:
+  * Babel
+  * Babel snippets
+  * Emmet
+
 ## Backend services debugging
 TBD
 
@@ -59,5 +71,5 @@ or
 
 `mvn clean install`
 
-# Developing and application based on the MapStore 2 framework
+# Developing an application based on the MapStore 2 framework
 TBD
