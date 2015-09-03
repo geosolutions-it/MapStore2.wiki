@@ -12,6 +12,8 @@ Start the demo locally:
 
 `npm start`
 
+Then point your preferred browser to [http://localhost:8081](http://localhost:8081).
+
 Install latest Maven, if needed, from [here](https://maven.apache.org/download.cgi) (version 3.1.0 is required).
 
 Build the deployable war:
