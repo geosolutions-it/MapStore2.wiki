@@ -108,3 +108,21 @@ function reducer(state = {title: "CHANGE_ME"}, action) {
     }
 }
 ```
+## Store
+The redux store combines different reducers to produce a global state, with a slice for each used reducer.
+
+```javascript
+var rootReducer = combineReducers({
+   slice1: reducer1,
+   slice2: reducer2
+});
+var initialState = {slice1: {}, slice2: {}};
+
+var store = createStore(rootReducer, initialState);
+```
+
+The Redux store receives actions, through a dispatch method, and creates a new application state, using the configured reducers.
+
+```javascript
+store.dispatch(changeTitle('New title'));
+```
