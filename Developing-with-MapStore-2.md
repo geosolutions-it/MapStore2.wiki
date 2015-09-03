@@ -52,7 +52,7 @@ This is the overall framework folder structure:
              |   +-- ...
              +-- ...
 ```
-# Organizing your application
+# Application Tutorial
 Writing a new MapStore2 based application can be done following these steps:
  * create a new folder for the application, inside the MapStore2 directory tree (e.g. web/client/examples/myapp), and the following folder structure:
 
@@ -232,3 +232,38 @@ module.exports = finalCreateStore(reducers, {});
   }
 }
 ```
+
+* create a **webpack.confi.js** file with build configuration
+
+```javascript
+var path = require("path");
+
+module.exports = {
+    entry: {
+        myapp: path.join(__dirname, "app")
+    },
+    output: {
+      path: path.join(__dirname, "dist"),
+        publicPath: "/dist/",
+        filename: "myapp.js"
+    },
+    resolve: {
+      extensions: ["", ".js", ".jsx"]
+    },
+    module: {
+        loaders: [
+            { test: /\.jsx?$/, loader: "babel-loader" }
+        ]
+    },
+    devtool: 'inline-source-map',
+    debug: true
+};
+```
+
+Now the application is ready, to launch it in development mode, you can use the following command (launch it from the MapStore2 main folder):
+
+```
+./node_modules/.bin/webpack-dev-server --config web/client/examples/myapp/webpack.config.js --progress --colors --port 8081 --content-base web/client/examples/myapp
+```
+
+Then point your preferred browser to the following url: [http://localhost:8081](http://localhost:8081)
