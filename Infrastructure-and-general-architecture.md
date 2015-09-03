@@ -7,7 +7,7 @@ The backend is a suite of web services, developed in Java and deployed into a J2
 
 # Frontend
 
-The frontend is based on the [ReactJS](https://facebook.github.io/react/) library and the [Flux](https://facebook.github.io/flux/) architecture.
+The frontend is based on the [ReactJS](https://facebook.github.io/react/) library and the [Redux](http://rackt.github.io/redux/) architecture, which is a specific implementation of the [Flux](http://facebook.github.io/flux/) architecture.
 
 ![Flux infrastructure](https://facebook.github.io/flux/img/flux-simple-f8-diagram-with-client-action-1300w.png)
 
