@@ -59,6 +59,8 @@ Writing a new MapStore2 based application can be done following these steps:
 ```
 +-- myapp
     +-- index.html
+    +-- config.json
+    +-- webpack.config.js
     +-- app.jsx
     +-- containers
     |   +-- myapp.jsx
@@ -95,7 +97,7 @@ Writing a new MapStore2 based application can be done following these steps:
     </body>
 </html>
 ```
- * create an **app.jsx** ReactJS component for the app
+ * create an **app.jsx** for the main app ReactJS component
 
 ```javascript
 var React = require('react');
@@ -128,4 +130,105 @@ React.render(
     </Provider>,
     document.getElementById('container')
 );
+```
+ * create a **myapp.jsx** component inside the **containers** folder, that will contain the all-in-one [High Order Component](https://medium.com/@dan_abramov/mixins-are-dead-long-live-higher-order-components-94a0d2f9e750) of the application
+
+```javascript
+var React = require('react');
+var connect = require('react-redux').connect;
+var LMap = require('../../../components/leaflet/Map');
+var LLayer = require('../../../components/leaflet/Layer');
+var ConfigUtils = require('../../../utils/ConfigUtils');
+
+var MyApp = React.createClass({
+    propTypes: {
+        // redux store slice with map configuration (bound through connect to store at the end of the file)
+        mapConfig: React.PropTypes.object,
+        // redux store dispatch func
+        dispatch: React.PropTypes.func
+    },
+    renderLayers(layers) {
+        if (layers) {
+            return layers.map(function(layer) {
+                return <LLayer type={layer.type} key={layer.name} options={layer} />;
+            });
+        }
+        return null;
+    },
+    render() {
+        // wait for loaded configuration before rendering
+        if (this.props.mapConfig) {
+            let config = this.props.mapConfig;
+            let center = ConfigUtils.getCenter(config.center, config.projection);
+            return (
+                <LMap id="map" center={center} zoom={config.zoom}>
+                     {this.renderLayers(config.layers)}
+                </LMap>
+            );
+        }
+        return null;
+    }
+});
+
+// include support for OSM and WMS layers
+require('../../../components/leaflet/plugins/OSMLayer');
+require('../../../components/leaflet/plugins/WMSLayer');
+
+// connect Redux store slice with map configuration
+module.exports = connect((state) => {
+    return {
+        mapConfig: state.mapConfig
+    };
+})(MyApp);
+```
+
+ * create a **myappstore.js** store initalizer inside the **stores** folder, that will create the global Redux store for the application, combining the needed reducers and middleware components
+
+```javascript
+var {createStore, combineReducers, applyMiddleware} = require('redux');
+
+var thunkMiddleware = require('redux-thunk');
+var mapConfig = require('../../../reducers/config');
+
+ // reducers
+const reducers = combineReducers({
+    mapConfig
+});
+
+// compose middleware(s) to createStore
+let finalCreateStore = applyMiddleware(thunkMiddleware)(createStore);
+
+// export the store with the given reducers (and middleware applied)
+module.exports = finalCreateStore(reducers, {});
+```
+
+ * create a **config.json** file with basic map configuration
+
+```javascript
+{
+	"map": {
+		"projection": "EPSG:900913",
+		"center": [1250000.000000, 5370000.000000],
+		"zoom":5,
+		"layers": [
+			{
+				"type": "osm",
+				"title": "Open Street Map",
+				"name": "mapnik",
+				"group": "background",
+        "visibility": true
+			},
+      {
+				"type": "wms",
+        "url":"http://demo.geo-solutions.it/geoserver/wms",
+        "visibility": true,
+        "opacity": 0.5,
+				"title": "Weather data",
+				"name": "nurc:Arc_Sample",
+				"group": "Meteo",
+				"format": "image/png"
+			}
+		]
+	}
+}
 ```
