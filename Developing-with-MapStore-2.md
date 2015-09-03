@@ -54,7 +54,17 @@ This is the overall framework folder structure:
 ```
 # Organizing your application
 Writing a new MapStore2 based application can be done following these steps:
- * create a new folder for the application, inside the MapStore2 directory tree (e.g. web/client/examples/myapp)
+ * create a new folder for the application, inside the MapStore2 directory tree (e.g. web/client/examples/myapp), and the following folder structure:
+
+```
++-- myapp
+    +-- index.html
+    +-- app.jsx
+    +-- containers
+    |   +-- myapp.jsx
+    +-- stores
+        +-- myappstore.js
+```
  * create an **index.html** file inside the application folder
 
 ```html
@@ -84,4 +94,38 @@ Writing a new MapStore2 based application can be done following these steps:
         <script src="../../dist/myapp.js"></script>
     </body>
 </html>
+```
+ * create an **app.jsx** ReactJS component for the app
+
+```javascript
+var React = require('react');
+
+var Provider = require('react-redux').Provider;
+
+// include application component
+var MyApp = require('./containers/MyApp');
+var url = require('url');
+
+var loadMapConfig = require('../../actions/config').loadMapConfig;
+var ConfigUtils = require('../../utils/ConfigUtils');
+
+// initializes Redux store
+var store = require('./stores/myappstore');
+
+// reads parameter(s) from the url
+const urlQuery = url.parse(window.location.href, true).query;
+
+// get configuration file url (defaults to config.json on the app folder)
+const { configUrl, legacy } = ConfigUtils.getConfigurationOptions(urlQuery, 'config', 'json');
+
+// dispatch an action to load the configuration from the config.json file
+store.dispatch(loadMapConfig(configUrl, legacy));
+
+// Renders the application, wrapped by the Redux Provider to connect the store to components
+React.render(
+    <Provider store={store}>
+        {() => <MyApp />}
+    </Provider>,
+    document.getElementById('container')
+);
 ```
