@@ -27,7 +27,7 @@ This is the overall framework folder structure:
     |        +-- resources   
     +-- client
     |   +-- index.html (demo application home page) 
-        +-- containers (ReactJS High Order Components)
+        +-- containers (ReactJS smart components)
         +-- components (ReactJS dumb components)
         |   +-- category
         |   |   +-- <component>.jsx (ReactJS component)
@@ -45,7 +45,7 @@ This is the overall framework folder structure:
              +-- viewer
              |   +-- index.html
              |   +-- app.jsx
-             |   +-- containers (app specific HOC)
+             |   +-- containers (app specific smart components)
              |   +-- components (app specific dumb components)
              |   +-- stores     (app specific stores)
              |   +-- reducers   (app specific reducers)
@@ -131,7 +131,7 @@ React.render(
     document.getElementById('container')
 );
 ```
- * create a **myapp.jsx** component inside the **containers** folder, that will contain the all-in-one [High Order Component](https://medium.com/@dan_abramov/mixins-are-dead-long-live-higher-order-components-94a0d2f9e750) of the application
+ * create a **myapp.jsx** component inside the **containers** folder, that will contain the all-in-one Smart Component of the application
 
 ```javascript
 var React = require('react');
@@ -233,7 +233,7 @@ module.exports = finalCreateStore(reducers, {});
 }
 ```
 
-* create a **webpack.confi.js** file with build configuration
+* create a **webpack.config.js** file with build configuration
 
 ```javascript
 var path = require("path");
