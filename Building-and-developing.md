@@ -70,6 +70,3 @@ or
  * fast build (will use the last compiled version of submodules)
 
 `mvn clean install`
-
-# Developing an application based on the MapStore 2 framework
-TBD
