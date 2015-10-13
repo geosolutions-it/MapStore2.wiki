@@ -1,4 +1,4 @@
-# Map Options
+# Map options
 
 
 # Layers option
