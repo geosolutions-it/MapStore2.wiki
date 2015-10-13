@@ -11,7 +11,7 @@
 * Google
 * MapQuest
 * OSM
-* [[#Maps-configuration#tileprovider TileProvider]]
+* [[TileProvider|Maps-configuration#TileProvider]]
 
 
 ### TileProvider
