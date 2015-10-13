@@ -23,7 +23,7 @@
 
 ### TileProvider
 TileProvider is a shortcut to easily configure many different layer sources. 
-It's enough to add provider property and 'tileprovider' as type property to layer configuration object. Property value should be in the form of ProviderName.VariantName. 
+It's enough to add provider property and 'tileprovider' as type property to the layer configuration object. Property value should be in the form of ProviderName.VariantName. 
 List of available layer [here](https://github.com/geosolutions-it/MapStore2/blob/master/web/client/utils/ConfigProvider.js)
 
 i.e.
