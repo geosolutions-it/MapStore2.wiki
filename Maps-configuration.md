@@ -12,6 +12,8 @@
 * MapQuest
 * OSM
 * [[TileProvider|Maps-configuration#TileProvider]]
-
-
+### WMS
+### Bing
+### Google
+### MapQuest
 ### TileProvider
