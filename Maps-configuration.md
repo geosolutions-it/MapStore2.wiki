@@ -36,5 +36,5 @@ i.e.
 "visibility": false
 }``
 
-Options passed in configuration object, if already configured in TileProvider,  will be overridden.
+Options passed in configuration object, if already configured by TileProvider,  will be overridden.
 Openlayer's TileProvider at the moment doesn't support minZoom configuration property and hi resolution map
