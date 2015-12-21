@@ -92,8 +92,7 @@ Writing a new MapStore2 based application can be done following these steps:
     </head>
     <body>
         <div id="container"></div>
-        <script src="../../dist/mapstore-commons.js"></script>
-        <script src="../../dist/myapp.js"></script>
+        <script src="dist/myapp.js"></script>
     </body>
 </html>
 ```
