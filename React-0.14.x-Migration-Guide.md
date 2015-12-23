@@ -31,5 +31,20 @@ ReactDOM.render(..., ...);
 <Provider store={store}>
   <App/>
 </Provider>
+```
+ * new Debug component usage: the Debug component is not a wrapper anymore:
 
+```html
+// old syntax
+<Debug store={store}>
+  <Provider store={store}>
+    <App/>
+  </Provider>
+</Debug>
+
+// new syntax
+<Provider store={store}>
+  <App/>
+  <Debug/>
+</Provider>
 ```
