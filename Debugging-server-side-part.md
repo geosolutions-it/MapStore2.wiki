@@ -9,8 +9,17 @@ This guide explains how to do it with Eclipse. This procedure is tested with Ecl
 
 ## Simply Run the server side part
 
-you can simply run the server side part using `mvn jetty:run` command
+you can simply run the server side part using `mvn jetty:run` command. To run the server side part only, run: 
 
+```
+mvn jetty:run -Pserveronly
+```
+
+This will skip the javascript building phase, you can now connect the webpack proxy to the server side proxy and debug client side part using: 
+
+```
+npm start
+```
 
 
 ## Enable Remote Debugging with jetty:run 
@@ -27,7 +36,7 @@ set MAVEN_OPTS=-Xdebug -Xnoagent -Djava.compiler=NONE -Xrunjdwp:transport=dt_soc
 
 then run jetty
 ```
-mvn jetty:run
+mvn jetty:run -Pserveronly
 ```
 
 
