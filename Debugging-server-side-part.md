@@ -1,3 +1,5 @@
+> **NOTE** this is a draft and the jetty plugin still need to be committed 
+
 # Run or debug server side part using mvn and eclipse
 To run or debug the server side part of MapStore we suggest to use jetty:run plugin. 
 This guide explains how to do it with Eclipse. This procedure is tested with Eclipse Luna. 
