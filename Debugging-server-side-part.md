@@ -44,12 +44,12 @@ mvn eclipse:eclipse
 
 
 ### Start Debugging with eclipse
-* Start Eclipse and open **Run --> Debug Configurations ** 
+* Start Eclipse and open **Run --> Debug Configurations** 
 * Create a new Remote Java Application selecting the project "mapstore-web" setting:
   * host localhost
   * port 4000 
   * Click on *Debug* 
-Jetty will continue to start and remote debugging is now available. 
+Remote debugging is now available. 
 
-> With some version of eclipse you will have to set `suspend=y` in mvn options to make it work. In this case 
+> **NOTE** With some version of eclipse you will have to set `suspend=y` in mvn options to make it work. In this case 
 the server will wait for the debug connection at port 4000 (`address=4000`)
