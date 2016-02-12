@@ -1,5 +1,3 @@
-> **NOTE** this is a draft and the jetty plugin still need to be committed 
-
 # Run or Debug server side part using mvn and eclipse
 
 To run or debug the server side part of MapStore we suggest to use jetty:run plugin. 
