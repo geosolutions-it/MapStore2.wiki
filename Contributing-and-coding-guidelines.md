@@ -4,6 +4,8 @@ Your pull request must:
 
  * Follow MapStore 2's coding style.
 
+ * The new components have to be tested. 
+
  * Pass the integration tests run automatically by the Travis Continuous
    Integration system.
 
