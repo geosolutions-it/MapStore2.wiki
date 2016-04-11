@@ -4,7 +4,7 @@
 
 MapStore  has several example applications:
 
- * **[MapViewer](http://mapstore2.geo-solutions.it/mapstore/examples/viewer/)** is a simple viewer of preconfigured maps (optionally stored in a database using GeoStore)
+ * **[MapViewer](http://mapstore2.geo-solutions.it/mapstore/)** is a simple viewer of preconfigured maps (optionally stored in a database using GeoStore)
  * **[Scalebar Example](http://mapstore2.geo-solutions.it/mapstore/examples/scalebar/)**
  * **[Layer Tree Example](http://mapstore2.geo-solutions.it/mapstore/examples/layertree/)**
  * **[Mouse Position Game](http://mapstore2.geo-solutions.it/mapstore/examples/mouseposition/)**
