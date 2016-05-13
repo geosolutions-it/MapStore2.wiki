@@ -30,3 +30,4 @@ Deploy the generated mapstore.war file (in web/target) to your favourite J2EE co
  * [ReactJS and Redux introduction](https://github.com/geosolutions-it/MapStore2/wiki/ReactJS-and-Redux-introduction)
  * [ReactJS 0.14.x](https://github.com/geosolutions-it/MapStore2/wiki/React-0.14.x-Migration-Guide)
  * [Maps configuration](https://github.com/geosolutions-it/MapStore2/wiki/Maps-configuration)
+ * [Plugins architecture](https://github.com/geosolutions-it/MapStore2/wiki/Plugins-architecture)
