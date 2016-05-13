@@ -37,7 +37,21 @@ pluginsConfig.json:
 }
 ```
 
- * require plugins declaration and configuration from the root application component and use it to initialize both the store and a PluginsContainer:
+ * declare a store that properly initializes plugins reducers:
+
+store.js:
+```javascript
+const {combineReducers} = require('../utils/PluginsUtils');
+
+module.exports = (plugins) => {
+  const allReducers = combineReducers(plugins, {
+     ...
+  });
+  return createStore(allReducers, {});
+};
+```
+
+ * In the root application component require plugins declaration and configuration  and use it to initialize both the store and a PluginsContainer:
 
 App.jsx:
 ```javascript
