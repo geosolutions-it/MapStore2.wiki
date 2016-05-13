@@ -28,11 +28,11 @@ module.exports = {
 };
 ```
 ### Load / Create plugins configuration object
-Create a pluginsConfig.json file where you configure your plugins:
+Create a pluginsConfig.js file where you configure your plugins:
 
-pluginsConfig.json:
+pluginsConfig.js:
 ```javascript
-{
+module.exports = {
    "standard": ["My"]
 }
 ```
@@ -43,12 +43,13 @@ Create a store that properly initializes plugins reducers:
 store.js:
 ```javascript
 const {combineReducers} = require('../utils/PluginsUtils');
+const {createDebugStore} = require('../utils/DebugUtils');
 
 module.exports = (plugins) => {
   const allReducers = combineReducers(plugins, {
      ...
   });
-  return createStore(allReducers, {});
+  return createDebugStore(allReducers, {});
 };
 ```
 
@@ -58,9 +59,9 @@ In the root application component require plugins declaration and configuration 
 App.jsx:
 ```javascript
 const {pluginsDef} = require('./plugins.js');
-const {pluginsCfg} = require('./pluginsConfig.json');
+const pluginsCfg = require('./pluginsConfig.json');
 
-const store = require('./stores/store')(pluginsDef);
+const store = require('./store')(pluginsDef);
 
 const plugins = PluginsUtils.getPlugins(pluginsDef);
 
