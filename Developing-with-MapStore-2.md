@@ -10,6 +10,7 @@ This is the overall framework folder structure:
 +-- tests.webpack.js
 +-- webpack.config.js
 +-- prod-webpack.config.js
++-- .babelrc
 +-- .eslintrc
 +-- .editorconfig
 +-- .travis.yml
@@ -27,7 +28,7 @@ This is the overall framework folder structure:
     |        +-- resources   
     +-- client
     |   +-- index.html (demo application home page) 
-        +-- containers (ReactJS smart components)
+        +-- plugins (ReactJS smart components with required reducers)
         +-- components (ReactJS dumb components)
         |   +-- category
         |   |   +-- <component>.jsx (ReactJS component)
@@ -41,8 +42,10 @@ This is the overall framework folder structure:
         +-- translations (i18n localization files)
         |  +-- data.en-US
         |  ...
+        |  product (the MapStore2 main application)
+        |   +...
         +-- examples   (example applications)
-             +-- viewer
+             +-- 3dviewer
              |   +-- index.html
              |   +-- app.jsx
              |   +-- containers (app specific smart components)
