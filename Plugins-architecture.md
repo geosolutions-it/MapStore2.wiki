@@ -12,5 +12,24 @@ In addition a plugin:
 TODO
 
 ## Developing a plugin
-TODO
+An example is better than a thousand words:
 
+```javascript
+
+// this is a dumb component
+const MyComponent = require('../components/MyComponent');
+
+// let's wire it to state and actions
+const MyPlugin = connect((state) => ({
+   myproperty: state.myreducer.property
+}), {
+   myaction
+})(MyComponent);
+
+// let's export the plugin and a set of required reducers
+const myreducer = require('../reducers/myreducer');
+module.exports = {
+   MyPlugin,
+   reducers: {myreducer}
+};
+```
