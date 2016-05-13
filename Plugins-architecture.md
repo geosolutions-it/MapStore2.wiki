@@ -16,7 +16,7 @@ To use plugins you need to:
  * use a PluginsContainer component as the container for your plugins enabled application slice (can be the whole application or just a part of it)
 
 ### Declare available plugins
- * create a plugins.js file where you declare all the needed plugins:
+Create a plugins.js file where you declare all the needed plugins:
 
 plugins.js:
 ```javascript
@@ -27,8 +27,8 @@ module.exports = {
     requires: {}
 };
 ```
-
- * create a pluginsConfig.json file where you configure your plugins:
+### Load / Create plugins configuration object
+Create a pluginsConfig.json file where you configure your plugins:
 
 pluginsConfig.json:
 ```javascript
@@ -37,7 +37,8 @@ pluginsConfig.json:
 }
 ```
 
- * declare a store that properly initializes plugins reducers:
+### Declare a plugins compatible Redux Store
+Create a store that properly initializes plugins reducers:
 
 store.js:
 ```javascript
@@ -51,7 +52,8 @@ module.exports = (plugins) => {
 };
 ```
 
- * In the root application component require plugins declaration and configuration  and use it to initialize both the store and a PluginsContainer:
+### Use a PluginContainer to render all your plugins
+In the root application component require plugins declaration and configuration  and use them to initialize both the store and a PluginsContainer:
 
 App.jsx:
 ```javascript
