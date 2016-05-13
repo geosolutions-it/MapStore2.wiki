@@ -9,11 +9,52 @@ In addition a plugin:
  * is fully **configurable** to be easily customized to a certain level
 
 ## Building an application using plugins
-TODO
+To use plugins you need to:
+ * declare available (required) plugins, properly requiring them from the root application component
+ * load / declare plugins configuration
+ * create a store that dynamically includes plugins required reducers
+ * use a PluginsContainer component as the container for your plugins enabled application slice (can be the whole application or just a part of it)
+
+### Declare available plugins
+ * create a plugins.js file where you declare all the needed plugins:
+
+plugins.js:
+```javascript
+module.exports = {
+    plugins: {
+        MyPlugin: require('../plugins/My')
+    },
+    requires: {}
+};
+```
+
+ * create a pluginsConfig.json file where you configure your plugins:
+
+pluginsConfig.json:
+```javascript
+{
+   "standard": ["My"]
+}
+```
+
+ * require plugins declaration and configuration from the root application component and use it to initialize both the store and a PluginsContainer:
+
+App.jsx:
+```javascript
+const {pluginsDef} = require('./plugins.js');
+const {pluginsCfg} = require('./pluginsConfig.json');
+
+const store = require('./stores/store')(pluginsDef);
+
+const plugins = PluginsUtils.getPlugins(pluginsDef);
+
+ReactDOM.render(<PluginsContainer plugins={plugins} mode="standard" pluginsConfig={pluginsCfg}/>, ...container...);
+```
 
 ## Developing a plugin
 An example is better than a thousand words:
 
+My.jsx:
 ```javascript
 
 // this is a dumb component
