@@ -65,7 +65,7 @@ To create the final war, you have several options:
 
 or
 
-`mvn clean install -Pgeostore,extjs,postgres,h2_disk`
+`mvn clean install -Pgeostore,proxy, extjs,postgres,h2_disk`
 
  * fast build (will use the last compiled version of submodules)
 
