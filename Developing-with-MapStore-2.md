@@ -60,4 +60,4 @@ If you want to create an application based on MapStore2 you can use the [Project
 
 If you want to learn how to develop a simple MapStore2 based application you can follow the [tutorial](https://github.com/geosolutions-it/MapStore2/wiki/Application-Tutorial)
 
-If you want to learn how to develop a plugins based MapStore2 based application you can follow the [plugins tutorial](https://github.com/geosolutions-it/MapStore2/wiki/Plugins-Tutorial)
+If you want to learn how to develop a plugins based MapStore2 based application you can follow the [plugins tutorial](https://github.com/geosolutions-it/MapStore2/wiki/Plugins-architecture#building-an-application-using-plugins)
