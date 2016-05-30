@@ -12,6 +12,10 @@ After a while (depending on the network bandwidth) the full set of dependencies 
 
  * start a development instance of the framework and example applications:
 
+`npm run examples`
+
+ * or you can start a development instance **without the examples**:
+
 `npm start`
 
 Then point your preferred browser to [http://localhost:8081](http://localhost:8081).
