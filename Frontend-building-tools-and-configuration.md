@@ -19,6 +19,10 @@ In particular:
 
 `npm start`
 
+* start development instance with examples
+
+`npm run examples`
+
  * run test suite once
 
 `npm test`
