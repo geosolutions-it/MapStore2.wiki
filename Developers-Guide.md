@@ -4,7 +4,7 @@ Clone the repository with the --recursive option to automatically clone submodul
 
 `git clone --recursive https://github.com/geosolutions-it/MapStore2.git`
 
-Install NodeJS, if needed, from [here](https://nodejs.org/).
+Install NodeJS 0.12 , if needed, from [here](https://nodejs.org/en/download/releases/).
 
 Start the demo locally:
 
