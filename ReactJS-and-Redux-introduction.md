@@ -1,7 +1,7 @@
 # ReactJS
-ReactJS 0.13.x is used to develop MapStore2. The main purpose of ReactJS is to allow writing the **View** of the application, through the composition of _small components_, in a _declarative way_.
+[ReactJS](https://facebook.github.io/react/index.html) 0.14.8 is used to develop MapStore2. The main purpose of ReactJS is to allow writing the **View** of the application, through the composition of _small components_, in a _declarative way_.
 
-Components are written using a "templating" language, called **JSX**, that is a sort of composition of HTML and Javascript code. The difference between JSX and older approaches like _JSP_ is that JSX templates are mixed with Javascript code inside javascript files.
+Components are written using a "templating" language, called [**JSX**](https://react-bootstrap.github.io/introduction.html), that is a sort of composition of HTML and Javascript code. The difference between JSX and older approaches like _JSP_ is that JSX templates are mixed with Javascript code inside javascript files.
 
 ## ReactJS component example
 Component definition:
@@ -47,7 +47,7 @@ When the h1 element is clicked, the state is changed so that title becomes CHANG
 The HTML page is automatically updated by ReactJS, each time the state changes (each time this.setState is called). For this reason we say that JSX allows to declaratively describe the View for each possible application state.
 
 ## Lifecycle hooks
-Components can re-define some lifecycle methods, to execute actions in certain moments of the component life.
+Components can re-define some [lifecycle methods](https://facebook.github.io/react/docs/component-specs.html), to execute actions in certain moments of the component life.
 
 ```javascript
 var MyComponent = React.createClass({
@@ -64,9 +64,9 @@ var MyComponent = React.createClass({
 ```
 
 # Redux
-Redux, and its companion react-redux are used to handle the application state and bind it to ReactJS components.
+[Redux](http://redux.js.org/index.html), and its companion [react-redux](https://github.com/reactjs/react-redux) are used to handle the application state and bind it to ReactJS components.
 
-Redux promotes a unidirectional dataflow (inspired by the Flux architecture) and immutable state transformation using reducers, to achieve predictable and reproducable application behaviour.
+Redux promotes a unidirectional dataflow (inspired by the [Flux](https://facebook.github.io/flux/) architecture) and immutable state transformation using reducers, to achieve predictable and reproducable application behaviour.
 
 A single, global, **Store** is delegated to contain all the application state.
 
