@@ -55,6 +55,9 @@ To run ESLint checks launch:
 
 `npm run lint`
 
+To run the same tests Travis will check (before a pull request):
+`npm run travis`
+
 # General building and deploying
 Maven is the main tool for building and deploying a complete application. It takes care of:
  * building the java libraries and webapp(s)
