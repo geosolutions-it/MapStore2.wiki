@@ -28,17 +28,19 @@ module.exports = {
 };
 ```
 ### Load / Create plugins configuration object
-Create a pluginsConfig.js file where you configure your plugins:
+Create a pluginsConfig.js file where you configure your plugins (see [our plugins.jg](https://github.com/geosolutions-it/MapStore2/blob/master/web/client/product/plugins.js)):
 
 pluginsConfig.js:
 ```javascript
 module.exports = {
-   "standard": ["My"]
+   standard: {
+      PluginName: require('../path/to/plugin')
+   }
 }
 ```
 
 ### Declare a plugins compatible Redux Store
-Create a store that properly initializes plugins reducers:
+Create a store that properly initializes plugins reducers (see [standardStore.js](https://github.com/geosolutions-it/MapStore2/blob/master/web/client/stores/StandardStore.js)) :
 
 store.js:
 ```javascript
@@ -54,7 +56,7 @@ module.exports = (plugins) => {
 ```
 
 ### Use a PluginContainer to render all your plugins
-In the root application component require plugins declaration and configuration  and use them to initialize both the store and a PluginsContainer:
+In the root application component require plugins declaration and configuration  and use them to initialize both the store and a PluginsContainer (see our [PluginContainer.jsx](https://github.com/geosolutions-it/MapStore2/blob/master/web/client/components/plugins/PluginsContainer.jsx)):
 
 App.jsx:
 ```javascript
