@@ -26,4 +26,4 @@ Authentication rules will allow us to configure which authentication mechanism s
 The authentication rules will be applied by their priority order. In the example above we are configuring that basic authentication should be used to access GeoServer instances except for a specific instance where authkey mechanism should be used instead.
 
 
-The SecurityUtils.js class should provided the helper methods need to deal with the authentication rules. Given a request URL we should be able to get back the needed authentication method. Given a request URL and an axios configuration object we should be able to get back the axios configuration object setup with proper authentication mechanism.
+The SecurityUtils.js class should provided the helper methods need to deal with the authentication rules. Given a request URL we should be able to get back the needed authentication method. Given a request URL and an axios configuration object we should be able to get back the axios configuration object setup with the proper authentication mechanism.
