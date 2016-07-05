@@ -1,0 +1,2 @@
+# Introduction
+When accessing externals resources we may need to provide some kind of authentication. The needed authentication will depend on the kind of resource we are accessing, some resources may use a simple basic authentication other may require a more specific one like GeoServer authkey.
