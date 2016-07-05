@@ -42,7 +42,7 @@ Setting the authentication explicitly will require that every component that nee
 ## Implicitly
 Another options is setting the authentication implicitly where possible. We can use axios interceptors to setup the correct authentication automatically without the component be aware of it. Although, this will bring some technical challenges.
 
-The axios interceptor will not have access to the current state of the application so we will need to get the authentication information from another place. We can store the authentication information in a cookie or in the local storage or we can invoke some hooks in SecurityUtils.js for login and logout and store the authentification information in the SecurityUtils.js object.
+The axios interceptor will not have access to the current state of the application so we will need to get the authentication information from another place. We can store the authentication information in a cookie or in the local storage or we can invoke some hooks in SecurityUtils.js for login and logout and store the authentication information in the SecurityUtils.js object.
 
 Not everything uses axios to access external resources and those use cases will need to be handled explicitly.
 
