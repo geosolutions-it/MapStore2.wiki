@@ -31,7 +31,7 @@ The SecurityUtils.js class should provided the helper methods need to deal with 
 When accessing a resource we can set the authentication explicitly or implicitly. 
 
 ## Explicitly
-Setting the authentication explicitly will require that every component that needs to access an external resource will need to be aware of it and will need to receive as a prop the current authentication information. Using the SecurityUtils.js helpers we will need to setup the correct authentication (SecurityUtils.js will help reduce code duplication).
+Setting the authentication explicitly will require that every component that needs to access an external resource will need to receive as a prop the current authentication information and set the correct authentication using the SecurityUtils.js helpers (SecurityUtils.js will help reduce code duplication).
 
 ### Pros
 * Fits well in the current architecture, the authentication info will be provided as a prop to a "dumb" component.
