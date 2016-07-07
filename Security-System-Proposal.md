@@ -11,11 +11,11 @@ Authentication rules will allow us to configure which authentication mechanism s
   "authenticationRules": [
     {
       "urlPattern": ".*89.114.15.450.*?geoserver.*",
-      "authentication": "authkey"
+      "method": "authkey"
     },
     {
       "urlPattern": "*?geoserver.*",
-      "authentication": "basic"
+      "method": "basic"
     }
   ]
 }
