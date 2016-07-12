@@ -33,3 +33,4 @@ Deploy the generated mapstore.war file (in web/target) to your favourite J2EE co
  * [ReactJS 0.14.x](https://github.com/geosolutions-it/MapStore2/wiki/React-0.14.x-Migration-Guide)
  * [Maps configuration](https://github.com/geosolutions-it/MapStore2/wiki/Maps-configuration)
  * [Plugins architecture](https://github.com/geosolutions-it/MapStore2/wiki/Plugins-architecture)
+ * [How to use a CDN](https://github.com/geosolutions-it/MapStore2/wiki/How-to-use-a-CDN)
