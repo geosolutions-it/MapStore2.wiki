@@ -24,7 +24,7 @@ The structure of a security rule is self explanatory:
     <service>WMS</service>
     <request>*</request>
     <workspace>tiger</workspace>
-    <layer>*</layer
+    <layer>*</layer>
     <access>ALLOW</access>
 </Rule>
 ```
