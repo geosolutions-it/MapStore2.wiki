@@ -8,7 +8,7 @@ GeoServer community module [GeoFence Server](http://docs.geoserver.org/stable/en
 
 The idea behind this proposal is to allow users to define and manage security rules of the embedded version using MapStore2 UI.
 
-From now on when talking about security rules we will be referring to the security rules available of the embedded version.
+From now on when talking about security rules we will be referring to the security rules available in the embedded version.
 
 # GeoFence Security Rules
 
