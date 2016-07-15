@@ -78,7 +78,7 @@ The UI to manage security rules will integrate in the administration UI:
 
 ![](http://demo.geo-solutions.it/share/security-rules.png)
 
-The security rules will always be listed by their priority. The user change the priority of rule in a page using drag and drop.
+The security rules will always be listed by their priority. The user can change the priority of a rule in a page using drag and drop and can move several rules between pages using the arrows buttons available on the top of the table.
 
 The filters can be used to filter the rules that are show to the user. GeoFence REST API only allows us to filter rules by attributes, we cannot apply a filter to all attributes. When filtering using a certain attribute only the rules which that attribute match's the provided value or use an an wildcard for that attribute will be taken in consideration. 
 
