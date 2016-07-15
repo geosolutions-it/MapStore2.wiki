@@ -12,7 +12,7 @@ From now on when talking about security rules we will be referring to the securi
 
 # GeoFence Security Rules
 
-When GeoFence is active all requests will denied unless a rule allow it.
+When GeoFence is active all requests will be denied unless a rule allow it.
 
 The structure of a security rule is self explanatory:
 
