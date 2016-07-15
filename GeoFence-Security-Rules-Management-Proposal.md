@@ -70,7 +70,7 @@ When GeoFence is evaluating a request it will use the first rule that match that
 
 Every employee will be able to perform requests against the WFS service but they will not be able to use the ``TRANSACTION`` operation, only John will be able to perform that operation.
 
-A [REST](http://docs.geoserver.org/latest/en/user/community/geofence-server/rest.html) interface is available to to manage GeoFence security rules.
+A [REST](http://docs.geoserver.org/latest/en/user/community/geofence-server/rest.html) interface is available to manage GeoFence security rules.
 
 # MapStore2 UI
 
