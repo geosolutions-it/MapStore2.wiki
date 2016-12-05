@@ -1,7 +1,7 @@
 * Create a branch (**0.N.x**)  
 * Create a CDN folder for the theme ( [http://cdn.mapstore2.geo-solutions.it/**0.N**/](http://cdn.mapstore2.geo-solutions.it/0.N/) )  
 * Commit on the new branch to change from rawgit to our CDN (index.html)   
-* Change [QA Jenkins job](http://build.geo-solutions.it/jenkins/job/MapStore2%20-%20QA%20Build/) to build the new branch, enable the job continuous deploy  
+* Change [QA Jenkins job](http://build.geo-solutions.it/jenkins/view/MapStore2/job/MapStore2-QA-Build/) to build the new branch, enable the job continuous deploy  
 * Test on QA [http://qa.mapstore2.geo-solutions.it/mapstore/](http://qa.mapstore2.geo-solutions.it/mapstore/)  
     * Any fix must be done on both **0.N.x** and **master** branch  
     * Test **everything**, not only the new features  
