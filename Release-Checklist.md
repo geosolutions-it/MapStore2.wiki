@@ -6,7 +6,7 @@
     * Any fix must be done on both **0.N.x** and **master** branch  
     * Test **everything**, not only the new features  
 * Create a [github release](https://github.com/geosolutions-it/MapStore2/releases) pointing to the branch **0.N.x**  
-* Get the [latest mapstore.war](http://build.geo-solutions.it/jenkins/job/MapStore2%20-%20QA%20Build/ws/web/target/mapstore.war) from the QA Jenkins build and upload it to github  
+* Get the [latest mapstore.war](http://build.geo-solutions.it/jenkins/job/MapStore2-QA-Build/ws/web/target/mapstore.war) from the QA Jenkins build and upload it to github  
     ( from the job configuration page there is a link to access the job workspace to easily download the built WAR )
 * Write release notes  
 * EITHER launch Jenkins job [MapStore2-Releaser](http://build.geo-solutions.it/jenkins/job/MapStore2-Releaser/) OR upload the war to stable  
