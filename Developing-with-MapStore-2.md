@@ -1,4 +1,4 @@
-# Folders structure
+## Folders structure
 
 This is the overall framework folder structure:
 
@@ -55,6 +55,11 @@ This is the overall framework folder structure:
              |   +-- ...
              +-- ...
 ```
+## Code conventions
+
+An empty React state has to be set as NULL (null), empty objects ({}) are not valid empty states.
+
+## Usefull references
 
 If you want to create an application based on MapStore2 you can use the [Project Creation Script](https://github.com/geosolutions-it/MapStore2/wiki/Project-Creation-Script).
 
