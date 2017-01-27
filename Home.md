@@ -12,11 +12,22 @@ MapStore  has several example applications:
 
 MapStore 2 is based on OpenLayers 3, Leaflet and ReactJS, and is licensed under the GPLv3 license.
 
+# Download
+Download the latest release (2016.04.00) from [here](https://github.com/geosolutions-it/MapStore2/releases/download/2016.04.00/mapstore.war).
+
+[All the releases](https://github.com/geosolutions-it/MapStore2/releases)
+
 # Quick Start
 
-TBD (put download links here)
+After downloading the MapStore2 war file, install it in your java web container (e.g. Tomcat), with usual procedures for the container (normally you only need to copy the war file in the webapps subfolder).
 
-# Documentation
+If you don't have a java web container you can download Apache Tomcat from [here](https://tomcat.apache.org/download-70.cgi) and install it. You will also need a Java7 [JRE](http://www.oracle.com/technetwork/java/javase/downloads/jre7-downloads-1880261.html)
+
+Then you can access MapStore2 using the following URL (assuming the web container is on the standard 8080 port):
+
+[http://localhost:8080/mapstore](http://localhost:8080/mapstore)
+
+Use the default credentials (admin / admin) to login and start creating your maps!# Documentation
  * [Developers Guide](https://github.com/geosolutions-it/MapStore2/wiki/Developers-Guide)
  * [Users Guide] TBD
  * [Release Checklist](https://github.com/geosolutions-it/MapStore2/wiki/Release-Checklist)
