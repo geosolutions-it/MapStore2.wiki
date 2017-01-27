@@ -27,7 +27,8 @@ Then you can access MapStore2 using the following URL (assuming the web containe
 
 [http://localhost:8080/mapstore](http://localhost:8080/mapstore)
 
-Use the default credentials (admin / admin) to login and start creating your maps!# Documentation
+Use the default credentials (admin / admin) to login and start creating your maps!
+# Documentation
  * [Developers Guide](https://github.com/geosolutions-it/MapStore2/wiki/Developers-Guide)
  * [Users Guide] TBD
  * [Release Checklist](https://github.com/geosolutions-it/MapStore2/wiki/Release-Checklist)
