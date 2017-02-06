@@ -6,7 +6,7 @@ The goal for this package is to ease all the requirements needed for you to take
 We hope you enjoy MapStore2!
 
 # How to run
-Go to the location where you saved and unzipped the package contents and run:
+Go to the location where you saved the zip file, unzip the contents and run:
 
 Windows: `mapstore2_startup.bat`
 
@@ -38,5 +38,5 @@ Linux: `./mapstore2_shutdown.sh`
 |-----------------|-----------------------|
 | **admin/admin** | MyGroupAdmin,everyone |
 | guest           | everyone              |
-| user            | everyone              |
-| user1           | everyone, MyGroup     |
+| user/user       | everyone              |
+| user1/user1     | everyone, MyGroup     |
