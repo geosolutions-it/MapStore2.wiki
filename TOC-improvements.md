@@ -7,6 +7,7 @@ main improvements:
 _current mockup_
 
 ![mockup sample](http://demo.geo-solutions.it/mockups/img/toc/003.png)
+![mockup sample](http://demo.geo-solutions.it/mockups/img/toc/002.png)
 
 _TOC elements alignment sketch_
 ![sketch alignment](http://demo.geo-solutions.it/mockups/img/toc/000.jpg)
