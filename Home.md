@@ -1,5 +1,9 @@
-![MapStore Logo](https://github.com/geosolutions-it/MapStore2/blob/master/MapStore2.png)
+# MapStore2 Wiki
 
-[Documentation](https://geosolutions-it.github.io/MapStore2/)
+[Documentation](https://mapstore2.geo-solutions.it/mapstore/docs/)
 
 [Demo Site](https://mapstore2.geo-solutions.it/)
+
+## Proposals
+
+
