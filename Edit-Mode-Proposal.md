@@ -8,4 +8,4 @@ main improvements:
 
 [mockup link](http://demo.geo-solutions.it/mockups/mapstore2/edit/000.html)
 
-![edit](http://demo.geo-solutions.it/mockups/img/edit/edit.gif) 
+![edit](http://demo.geo-solutions.it/mockups/img/edit/edit-000.gif) 
