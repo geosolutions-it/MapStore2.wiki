@@ -21,4 +21,4 @@ The main topic of this proposal are listed below:
 
 [An interactive mockup is now available here](http://demo.geo-solutions.it/mockups/mapstore2/edit/000.html) for the MapStore2's community to illustrate the above functionalities and collect feedbacks for this proposal.
 
-![edit](http://demo.geo-solutions.it/mockups/img/edit/edit-000.gif) 
+![edit](http://demo.geo-solutions.it/mockups/img/edit/edit-001.gif) 
