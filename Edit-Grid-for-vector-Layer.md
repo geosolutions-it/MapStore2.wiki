@@ -3,7 +3,7 @@ This functionality will be available in MapStore2 only for vector layers and wil
  
 The main topic of this proposal are listed below:
 
-1. Some existing behaviors involving the Query Panel and the TOC components will be changed to better guide the user in its workflow. So from the layer leaf in the TOC the FeatureGrid will be directly accessed with an initial (not filtered) feature's content (the Query Panel will no longer be accessible from the toc).
+1. Some existing behaviors involving the Query Panel and the TOC components will be changed to better guide the user in its workflow. So from the layer leaf in the TOC the FeatureGrid will be directly accessed with an initial (not filtered) feature's content (the Query Panel will no longer be accessible from the TOC).
 
 2. An improved toolbar in the top of the FeatureGrid allow to manage various kind of operations like the existing ones and some new functionalities like:
 
