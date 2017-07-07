@@ -8,4 +8,4 @@
 [Work with Epics](https://docs.google.com/presentation/d/1Ts-yZGc12VMr9oG8xMqwptUmMjdsKI2uZh4Mr5shYhA/edit?usp=sharing)
 
 ## Proposals
-[Editable Grid](https://github.com/geosolutions-it/MapStore2/wiki/Editable-Grid)
+[Support for vector layers editing](https://github.com/geosolutions-it/MapStore2/wiki/Support-for-vector-layers-editing)
