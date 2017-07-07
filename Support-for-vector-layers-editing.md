@@ -1,5 +1,4 @@
-The aim of this proposal is to describe a possible solution for the Editing Grid implementation in MapStore2.
-This functionality will be available in MapStore2 only for vector layers and will be an improvement of the existing Feature Grid.
+The aim of this proposal is to describe a possible solution for the Editing Support in MapStore2. This means the ability to edit vector layers on the map and their features. So Than functionality will be available in MapStore2 only for vector layers and will be an improvement of the existing Feature Grid.
  
 The main topic of this proposal are listed below:
 
