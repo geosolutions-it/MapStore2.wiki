@@ -1,13 +1,13 @@
 The aim of this proposal is to describe a possible solution for a complete TOC review in MapStore2.
 This means:
 
-1.  Add a main toolbar on top, here the available actions will be
+1. A main toolbar on top will host the available actions
 
-2. Remove the action buttons available per layers: the layer must be selected first and then the top toolbar can be used to perform the available actions for the layer
+2. The action buttons available per layers will be removed: the layer must be selected first and then the top toolbar can be used to perform the available actions for the layer
 
-3. A search tool on top allows the search for layers in TOC
+3. A search tool on top allows the search for layers
 
-4. The layout of the TOC must be accordingly reviewed to improve the user experience
+4. The TOC's layout must be accordingly reviewed to improve the user experience
 
 5. All the other existing functionalities will be maintained
 
