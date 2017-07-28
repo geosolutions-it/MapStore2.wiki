@@ -8,3 +8,5 @@ This means:
 3. The internal layout of the TOC must be accordingly reviewed to make also more clear the user experience
 
 [An interactive mockup is now available here](http://demo.geo-solutions.it/mockups/mapstore2/toc/) for the MapStore2's community to illustrate the above functionalities and collect feedbacks for this proposal.
+
+![edit](http://demo.geo-solutions.it/mockups/img/toc/toc_mockup.png) 
