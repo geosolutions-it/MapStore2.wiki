@@ -1,4 +1,4 @@
-The aim of this proposal is to describe a possible solution for a complete TOC review in MapStore2.
+The aim of this proposal is to describe a possible solution for the TOC component review in MapStore2 (mainly related to the Look&Feel and to the actions management per layer).
 This means:
 
 1. A main toolbar on top will host the available actions
