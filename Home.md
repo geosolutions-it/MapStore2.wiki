@@ -13,4 +13,5 @@
 [TOC Review](https://github.com/geosolutions-it/MapStore2/wiki/TOC-Review)
 
 ## Guidelines
+Basic Principles (TBD)
 MapStore2's Theme (TBD)
