@@ -16,3 +16,5 @@
 Basic Principles (TBD)
 
 MapStore2's Theme (TBD)
+
+FAQs (TBD)
