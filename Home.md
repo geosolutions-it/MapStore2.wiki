@@ -9,7 +9,7 @@
 
 ## Proposals
 [Support for vector layers editing](https://github.com/geosolutions-it/MapStore2/wiki/Support-for-vector-layers-editing)
-
+[TOC Review](https://github.com/geosolutions-it/MapStore2/wiki/TOC-Review)
 ## Examples 
 
 ### Sand Boxes
@@ -34,7 +34,6 @@ Examples of raw usage of React and Redux with MapStore2 framework components. Th
  - [**3d Viewer**](https://mapstore2.geo-solutions.it/mapstore/examples/3dviewer/): A minimal 3D viewer that uses 3D version of the map. This explains some possible minimal interactions with the map and shows how to use the raw cesium map component. 
 
 
-[TOC Review](https://github.com/geosolutions-it/MapStore2/wiki/TOC-Review)
 
 ## Guidelines
 Basic Principles (TBD)
