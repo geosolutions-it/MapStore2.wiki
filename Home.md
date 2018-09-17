@@ -14,7 +14,7 @@
 ## Examples 
 
 ### Sand Boxes
-These are examples with which you can play by exploring the features of MapStore that are not visible in the main demo
+These are examples with which you can play with by exploring the features of MapStore that are not visible in the main demo
  - [**Plugins Editor**](https://mapstore2.geo-solutions.it/mapstore/examples/plugins/#/): With this example you can have fun creating your own viewer piece by piece. You can customize your map viewer by: 
      - Selecting the theme to use 
      - editing the less/css code to customize the theme
