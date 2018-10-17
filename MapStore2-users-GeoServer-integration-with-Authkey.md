@@ -1,4 +1,4 @@
-Requirements
+# Requirements
 1. GeoServer must have the [Authkey Plugin Community Module](https://build.geoserver.org/geoserver/master/community-latest/) installed
 1. MapStore2 Database must be reachable by GeoServer (H2 will not work, use PostgreSQL or Oracle)
 1. MapStore2 must be reachable by GeoServer
@@ -6,33 +6,27 @@ Requirements
 This example will focus on **PostgreSQL** database type  
 I am assuming this is a new installation, so no existing user or map will be preserved
 
-Database preparation
+# Database preparation
 1. Follow Geostore readme files to setup a postgresql database (ignore the geostore_test part)
 1. Start Tomcat once to make it extract the war file
 1. Stop Tomcat
 1. Copy the WEB-INF/classes/db-conf/postgres.properties file over the WEB-INF/classes/geostore-database-ovr.properties
 1. Start Tomcat
 
-Default user password couples are
+## Default user password couples are
  - admin:admin
  - user:user
 
-GeoServer Setup
+# GeoServer Setup
 
 Follow this https://github.com/geosolutions-it/geostore/tree/master/geoserver
 
 Create the empty GeoStore database using scripts as described in GeoStore WIKI 
 (geosolutions-it/geostore/wiki/Building-instructions#building-geostore-with-postgres-support).
 
-GeoServer Settings
-==================
-
-^^^^^^^^^^^^^^^^^^^^^
-User Groups and Roles
-^^^^^^^^^^^^^^^^^^^^^
+## User Groups and Roles
  
-Setup User Group
-^^^^^^^^^^^^^^^^
+### Setup User Group
 
 1. in GeoServer and add a new User Group Service
     * Setup the User Group Service
@@ -49,8 +43,8 @@ Setup User Group
     * Then go back to geostore user group service (the ddl and dml path should have values in them)
     * Save again
 
-Setup Role Service 
-^^^^^^^^^^^^^^^^^^
+### Setup Role Service 
+
     * Add a new Role Service 
     * select JDBC
     * name geostore
@@ -63,8 +57,8 @@ Setup Role Service
     * select Administrator role to ADMIN
     * select Group Administrator Role to ADMIN 
     
-Use these services as default
-=============================
+## Use these services as default
+
     * go To Security Settings and set the 'Active role service' to “geostore”
     * go to Authentication Section, scroll to Authentication Providers and Add a new one.
     * select 'Username Password' 
@@ -74,8 +68,8 @@ Use these services as default
     * go to Provider chain and move geostore in the right list, on top 
     * save
     
-Use the Auth key Module with GeoStore/GeoServer
-===================================================
+## Use the Auth key Module with GeoStore/GeoServer
+
     * Install the authkey module in GeoServer. 
     * Go to the authentication page and scroll into the 'Authentication Filters' section
 	* Click 'Add new'.
@@ -85,14 +79,14 @@ Use the Auth key Module with GeoStore/GeoServer
 	* Select the  **Web Service** as 'Authentication key user mapper'.
 	* Select the created geostore's 'User/Group Service'.
 	* Input the mapstore2 url: 
-http://<your_hostname>:<mapstore2_port>/mapstore/rest/geostore/session/username/{key}
+         http://<your_hostname>:<mapstore2_port>/mapstore/rest/geostore/session/username/{key}
 
-Examples:
-```
-http://localhost:36728/mapstore/rest/geostore/session/username/{key}
-http://localhost/mapstore2/rest/geostore/session/username/{key}
-http://mapstore2.geo-solutions.it/mapstore/rest/geostore/session/username/{key}
-```
+         Examples:
+         ```
+         http://localhost:36728/mapstore/rest/geostore/session/username/{key}
+         http://localhost/mapstore2/rest/geostore/session/username/{key}
+         http://mapstore2.geo-solutions.it/mapstore/rest/geostore/session/username/{key}
+         ```
 	* Save.
     * Go into the authentication page and open default filter chain.
     * Add 'geostore' into the 'Selected' filters and put it on top, and save.
