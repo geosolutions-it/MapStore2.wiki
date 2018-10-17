@@ -19,4 +19,16 @@ Default user password couples are
 
 GeoServer Setup
 
-WIP
+Follow this https://github.com/geosolutions-it/geostore/tree/master/geoserver
+but DO NOT select the 'User Property' as 'Authentication key user mapper'
+Select **Web Service** and input the URL as follows
+
+http://<your_hostname>:<mapstore2_port>/mapstore/rest/geostore/session/username/{key}
+
+Examples:
+
+http://localhost:36728/mapstore/rest/geostore/session/username/{key}
+http://localhost/mapstore2/rest/geostore/session/username/{key}
+http://mapstore2.geo-solutions.it/mapstore/rest/geostore/session/username/{key}
+
+Note: in the User Groups and Roles Services available options there are "AuthKEY WebService Body Response - UserGroup Service from WebService Response Body" and "AuthKEY REST - Role service from REST endpoint". Ignore them as they are not supported from MapStore2.
