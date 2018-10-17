@@ -1,1 +1,2 @@
-TODO
+This feature is not yet implemented, but OpenLayers supports it so if you put an array of urls instead of a single string in the layer url, it may work.  
+Some other feature will break, for example the layer properties will stop working, so it is safe to use only on background layers.
