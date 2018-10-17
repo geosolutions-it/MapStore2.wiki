@@ -3,7 +3,7 @@ Requirements
 1. MapStore2 Database must be reachable by GeoServer (H2 will not work, use PostgreSQL or Oracle)
 1. MapStore2 must be reachable by GeoServer
 
-This example will focus on **PostgreSQL** database type
+This example will focus on **PostgreSQL** database type  
 I am assuming this is a new installation, so no existing user or map will be preserved
 
 Database preparation
