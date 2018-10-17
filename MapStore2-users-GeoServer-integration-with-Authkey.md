@@ -7,7 +7,8 @@ This example will focus on **PostgreSQL** database type
 I am assuming this is a new installation, so no existing user or map will be preserved
 
 # Database preparation
-1. Follow Geostore readme files to setup a postgresql database (ignore the geostore_test part)
+1. Follow Geostore wiki to setup a postgresql database (ignore the geostore_test part)  
+   https://github.com/geosolutions-it/geostore/wiki/Building-instructions#building-geostore-with-postgres-support
 1. Start Tomcat once to make it extract the war file
 1. Stop Tomcat
 1. Copy the WEB-INF/classes/db-conf/postgres.properties file over the WEB-INF/classes/geostore-database-ovr.properties
