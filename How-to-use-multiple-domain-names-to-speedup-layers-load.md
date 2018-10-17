@@ -5,24 +5,24 @@ Example:
 
 ```
 {
-"type": "wms",
-"url": [
-"https://a.maps.geo-solutions.it/geoserver/wms",
-"https://b.maps.geo-solutions.it/geoserver/wms",
-"https://c.maps.geo-solutions.it/geoserver/wms",
-"https://d.maps.geo-solutions.it/geoserver/wms",
-"https://e.maps.geo-solutions.it/geoserver/wms",
-"https://f.maps.geo-solutions.it/geoserver/wms"
-],
-"visibility": true,
-"opacity": 1,
-"title": "OSM",
-"name": "osm:osm",
-"group": "Meteo",
-"format": "image/png8",
-"bbox": {
-"bounds": {"minx": -180, "miny": -90, "maxx": 180, "maxy": 90},
-"crs": "EPSG:4326"
-}
+  "type": "wms",
+  "url": [
+    "https://a.maps.geo-solutions.it/geoserver/wms",
+    "https://b.maps.geo-solutions.it/geoserver/wms",
+    "https://c.maps.geo-solutions.it/geoserver/wms",
+    "https://d.maps.geo-solutions.it/geoserver/wms",
+    "https://e.maps.geo-solutions.it/geoserver/wms",
+    "https://f.maps.geo-solutions.it/geoserver/wms"
+  ],
+  "visibility": true,
+  "opacity": 1,
+  "title": "OSM",
+  "name": "osm:osm",
+  "group": "Meteo",
+  "format": "image/png8",
+  "bbox": {
+    "bounds": {"minx": -180, "miny": -90, "maxx": 180, "maxy": 90},
+    "crs": "EPSG:4326"
+  }
 },
 ```
