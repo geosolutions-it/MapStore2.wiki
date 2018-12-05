@@ -26,7 +26,7 @@ Create the empty GeoStore database using scripts as described in GeoStore WIKI
 (geosolutions-it/geostore/wiki/Building-instructions#building-geostore-with-postgres-support).
 
 ## User Groups and Roles
- 
+
 ### Setup User Group
 
 1. in GeoServer and add a new User Group Service
@@ -70,7 +70,9 @@ Create the empty GeoStore database using scripts as described in GeoStore WIKI
     * save
     
 ## Use the Auth key Module with GeoStore/GeoServer
+These last steps are required to allow users logged in MapStore to be authenticated correctly by GeoServer.
 
+### Configure GeoServer
     * Install the authkey module in GeoServer. 
     * Go to the authentication page and scroll into the 'Authentication Filters' section
 	* Click 'Add new'.
@@ -94,3 +96,28 @@ Create the empty GeoStore database using scripts as described in GeoStore WIKI
 
 
 Note: in the User Groups and Roles Services available options there are "AuthKEY WebService Body Response - UserGroup Service from WebService Response Body" and "AuthKEY REST - Role service from REST endpoint". Ignore them as they are not supported from MapStore2.
+
+### Configure MapStore
+
+The last step is to configure MapStore to use the authkey with the configured instance of GeoServer. You can do it by adding to `localConfig.json` like this:
+
+```
+//...
+"useAuthenticationRules": true,
+  "authenticationRules": [{
+    "urlPattern": ".*geostore.*",
+    "method": "bearer"
+  }, {
+    "urlPattern": "\\/geoserver/.*",
+    "authkeyParamName": "authkey",
+    "method": "authkey"
+  }],
+//...
+```
+ - Verify that "useAuthenticationRules" is set to `true` 
+ - `authenticationRules` array should contain 2 rules:
+     - The first rule should already be present, and defines the authentication method used internally in mapstore 
+     - The second rule (the one you need to add) should be added and defines how to autenticate to GeoServer: 
+         - `urlPattern`: is a regular expression that identifies the request url where to apply the rule
+         - `method`: set it to `authkey` to use the authentication filter you just created in Geoserver.
+         - `authkeyParamName`: is the name of the authkey parameter defined in GeoServer (set to `authkey` by default)
