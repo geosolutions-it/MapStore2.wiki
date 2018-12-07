@@ -1,3 +1,9 @@
+This guide explains how to share users, groups and roles between MapStore and GeoServer.
+Applying this configurations will allow users logged in MapStore to be recognized by GeoServer. So security rules about restrictions on services, layers and so on can be correctly applied to MapStore users (also using GeoFence). 
+
+# Limits of this solution
+This solution partially degradate the functionalities of user management UI of GeoServer (for users, groups and roles that belong to MapStore). If you want to use this solution, you should use the MapStore's user mananger and avoid the GeoSever's one. 
+
 # Requirements
 1. GeoServer must have the [Authkey Plugin Community Module](https://build.geoserver.org/geoserver/master/community-latest/) installed
 1. MapStore2 Database must be reachable by GeoServer (H2 will not work, use PostgreSQL or Oracle)
