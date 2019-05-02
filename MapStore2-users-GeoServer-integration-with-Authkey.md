@@ -1,6 +1,6 @@
 This guide explains how to share users, groups and roles between MapStore and GeoServer.
 Applying this configurations will allow users logged in MapStore to be recognized by GeoServer. So security rules about restrictions on services, layers and so on can be correctly applied to MapStore users (also using GeoFence). 
-
+![](https://docs.google.com/drawings/d/e/2PACX-1vTP4-rnOr9wHQCk58I4LcJYpUtFwg7fp9jYIRuPu18eDZDYnL4rhJAcmRYfbZ5bNfgYZX0BXihtbsRE/pub?w=651&h=429)
 # Limits of this solution
 This solution partially degradate the functionalities of user management UI of GeoServer (for users, groups and roles that belong to MapStore). If you want to use this solution, you should use the MapStore's user mananger and avoid the GeoSever's one. 
 
