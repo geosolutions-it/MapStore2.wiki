@@ -1,26 +1,26 @@
-## Overview
+# Overview
 he aim of this improvement is to make possible to upload and add extensions to MapStore. 
 
-### Proposed By
+## Proposed By
 
 - Lorenzo Natali
 
-### Assigned to Release
+## Assigned to Release
 
 The proposal is for 2020.02.00 (first version integrated with GeOrchestra).
 
-### State
+## State
 - [x] Under Discussion
 - [ ] In Progress
 - [ ] Completed
 - [ ] Rejected
 - [ ] Deferred
 
-### Motivation
+## Motivation
 
 The improvement is proposed to support the integration with GeOrchestra and to make MapStore more extensible without need to created custom projects
 
-### Proposal
+## Proposal
 
 We have already in development the context editor that allow to create some mapviewer contexts with a subset of the existing plugins. With this extension we want to allow: 
 
@@ -35,36 +35,158 @@ In order to provide this kind of extension system to MapStore we have to provide
 - Support on front-end and back-end to handle new extensions (install, uninstall, end-points to provide extensions to load, metadata and translation files for them
 - Support in context editor to browse existing plugins together with plugins from extensions
 
-### Support load javascript bundles not compiled in MapStore
+## Support load javascript bundles not compiled in MapStore
 
 There is a draft PR about this here: 
 
 **TBD** @mbarto please provide some details about this solution
 
-### Support on back-end to handle new extensions
+## Support on back-end to handle new extensions
 
 For this support we need: 
 
 - UI and Back-End for upload, activation, installation, un-installation
 - Support to load plugins code and localization files from extensions transparent to MapStore. 
 
-#### UI/Back-end for upload
+### UI/Back-end for upload
 
-##### Format of the extension package
+**TBD**
+
+#### Format of the extension package
 
 The proposed extension package is a zip file containing the following data: 
+
 - `index.json`: a json containing the metadata of the plugin
 - `translations` a folder with the additional i18n json files, following the same naming convention in mapstore. `data.<en_EN>.json`
 - `index.js`: The javascript bundle to load
 
+```
+my-extension.json
+── index.js
+├── index.json
+└── translations
+    └── data.en_EN.json
+```
+
+##### index.json
+
+The `index.json file should contain all the information about the extension: 
+
+- An `id` that identifies the extension
+- A `version` to show in UI. Semantic versioning is suggested. 
+- `title` and `description` to display in UI, mnemonic hints for the administrator
+- `plugins` the list of plugins that it adds to the application, with all the data useful for the context manager. Format of the JSON object for plugins is suggested [here](https://github.com/georchestra/mapstore2-georchestra/issues/15#issuecomment-564974270)
+
+
+```json
+{
+    "id": "a_unique_extension_identifier",
+    "version": "1.0.0", 
+    "title": "the title of the description", 
+    "description": "a description of the extension", 
+    "plugins: [{ 
+         "name": "MYPlugin",
+         "title": "extensions.a_unique_extension_identifier.title",
+         "description": "",
+         "defaultConfig": {},
+         "...": "..."
+    }] 
+}
+```
+
+##### index.json plugins JSON Format
+
+Most of the information for the plugins in the extensions are needed to `context-editor`, that allows to add the plugins to the context. Therefore we suggest to keep the same format, with same properties. 
+
+Here I report the same information available [here](https://github.com/georchestra/mapstore2-georchestra/issues/15#issuecomment-564974270) for plugins descriptor required to context-editor : 
+
+<hr/>
+The configuration has this shape:
+
+```javascript
+{
+ "plugins": [
+    { 
+        "name": "Map",
+        "mandatory": true, // <-- mandatory should not be shown in editor OR not movable and direcly added to the right list. 
+    }, { 
+        "name": "Notifications",
+        "mandatory": true, // <-- mandatory should not be shown in editor OR not movable and direcly added to the right list. 
+              "hidden": true, // some plugins are only support, so maybe showing them in the UI is superfluous. 
+    }, {
+        "name": "TOC",
+       "symbol": "layers",  
+        "title": "plugins.TOC.title",
+        "description": "plugins.TOC.description",
+        "defaultConfig": {},
+        "children": ["TOCItemSettings", "FeatureEditor"]
+    }, {
+        "name": "FeatureEditor",
+        "defaultConfig":  {}
+    }, {
+        "name": "TOCItemSettings",
+        "...": "..."
+    }, {
+        "name": "MyPlugin" // <-- this is typically an extension
+    }, { 
+       "name": "Footer", 
+       "children": ["MousePosition", "CRSSelector",  "ScaleBox"]
+    }, {
+       "name": "Widgets", 
+      "children": ["WidgetsBuilderPlugin", "WidgetsTrayPlugin"],
+      "dependencies": ["WidgetsBuilderPlugin"], // some plugins may be mandatory only if parent is added.
+    }, {
+      "name": "WidgetsTrayPlugin"
+    },  {
+      "name": "WidgetsBuilderPlugin",
+      "hidden": true // <-- This is a child. In this case it will be added automatically, without showing 
+if the parent is added
+}]
+}
+```
+
+Properties of plugin entry: 
+**Base Properties**: 
+- `name`: `{string}` the name (ID) of the plugin
+- `title`: `{string}` the title string OR messageId (from localization file)
+- `description`: `{string}`: the description string OR messageId (from localization file)
+- `symbol`: {string}`: icon (or image) symbol for the plugin
+- `defaultConfig` `{object}`: optional object containing the default configuration to pass to the context-creator. 
+- `mandatory` `{boolean}`: if true, the plugin must be added to the map, so not possible to remove (but can be customized)
+- ` hidden` `{boolean}`: if true, the plugin should not be shown in UI. If mandatory, is added without showing.
+- `children` `{string[]}`: list of the plugins names (ID) that should be shown as children in the UI
+- `dependencies`: The difference between mandatory and dependencies is the "if the parent is present" condition.). Plugins that can not be disabled (or if are hidden, added by default) and are added ONLY if the parent plugin is added. (e.g. containers like toolbar, omnibar, footer or DrawerMenu, and other dependencies like Widgets that must contain WidgetsBuilder and so on)
+
+This JSON should have also options to match with [these](https://github.com/geosolutions-it/MapStore2/pull/4630) changes to work with extensions.
+
+<hr/>
+
 **TBD** UI and interactions to upload extensions
 
-#### Support to load extensions
+### Support to load extensions
 
-The proposal consists to modify the load system of MapStore adding a `plugins.json` loading system, containing the definitions of existing plugins, including the extensions. 
+**TBD** : 
 
-In case of no extensions, the JSON file will be loaded by the FE (here the schema indicates as the FE only loads the static file). In case of extension present, the back-end will fake the `plugins.json` reading it and appending the extensions metadata to the list. 
+The proposal consists to modify the load system of MapStore adding a `setup.json` loading system, containing the definitions of existing plugins, including the extensions. These information **for standard plugins** will be stored in a static file called `setup.json`. If not present MapStore will work as usual. 
+
+In case of no extensions, the JSON file will be loaded directly. In case of extension present, the back-end will fake the `setup.json` response reading the file and appending the extensions metadata to the list of plugins. 
 
 ![Extension system](https://docs.google.com/drawings/d/e/2PACX-1vTvQMRZZ-rRnqoP9gXbkWNXPsIirlOArnVN0CvJ3riDNFr0y5bKPsP1dDtFK0xpXJHHMYwkz-1ypxbX/pub?w=682&h=270)
 
-### Support in context editor to browse existing plugins together with plugins from extensions
+This way the extension system is completely transparent to the final user. plugins in setup.json. From it MapStore can get the definition of the plugins defined in extensions. 
+
+They can be loaded on demand (lazy) or not.
+
+**TBD** please @mbarto define the load mechanism
+
+## Support in context editor to browse existing plugins together with plugins from extensions
+
+The `setup.json` should provide all the information to configure the editor. As said, standard plugins that can be loaded from context-editor will be defined in the static version of the file.
+
+Plugins that are not defined in the static setup.json will not be available in the list. Plugins for other pages (like home page...) can not be listed or marked as hidden for the moment. 
+
+## Final Notes
+
+- In case of missing extension system or back-end MapStore should work as usual 
+- In case of missing plugins definitions, MapStore will simply ignore them on context load (as it usually does now). 
+ 
