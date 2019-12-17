@@ -84,7 +84,7 @@ The `index.json file should contain all the information about the extension:
     "version": "1.0.0", 
     "title": "the title of the description", 
     "description": "a description of the extension", 
-    "plugins: [{ 
+    "plugins": [{ 
          "name": "MYPlugin",
          "title": "extensions.a_unique_extension_identifier.title",
          "description": "",
