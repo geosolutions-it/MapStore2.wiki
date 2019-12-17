@@ -35,11 +35,19 @@ In order to provide this kind of extension system to MapStore we have to provide
 - Support on front-end and back-end to handle new extensions (install, uninstall, end-points to provide extensions to load, metadata and translation files for them
 - Support in context editor to browse existing plugins together with plugins from extensions
 
-## Support load javascript bundles not compiled in MapStore
+## Support for loading javascript bundles not compiled in MapStore
 
-There is a draft PR about this here: 
+There is a draft PR about this [here](https://github.com/geosolutions-it/MapStore2/pull/4630)
 
-**TBD** @mbarto please provide some details about this solution
+The work done allows to:
+ * create a self contained plugin, with all the needed code components (e.g. the ReactJS components and Redux actions / reducers), the runtime configuration (e.g. supported containers)
+ * build the plugin using a script to create a javascript bundle that can be loaded / included at runtime
+
+Still to be done:
+ * include support for epics in the plugin bundle
+ * test importing libraries not included in package.json
+
+Have a look at the [lazyplugins](https://github.com/mbarto/MapStore2/tree/runtime_plugins/web/client/examples/lazyplugins) example to understand how to use this new functionalities.
 
 ## Support on back-end to handle new extensions
 
