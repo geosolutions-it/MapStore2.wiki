@@ -165,7 +165,11 @@ This JSON should have also options to match with [these](https://github.com/geos
 
 ### Support to load extensions
 
-**TBD** : 
+#### Translation Files
+
+ **TBD**
+
+#### New Plugins
 
 The proposal consists to modify the load system of MapStore adding a `setup.json` loading system, containing the definitions of existing plugins, including the extensions. These information **for standard plugins** will be stored in a static file called `setup.json`. If not present MapStore will work as usual. 
 
