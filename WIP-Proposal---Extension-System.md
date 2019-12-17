@@ -139,8 +139,8 @@ The configuration has this shape:
       "name": "WidgetsTrayPlugin"
     },  {
       "name": "WidgetsBuilderPlugin",
-      "hidden": true // <-- This is a child. In this case it will be added automatically, without showing 
-if the parent is added
+      "hidden": true // <-- This is a child. In this case it will be added automatically, 
+                     // without showing if the parent is added
 }]
 }
 ```
