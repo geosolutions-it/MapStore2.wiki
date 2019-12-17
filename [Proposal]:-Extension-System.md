@@ -45,12 +45,10 @@ There is a draft PR about this here:
 
 For this support we need: 
 
-- UI and Back-End for upload, activation, installation, un-installation
+- Support for extension installation
 - Support to load plugins code and localization files from extensions transparent to MapStore. 
 
-### UI/Back-end for upload
-
-**TBD**
+### Support for extension installation
 
 #### Format of the extension package
 
@@ -161,7 +159,12 @@ This JSON should have also options to match with [these](https://github.com/geos
 
 <hr/>
 
-**TBD** UI and interactions to upload extensions
+#### Installation workflow
+
+**TBD**: directory to save data (externalized). workflow and extension status (installed, activated...)
+
+#### Admin UI
+**TBD** UI and interactions to upload extensions, back-end services to support install, activate, deactivate, (uninstall)
 
 ### Support to load extensions
 
