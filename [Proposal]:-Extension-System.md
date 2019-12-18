@@ -1,9 +1,10 @@
 # Overview
-he aim of this improvement is to make possible to upload and add extensions to MapStore. 
+The goal of this improvement is to allow MapStore runtime extensibility using uploadable extensions. 
 
 ## Proposed By
 
 - Lorenzo Natali
+- Mauro Bartolomeoli
 
 ## Assigned to Release
 
@@ -18,45 +19,45 @@ The proposal is for 2020.02.00 (first version integrated with GeOrchestra).
 
 ## Motivation
 
-The improvement is proposed to support the integration with GeOrchestra and to make MapStore more extensible without need to created custom projects
+The improvement is proposed to support the integration with GeOrchestra and to make MapStore more extensible without the need to created custom projects.
 
 ## Proposal
 
 We have already in development the context editor that allow to create some mapviewer contexts with a subset of the existing plugins. With this extension we want to allow: 
 
-- Administrators to upload extensions (contaning 1 or more plugins, extensible in the future with other possibilities, for instance pages...)
-- For extensions uploaded and activated, they can be selected from the context editor and so added to a map context
+- Administrators to upload extensions (an extension is a plugin that can be imported and used at runtime, while actual plugins need to be included in the MapStore build)
+- Activation and usage of the uploaded extensions from the context editor, so that they can be added to a map context
 
-Extension should so include **1 or more plugins**, some **metadata**, **localization files** and they should be extensible in the future. 
+An uploadable Extension package will include **the compiled plugin code**, some **metadata**, **localization files** and any other asset needed by the plugin to work. 
 
 In order to provide this kind of extension system to MapStore we have to provide at least the following functionalities: 
 
 - Support to load javascript bundles not compiled with MapStore
-- Support on front-end and back-end to handle new extensions (install, uninstall, end-points to provide extensions to load, metadata and translation files for them
-- Support in context editor to browse existing plugins together with plugins from extensions
+- Support on the frontend and backend to handle extensions install and uninstall
+- Support for enabling infrastructure functionalities needed by an extension (e.g. translations, reducers, epics, etc.)
+- Support in context editor to browse static plugins together uploaded extensions
 
 ## Support for loading javascript bundles not compiled in MapStore
 
 There is a draft PR about this [here](https://github.com/geosolutions-it/MapStore2/pull/4630)
 
 The work done allows to:
- * create a self contained plugin, with all the needed code components (e.g. the ReactJS components and Redux actions / reducers), the runtime configuration (e.g. supported containers)
+ * create a self contained plugin, with all the needed code components (e.g. the ReactJS components and Redux actions / reducers, the additional epics), the runtime configuration (e.g. supported containers)
  * build the plugin using a script to create a javascript bundle that can be loaded / included at runtime
 
 Still to be done:
- * include support for epics in the plugin bundle
  * test importing libraries not included in package.json
+ * implement support for additional assets (e.g. translation files)
 
 Have a look at the [lazyplugins](https://github.com/mbarto/MapStore2/tree/runtime_plugins/web/client/examples/lazyplugins) example to understand how to use this new functionalities.
 
-## Support on back-end to handle new extensions
+## Backend support
 
 For this support we need: 
 
-- Support for extension installation
-- Support to load plugins code and localization files from extensions transparent to MapStore. 
+- Support for extension upload and installation
 
-### Support for extension installation
+### Extension installation support
 
 #### Format of the extension package
 
@@ -67,8 +68,8 @@ The proposed extension package is a zip file containing the following data:
 - `index.js`: The javascript bundle to load
 
 ```
-my-extension.json
-── index.js
+my-extension.zip
+|── index.js
 ├── index.json
 └── translations
     └── data.en_EN.json
