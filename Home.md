@@ -11,6 +11,9 @@
 [Support for vector layers editing](https://github.com/geosolutions-it/MapStore2/wiki/Support-for-vector-layers-editing)
 
 [TOC Review](https://github.com/geosolutions-it/MapStore2/wiki/TOC-Review)
+
+[Extension system](https://github.com/geosolutions-it/MapStore2/wiki/%5BProposal%5D:-Extension-System)
+
 ## Examples 
 
 ### Sand Boxes
