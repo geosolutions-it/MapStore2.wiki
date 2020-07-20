@@ -11,9 +11,9 @@ The goal of this improvement is to allow MapStore runtime extensibility using up
 The proposal is for 2020.02.00 (first version integrated with GeOrchestra).
 
 ## State
-- [x] Under Discussion
+- [ ] Under Discussion
 - [ ] In Progress
-- [ ] Completed
+- [x] Completed
 - [ ] Rejected
 - [ ] Deferred
 
