@@ -240,21 +240,29 @@ Here a list of pending tasks to complete (draft)
 
 ### main
 
-- [ ] Update to webpack 5
-- [ ] create a project type `extension`
-- [ ] define project types and variables (possibly converge to 2 project types: standard + extension), and convensions to customize
-  - Front end
-      - themes 
-      - pages (html and/or single page app pages)
-      - paths
-      - configurations
-  - Back end
-      - add back-end modules like printing 
-      - overrides / config (e.g. confgure database etc...)
-      - typical customization (e.g. LDAP integration, SPID ...)
-      - Add custom entry points
-- [ ] Define how to build of binary, docker etc... (I suppose they can be moved externally in a build flow like jenkins or github actions) 
+- [ ] Update to webpack 5 (or fix if needed)
 - [ ] A comprensive test to verify the effective applicability of this new system to real projects (with many customizations. Possible candidates are c040 or geOrchestra)
+- [ ] define and document project types and variables (possibly converge to 2 project types: standard + extension), and conventions to customize. All these point
+  - Front end
+      - [x] themes 
+      - [x] pages (html and/or single page app pages)
+      - [ ] paths
+      - [x] configurations
+      - [ ] config ovverrides
+      - [ ] testing and lint scripts
+  - Back end
+      - [ ] add back-end modules like printing 
+      - [ ] overrides / config (e.g. configure database etc...)
+      - [ ] typical customization (e.g. LDAP integration, SPID ...)
+      - [ ] Add custom entry points
+- [ ] create a project type `extension`
+- [ ] https://github.com/geosolutions-it/mapstore-product <-- finalize our project for dev-qa-stable. Here we have the mapstore documentation ( user-guide - readthedocs ) That contains. To define if developer docs should be keept in main repo.
+     - configurations
+     - custom home page and plugins
+- [ ] Define how to build of binary, docker etc... (I suppose they can be moved externally in a build flow like jenkins or github actions) 
+- [ ] Aggiungere `mapstore-project` a MapStore main repository (to discuss again)
+
+
 
 ### Nice to have / suggestions
 
