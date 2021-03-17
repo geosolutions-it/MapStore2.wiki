@@ -260,7 +260,7 @@ Here a list of pending tasks to complete (draft)
      - configurations
      - custom home page and plugins
 - [ ] Define how to build of binary, docker etc... (I suppose they can be moved externally in a build flow like jenkins or github actions) 
-- [ ] Aggiungere `mapstore-project` a MapStore main repository (to discuss again)
+- [ ] Add `mapstore-project` a MapStore main repository (to discuss again)
 
 
 
