@@ -221,13 +221,18 @@ The new `pom.xml`  `MapStore.war` includes only
 
 _**TODO:  ** define standard procedure to add back-end modules like printing, or custom entry points_
 
+_**TODO:  ** build of binary, docker etc... (I suppose they can be moved externally in a build flow like jenkins or github actions) _
+
 
 ### Main issues
+
+ **TODO** 
 
 ## Other TODOS:
 - [ ] A comprensive test to verify the effective applicability of this new system to real projects (with many customizations. Possible candidates are c040 or geOrchestra)
 - [ ] Update to webpack 5
 - [ ] A mono repo that includes these project could be better for maintenance purposes, in the near future, when this is stable. Need to see `lerna` or `yarn-workspaces`  to simplify the update process.
+
 
 
 
