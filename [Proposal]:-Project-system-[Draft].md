@@ -146,7 +146,7 @@ The new directory structure is this
 │   ├── newgeostory.json
 │   └── new.json
 ├── js      <-- Contains the main front-end 
-│   └── apps  <-- main entry points for build, they import many parts from mapstore framework, and contain the customizations (@offtherailz comment <-- outside this directory, a app-configs.js could contain configurations common to all files, to be included, To discuss)
+│   └── apps  <-- main entry points for build, they import many parts from mapstore framework, and contain the customizations 
 │       ├── embedded.jsx
 │       ├── mapstore.jsx
 │       └── ms2-api.js
@@ -257,6 +257,8 @@ Here a list of pending tasks to complete (draft)
 ### Nice to have / suggestions
 
 - [ ] we should separate the creation script in a different project to avoid to download mapstore dependencies before the time.
+- [ ] by @offtherailz add one or more optional files to insert common configurations for app files. (e.g. position of local config, translation files...). See how to make them optional (file presence/absence or empty file)
+- [ ] by @offtherailz add one or more files to customize some aspects of the build and or dev tools. In this case I refer mainly to the devtool and devServer --> proxy (so mainly for dev environment) that should be easy to customize in a project.
 
 
 ### Optional/future
