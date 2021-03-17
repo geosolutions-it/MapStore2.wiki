@@ -207,10 +207,9 @@ The `package.json` is very minimal
 The main idea in this project is the standardization of the front-end scripts, with a system of convention over configuration.
 
  - Every file in `js/app` directory will be compiled as an entry point by webpack
- - Customizations to build system can be done using variables in `package.json` (`globals`, `mapstore`). _ **TODO** need to be documented_
+ - Customizations to build system can be done using variables in `package.json` (`globals`, `mapstore`).
  - HTML files are now [ejs templates](https://ejs.co/) from mapstore project, and variables are injected inside them (avoiding 2 files for each page)
  - 
-
 
 ##### Back End
 
@@ -219,7 +218,14 @@ The new `pom.xml`  `MapStore.war` includes only
  - `maven-resources-plugin` to copy the content of the `dist` directory inside `mapstore.war`.
  - `tomcat7-maven-plugin` to run the back-end locally 
 
-_**TODO:  ** define standard procedure to add back-end modules like printing, or custom entry points_
+The maven-war-plugin should already allow to override files in the main war. To make this work we need CI of `mapstore.war` on our maven repository.
+
+We need define standard procedure to:
+ - add back-end modules like printing 
+ - overrides / config (e.g. confgure database etc...)
+ - typical customization (e.g. LDAP integration, SPID ...)
+ - Add custom entry points
+
 
 ### Main issues
 
@@ -234,7 +240,11 @@ _**TODO:  ** define standard procedure to add back-end modules like printing, or
   - paths
   - configurations
   - (back-end customizations)
-- [ ] Define how to build of binary, docker etc... (I suppose they can be moved externally in a build flow like jenkins or github actions) 
+       - add back-end modules like printing 
+       - overrides / config (e.g. confgure database etc...)
+       - typical customization (e.g. LDAP integration, SPID ...)
+       - Add custom entry points
+       - [ ] Define how to build of binary, docker etc... (I suppose they can be moved externally in a build flow like jenkins or github actions) 
 - [ ] A comprensive test to verify the effective applicability of this new system to real projects (with many customizations. Possible candidates are c040 or geOrchestra)
 
 - [ ] A mono repo that includes these project could be better for maintenance purposes, in the near future, when this is stable. Need to see `lerna` or `yarn-workspaces`  to simplify the update process. (maybe in a second phase)
