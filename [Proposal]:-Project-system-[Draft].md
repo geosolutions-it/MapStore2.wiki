@@ -231,7 +231,13 @@ We need define standard procedure to:
 
  **TODO** 
 
-## Other TODOS:
+## List of pending tasks
+
+Here a list of pending tasks to complete (draft)
+
+
+### main tasks 
+
 - [ ] Update to webpack 5
 - [ ] create a project type `extension`
 - [ ] define project types and variables (possibly converge to 2 project types: standard + extension), and convensions to customize
@@ -246,6 +252,13 @@ We need define standard procedure to:
        - Add custom entry points
        - [ ] Define how to build of binary, docker etc... (I suppose they can be moved externally in a build flow like jenkins or github actions) 
 - [ ] A comprensive test to verify the effective applicability of this new system to real projects (with many customizations. Possible candidates are c040 or geOrchestra)
+
+### Nice to have / suggestions
+
+- [ ] we should separate the creation script in a different project to avoid to download mapstore dependencies before the time.
+
+
+### Optional/future
 
 - [ ] A mono repo that includes these project could be better for maintenance purposes, in the near future, when this is stable. Need to see `lerna` or `yarn-workspaces`  to simplify the update process. (maybe in a second phase)
 
