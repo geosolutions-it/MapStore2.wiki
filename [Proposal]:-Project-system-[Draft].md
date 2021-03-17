@@ -229,7 +229,9 @@ We need define standard procedure to:
 
 ### Main issues
 
- **TODO** 
+- This system doesn't requires that all the parts of the project are retrieved by version. Not having a mono-repo in this case may make things hard, and need a CI system and a versioning system well defined. Anyway npm allows to use git links or file links to work with "snapshots" versions
+
+ **TODO** to complete list
 
 ## List of pending tasks
 
@@ -263,7 +265,7 @@ Here a list of pending tasks to complete (draft)
 
 ### Optional/future
 
-- [ ] A mono repo that includes these project could be better for maintenance purposes, in the near future, when this is stable. Need to see `lerna` or `yarn-workspaces`  to simplify the update process. (maybe in a second phase)
+- [ ] A mono repo that includes these project could be better for maintenance purposes, in the near future, when this is stable. Need to see [lerna](https://github.com/lerna/lerna) or `yarn-workspaces` to simplify the update process. (maybe in a second phase)
 
 
 
