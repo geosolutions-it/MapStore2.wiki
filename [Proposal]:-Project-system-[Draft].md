@@ -226,9 +226,17 @@ _**TODO:  ** define standard procedure to add back-end modules like printing, or
  **TODO** 
 
 ## Other TODOS:
-_**TODO:  ** build of binary, docker etc... (I suppose they can be moved externally in a build flow like jenkins or github actions) _
-- [ ] A comprensive test to verify the effective applicability of this new system to real projects (with many customizations. Possible candidates are c040 or geOrchestra)
 - [ ] Update to webpack 5
+- [ ] create a project type `extension`
+- [ ] define project types and variables (possibly converge to 2 project types: standard + extension), and convensions to customize
+  - themes 
+  - pages (html and/or single page app pages)
+  - paths
+  - configurations
+  - (back-end customizations)
+- [ ] Define how to build of binary, docker etc... (I suppose they can be moved externally in a build flow like jenkins or github actions) 
+- [ ] A comprensive test to verify the effective applicability of this new system to real projects (with many customizations. Possible candidates are c040 or geOrchestra)
+
 - [ ] A mono repo that includes these project could be better for maintenance purposes, in the near future, when this is stable. Need to see `lerna` or `yarn-workspaces`  to simplify the update process. (maybe in a second phase)
 
 
