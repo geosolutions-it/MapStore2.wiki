@@ -28,4 +28,5 @@ The release is made of 7 phases.
 6. Public releations
     1. Blog post
     2. mailing list
-7 Close
+7. Close
+    1. Close the issue and the milestone (or zenhub release)
