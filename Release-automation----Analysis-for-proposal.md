@@ -1,6 +1,30 @@
+# Overview
+The goal of this improvement is to improve and automate the release procedure in MapStore
+
+## Proposed By
+
+- Lorenzo Natali
+
+## Assigned to Release
+
+The proposal is for 2022.02.00 or future. 
+
+## State
+- [x] Under Discussion
+- [ ] In Progress
+- [ ] Completed
+- [ ] Rejected
+- [ ] Deferred
+
+## Motivation
+
+Creating a mapstore release takes a lot of time and resources, trying to automate at least some steps of it can help to be more productive and remove work load from the MapStore team.
+
+# Proposal 
+
 ## Initial status
 
-Given that the [#7165](https://github.com/geosolutions-it/MapStore2/issues/7165) has been done, this document what to analyze the current release procedure in order to identify the points that can be automated.
+Given that the [#7165](https://github.com/geosolutions-it/MapStore2/issues/7165) will been completed, this document what to analyze the current release procedure in order to identify the points that can be automated.
 
 The release is made of 7 phases.
 
@@ -9,7 +33,8 @@ The release is made of 7 phases.
      2. create the branch <sup>1</sup>
      3. **on master branch** Increase versions (`package.json` verson , `pom.xml` snapshot for `mapstore-services` and other) <sup>1</sup>
      4. **On release branch** Fix dependencies to **not** use `-SNAPSHOT` (`geostore`, `http-proxy`, `mapfish-print`, ...)<sup>1</sup>
-     5. Create read the docs for the release branch <sup>1</sup>
+     5. Setup jenkins for stable branch on QA
+     6. Create read the docs for the release branch <sup>1</sup>
 2. **Testing / Backports / Fixes**
 3. **Release Preparation**
     1. Fix versions for `mapstore-services` and other modules (`pom.xml`)
@@ -24,6 +49,7 @@ The release is made of 7 phases.
     6. publish the release (this creates a new tag)
     7. Create read the docs for the release tag
     8. Publish **MapStoreExtension** release (it has it's own steps). 
+    9. Publish mapstore demo site running Jenkins 
 5. **Post release**
     1. Reset versions to SNAPSHOT, increase package.json to next minor.
     2. on master branch:
@@ -44,7 +70,10 @@ The release is made of 7 phases.
 
 ## Analysis
 
-Points **1** and **2** have to be manual. Point 1 because the dependencies versions have to be set to fixed accordigly with our updates to the various libraries. At least until geostore and proxy are outside the application. Point 2 bacause we have manual tests.
+Points **1** have to be manual because the dependencies versions have to be set to fixed accordigly with our updates to the various libraries. At least until geostore and proxy are outside the application. 
+There are some commands to *not use snapshot* in maven, but we don't have knowledge of it and automating it may be sometimes dangerous. We can ask to the GeoServer team if they use these commands or what to update GeoServer across releases.
+
+**Point 2** have to be manual bacause we have manual tests.
 
 **Point 3.1**  could be automated (it is the execution of one command `mvn versions:set -DnewVersion=<VERSION> -DprocessAllModules -DgenerateBackupPoms=false`. )**3.2** and **3.3** maybe automated but we have to investigate. We may not need to update the template if we adopt the new project system. 
 
@@ -70,10 +99,6 @@ The release is partially automatic, we can improve it by:
  - automatic upload and release creation on github (I don't think is so useful). 
 
 So the improvements here hare essentially to be done on MapStoreExtension. 
-
-
-
-
 
 ### about automating Post release (Point 5)
 
