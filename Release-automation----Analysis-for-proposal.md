@@ -18,7 +18,7 @@ The release is made of 7 phases.
     4. commit all these changes and the stable branch.
 4. **Release** 
     2. Trigger mapstore releaser
-    3. Release `mapstore-services` and other modules on maven repo 
+    3. Release `mapstore-services` and other modules on maven repo (**this should be moved to the mapstore-releaser task**)
     4. Download the artifacts (binary, war, printing-module) and upload them in the release. 
     5. Upload artifacts to a **new** draft release, pointing to the latest commit of the branch (with fixed versions) 
     6. publish the release (this creates a new tag)
@@ -39,24 +39,50 @@ The release is made of 7 phases.
 
 *notes*
 <sup>1<sup> Only for major release. 
-<sup>2<sup> This can be done by the mapstore-releaser (snapshot build for the current stable should also be deployed in CI/CD). 
-<sup>3<sup> The changelog have to be changed to work on new releases for github (actually they are based on milestones).
+<sup>2<sup> The changelog have to be changed to work on new releases for github (actually they are based on milestones).
 
 ## Analysis
 
 Points **1** and **2** have to be manual. Point 1 because the dependencies versions have to be set to fixed accordigly with our updates to the various libraries. At least until geostore and proxy are outside the application. Point 2 bacause we have manual tests.
 
-**Point 3.1**  could be automated (it is the execution of one command `mvn versions:set -DnewVersion=<VERSION> -DprocessAllModules -DgenerateBackupPoms=false`. **3.2** and **3.3** maybe automated but we have to investigate. We may not need to update the template if we adopt the new project system. 
+**Point 3.1**  could be automated (it is the execution of one command `mvn versions:set -DnewVersion=<VERSION> -DprocessAllModules -DgenerateBackupPoms=false`. )**3.2** and **3.3** maybe automated but we have to investigate. We may not need to update the template if we adopt the new project system. 
 
 **Point 4** is already mostly automatic. Publishing of the packages and creation of the release can be automated. Anyway is not that work. Moreover we want to manually edit the github release, so this is not needed. 
 
-**Point 5** have to be done manually in any case. 
+**Point 5.1** can be automated (it is one command that can be parametrized), but 5.2 and 5.3 have to be done manually in any case. 
 
 **Point 6 and 7** are human driven. 
 
-## Suggestions
+So basically the only procedures of **points 3, 4 and 5** can be automated, at least partially. 
 
-We could remove the changelog in order to simplify a little more. We could improve our CI/CD to deploy dependencies and maven packages that are missing to simplify the amount of manual work and avoid mistakes. 
+### about automating Release Preparation (Point 3)
+
+The phase 3 (apart from changelog that needs to be managed separately ) includes essentially the fix of the version on `pom.xml` files. This can be done using a command. Anyway some template `pom.xml` for the project generator have to be updated too.
+
+In particular, the version of `mapstore-services` should be consistent with the dependency of the generated project's `pom.xml`. We can automate this with a string replacement, but it can be hard and may be difficult to maintain. 
+
+
+### about automating Release (Point 4)
+
+The release is partially automatic, we can improve it by: 
+ - automate release of mapstoreExtension (maybe github actions or jenkins?)
+ - automatic upload and release creation on github (I don't think is so useful). 
+
+So the improvements here hare essentially to be done on MapStoreExtension. 
+
+
+
+
+
+### about automating Post release (Point 5)
+
+Same as Point 3, but restoring the snapshot. The tasks on master could be removed (changelog, release procedure updates). 
+
+## Ideas
+
+- We could remove the publishing of the changelog in order to simplify a little more. We can rely on release notes and the automatic features of release of github (compare, etc...) to get the list of things. **We need to see how to review changelog before `2022.01.01` because current changelogs rely on milestones, but we are not using anymore, in favor of ZenHub releases.  
+- We could improve our CI/CD to deploy dependencies and maven packages that are missing to simplify the amount of manual work and avoid mistakes. In particular we should make jenkins deploy java artifacts for all the branches (stable, master) and also mapstore-releaser (for fixed versions of the artifacts). 
+
 
 ## Conclusions
 
