@@ -37,19 +37,19 @@ The release is made of 7 phases.
      6. Create read the docs for the release branch <sup>1</sup>
 2. **Testing / Backports / Fixes**
 3. **Release Preparation**
-    1. Fix versions for `mapstore-services` and other modules (`pom.xml`)
-    2. Update template `pom.xml`
-    3. Update changelog <sup>3<sup>
-    4. commit all these changes and the stable branch.
+     1. Fix versions for `mapstore-services` and other modules (`pom.xml`)
+     2. Update template `pom.xml`
+     3. Update changelog <sup>3<sup>
+     4. commit all these changes and the stable branch.
 4. **Release** 
-    2. Trigger mapstore releaser
-    3. Release `mapstore-services` and other modules on maven repo (**this should be moved to the mapstore-releaser task**)
-    4. Download the artifacts (binary, war, printing-module) and upload them in the release. 
-    5. Upload artifacts to a **new** draft release, pointing to the latest commit of the branch (with fixed versions) 
-    6. publish the release (this creates a new tag)
-    7. Create read the docs for the release tag
-    8. Publish **MapStoreExtension** release (it has it's own steps). 
-    9. Publish mapstore demo site running Jenkins 
+     1. Trigger mapstore releaser
+     2. Release `mapstore-services` and other modules on maven repo (**this should be moved to the mapstore-releaser task**)
+     3. Download the artifacts (binary, war, printing-module) and upload them in the release. 
+     4. Upload artifacts to a **new** draft release, pointing to the latest commit of the branch (with fixed versions) 
+     5. publish the release (this creates a new tag)
+     6. Create read the docs for the release tag
+     7. Publish **MapStoreExtension** release (it has it's own steps). 
+     8. Publish mapstore demo site running Jenkins 
 5. **Post release**
     1. Reset versions to SNAPSHOT, increase package.json to next minor.
     2. on master branch:
