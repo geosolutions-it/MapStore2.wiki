@@ -134,7 +134,7 @@ So point 4 will become simply:
 4. Create readthedocs for the release tag (we may be able automate also this)
 
 Moreover, some maintaince overload is due to: 
- - migration guidelines and apply: not completed new project system: it may improve the migration guideline work for the future. ( after a first difficulty of migrating to new project system, should benefit of the new work). 
- - management of dependencies across projects ( geostore, http-proxy, mapfish-print and mapstore). This can be helped both by using the new project system
+ - migration guidelines: new project system: it may improve the migration guideline work for the future. ( after a first difficulty of migrating to new project system, should benefit of the new work). 
+ - management of dependencies across projects ( geostore, http-proxy, mapfish-print and mapstore). This can be helped both by using the new project system and / or include them in MapStore github repo
  - mapstore extension with the new project system may make easier to test and automate. 
 
