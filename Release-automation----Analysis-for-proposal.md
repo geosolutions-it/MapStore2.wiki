@@ -47,12 +47,13 @@ The release is made of 7 phases.
      3. Download the artifacts (binary, war, printing-module) and upload them in the release. 
      4. Upload artifacts to a **new** draft release, pointing to the latest commit of the branch (with fixed versions) 
      5. publish the release (this creates a new tag)
-     6. Create read the docs for the release tag
-     7. Publish **MapStoreExtension** release (it has it's own steps). 
+     6. Create readthedocs for the release tag
+     7. Create **MapStoreExtension** release on Github (it has it's own steps, upload artifacts etc.). <sup>3</sup>
      8. Publish mapstore demo site running Jenkins 
 5. **Post release**
     1. Reset versions to SNAPSHOT, increase package.json to next minor.
-    2. on master branch:
+    2. Create 
+    3. on master branch:
           1. Commit changelog <sup>3<sup>
           2. Update release procedure if needed
 6. **Public relations**
@@ -67,6 +68,7 @@ The release is made of 7 phases.
 
 - <sup>1</sup> Only for major release. 
 - <sup>2</sup> The changelog have to be changed to work on new releases for github (actually they are based on milestones).
+- <sup>3</sup> The creation of the new sample extensions release start before, for testing. 
 
 ## Analysis
 
@@ -122,10 +124,17 @@ Same as Point 3, but restoring the snapshot. The tasks on master could be remove
 ## Conclusions
 
 The procedure will be simplified a lot by #7165. Other improvements can come from:
-- Automating release files creation and maven deploy using github actions
+- Automating release files creation and maven deploy using github actions. We delegate to jenkins only the role of deploying stuff our infrastructure 
 - Other automations can be done for things that have to be committed, but I don't think they will add more complexity without benefits.
+
+So point 4 will become simply: 
+1. Create release on Github for MapStore
+2. Create release on Github for MapStoreExtension (this have to be reviewed anyway to anticipate the branching etc... in testing)
+3. Publish mapstore demo by running jenkins ( we may be able to invoke this from github action ? )
+4. Create readthedocs for the release tag
 
 Moreover, some maintaince overload is due to: 
  - migration guidelines and apply: not completed new project system: it may improve the migration guideline work for the future. ( after a first difficulty of migrating to new project system, should benefit of the new work). 
  - management of dependencies across projects ( geostore, http-proxy, mapfish-print and mapstore). This can be helped both by using the new project system
+ - mapstore extension with the new project system may make easier to test and automate. 
 
