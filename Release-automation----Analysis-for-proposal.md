@@ -129,9 +129,9 @@ The procedure will be simplified a lot by #7165. Other improvements can come fro
 
 So point 4 will become simply: 
 1. Create release on Github for MapStore
-2. Create release on Github for MapStoreExtension (this have to be reviewed anyway to anticipate the branching etc... in testing)
-3. Publish mapstore demo by running jenkins ( we may be able to invoke this from github action ? )
-4. Create readthedocs for the release tag
+2. Create release on Github for MapStoreExtension (this have to be reviewed anyway to anticipate the branching and testing etc... in testing)
+3. Publish mapstore demo by running jenkins ( we may be able to automate also this triggering the build from github action )
+4. Create readthedocs for the release tag (we may be able automate also this)
 
 Moreover, some maintaince overload is due to: 
  - migration guidelines and apply: not completed new project system: it may improve the migration guideline work for the future. ( after a first difficulty of migrating to new project system, should benefit of the new work). 
