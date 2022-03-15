@@ -123,6 +123,7 @@ Same as Point 3, but restoring the snapshot. The tasks on master could be remove
 
 The procedure will be simplified a lot by #7165. Other improvements can come from:
 - Automating release files creation and maven deploy using github actions
+- Other automations can be done for things that have to be committed, but I don't think they will add more complexity without benefits.
 
 Moreover, some maintaince overload is due to: 
  - migration guidelines and apply: not completed new project system: it may improve the migration guideline work for the future. ( after a first difficulty of migrating to new project system, should benefit of the new work). 
