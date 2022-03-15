@@ -98,7 +98,16 @@ The release is partially automatic, we can improve it by:
  - automate release of mapstoreExtension (maybe github actions or jenkins?)
  - automatic upload and release creation on github (I don't think is so useful). 
 
-So the improvements here hare essentially to be done on MapStoreExtension. 
+Avoiding to use jenkins for release cration and try to do it fully with github actions may simplify the things, automatically publishing artifacts, and the same can be done on MapStore extension.
+
+https://trstringer.com/github-actions-create-release-upload-artifacts/
+
+In this case we have only to create the release and the artifacts will be published automatically by github. 
+
+Another task to take in consideration is the deploy of mapstore-services and other packages on maven repo. This can still be done by jenkins  (but in this case it should not skip any commit, sometimes it do one build that includes many commits).
+
+Also mvn deploy could be delegated to github, that can monitor multiple branches and do the upload. 
+
 
 ### about automating Post release (Point 5)
 
@@ -112,5 +121,10 @@ Same as Point 3, but restoring the snapshot. The tasks on master could be remove
 
 ## Conclusions
 
-The procedure will be simplified a lot by #7165. Other improvements can come from only from the usage of new project system. (also migration guidelines, after a first difficulty of migrating to new project system, should benefit of the new work). 
+The procedure will be simplified a lot by #7165. Other improvements can come from:
+- Automating release files creation and maven deploy using github actions
+
+Moreover, some maintaince overload is due to: 
+ - migration guidelines and apply: not completed new project system: it may improve the migration guideline work for the future. ( after a first difficulty of migrating to new project system, should benefit of the new work). 
+ - management of dependencies across projects ( geostore, http-proxy, mapfish-print and mapstore). This can be helped both by using the new project system
 
