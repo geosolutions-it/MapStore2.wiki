@@ -38,8 +38,8 @@ The release is made of 7 phases.
 
 
 *notes*
-<sup>1<sup> Only for major release. 
-<sup>2<sup> The changelog have to be changed to work on new releases for github (actually they are based on milestones).
+<sup>1</sup> Only for major release. 
+<sup>2</sup> The changelog have to be changed to work on new releases for github (actually they are based on milestones).
 
 ## Analysis
 
