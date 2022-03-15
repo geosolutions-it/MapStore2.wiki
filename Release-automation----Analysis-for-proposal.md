@@ -80,7 +80,7 @@ So the improvements here hare essentially to be done on MapStoreExtension.
 Same as Point 3, but restoring the snapshot. The tasks on master could be removed (changelog, release procedure updates). 
 
 ## Ideas
-
+- Ask the GeoServer team if they already have some release procedure that automates some parts, for taking inspiration on it. 
 - We could remove the publishing of the changelog in order to simplify a little more. We can rely on release notes and the automatic features of release of github (compare, etc...) to get the list of things. **We need to see how to review changelog before `2022.01.01` because current changelogs rely on milestones, but we are not using anymore, in favor of ZenHub releases.  
 - We could improve our CI/CD to deploy dependencies and maven packages that are missing to simplify the amount of manual work and avoid mistakes. In particular we should make jenkins deploy java artifacts for all the branches (stable, master) and also mapstore-releaser (for fixed versions of the artifacts). 
 
