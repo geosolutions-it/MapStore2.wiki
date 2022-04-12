@@ -1,4 +1,4 @@
-# MapStore Releases 2022
+# Release Calendar 2022
 
 | Version     | Release Date |
 | ----------- | ------------ |
