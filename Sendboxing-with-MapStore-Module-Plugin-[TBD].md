@@ -11,6 +11,7 @@ The goal of this improvement is to allow MapStore runtime load of plugins and th
 The proposal is for 2022.02.00 (first version integrated with GeOrchestra). 
 
 ## State
+
 -[x] Under Discussion
 -[ ] In Progress
 -[ ] Completed
