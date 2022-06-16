@@ -61,21 +61,51 @@ The difference between this solution and the one we want to apply to the main pr
 
 ## Definitions
 
-### MapStore Module
+### MapStore Loader Component
 
-A MapStore module is a **React Component** that implements a specific API to be loaded by MapStore asyncronously. 
+A **MapStore Loader Component** is a **React Component** that uses a specific API, called **module API**, provided by MapStore, to:
+
+- Register Plugins, epics, reducers
+- Optionally unregister epics, reducers **see section about unregister**
+- Call an API callback to notify finalization. 
 
 On component mount, it can : 
+
+- load implementation
+
+On implementation load it can: 
+
 - Register reducers and epics to the store
 - Define/ReDefine plugins implementations (maybe using with loadPlugin). 
 
-On component unmount, the module can optionally
-- Unregister epics and reducers (anyway to provide sandboxing we can apply alternatives. 
-- Unload plugin definition is not necessary.
+On component unmount, the module can **optionally**
+- Unregister epics and reducers
+- Unload plugin definition if it is not necessary.
 
 ## Design
 
+The general idea is to delegate to a MapStore Module Component the possibility to dynamically load implementation of plugins and so register reducers, epics and even **plugins definitions** on the fly. 
 
+### Plugins
+
+Some utility function will allow to transform a plugin into a module with proper options to override some or all their parts.
+The module will remain a plugin, with the difference that on implementation load it can re-define it's own implementation by registering a plugin with the same name. 
+
+In particular a plugin that is a module, can override even it's own definition on the fly, finalizing the load of the implementation. 
+
+**This is the most delicate part of this proposal and so we should verify it with a proof of concept before to proceed with the rest of the implemnentation**
+
+### Flexibility of modular design 
+
+This design allows to modularize MapStore in multiple ways. 
+
+Here some ideas: 
+- A module can load multiple plugins at once. So we can organize code of interoperating plugins in a single modules. 
+- Even a Page can register plugins/epics/reducers instead of the plugin itself. So pages that require some specific plugins may take care of loading them, instad of delegating the plugin to lazy load everything.
+
+For the moment we will try to limit the loading of Modules only by plugin theirself. With this design, we can in the future 
+
+## Suggested Implementation.
 
 ### Store support
 
@@ -87,16 +117,24 @@ Finally we should change the implementation of `augmentStore` to use the new  me
 ### Module support
 
 The module support is provided at `StandardApp` level, with an enhancer called `withModuleSupport`. 
+
 The enhancer, applied **after** the `withExtensions` enhancer, will add the following functionalities:
+
 - Override `pluginsDef` property in a similar way of `withExtensions` registering plugins loaded dynamically. 
 - Adding a `moduleAPI` object to the react context.
 
 the `MapStoreModuleAPI` is an object with the following properties: 
+
 - `registerPlugins`: the function can be called to register a new plugin definition
 - `storeManager` optional reference to storeManager of the store.
 
 The enhancer will be similar to `withExtension`, and it will apply to `pluginsDef` an override/add definition for some plugins. 
 
+## About unregister epics / reducer
+
+This is not properly a requirement, but more an idea that comes from the original needing of sandboxing some extensions, not well written, that may affect the rest of the application.
+ 
+Anyway this may become very hard to manage. We may suggest instead some guidelines for writing plugins. Dynamic loading of the code when effectively used is already an improvement in that way. 
 
 # Suggested Tasks
 
