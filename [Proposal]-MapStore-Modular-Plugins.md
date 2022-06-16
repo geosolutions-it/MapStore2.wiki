@@ -59,19 +59,46 @@ The difference between this solution and the one we want to apply to the main pr
 
 # Proposal
 
-## Definition - MapStore Module
+## Definitions
 
-A MapStore module is a React Component that implements a specific API to be loaded by MapStore asyncronously. 
-Once the module is rendered, it can : 
+### MapStore Module
+
+A MapStore module is a **React Component** that implements a specific API to be loaded by MapStore asyncronously. 
+
+On component mount, it can : 
 - Register reducers and epics to the store
 - Define/ReDefine plugins implementations (maybe using with loadPlugin). 
 
-On unmount, the module can 
-- Unregister epics and reducers
+On component unmount, the module can optionally
+- Unregister epics and reducers (anyway to provide sandboxing we can apply alternatives. 
+- Unload plugin definition is not necessary.
+
+## Design
+
+
+
+### Store support
+
+The store is already provided in the react context. The idea is to add to the store the possibility to add/remove reducers and epics with a **store manager** like [this](https://redux.js.org/usage/code-splitting#using-a-reducer-manager). 
+The manager should have additional functions to register/unregister epics, in the way that actual `augmentStore` does on startup (note the usage of `rootEpic.next(epic)` that doesn't stop the current epics running) with the possibility to unregister the epic too, by name. 
+
+Finally we should change the implementation of `augmentStore` to use the new  methods from `storeManager` Api. 
+
+### Module support
+
+The module support is provided at `StandardApp` level, with an enhancer called `withModuleSupport`. 
+The enhancer, applied **after** the `withExtensions` enhancer, will add the following functionalities:
+- Override `pluginsDef` property in a similar way of `withExtensions` registering plugins loaded dynamically. 
+- Adding a `moduleAPI` object to the react context.
+
+the `MapStoreModuleAPI` is an object with the following properties: 
+- `registerPlugins`: the function can be called to register a new plugin definition
+- `storeManager` optional reference to storeManager of the store.
+
+The enhancer will be similar to `withExtension`, and it will apply to `pluginsDef` an override/add definition for some plugins. 
 
 
 # Suggested Tasks
-
 
 - Optional:
    - [ ] Deprecate `loadPlugin/enabler` in favor of `React.lazy`
