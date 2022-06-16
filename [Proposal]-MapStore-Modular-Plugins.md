@@ -1,4 +1,4 @@
-#Overview
+# Overview
 
 The goal of this improvement is to allow MapStore runtime load of plugins and their side-effects, to reduce the size of the initial JS downloaded and to allow to create extensions that do not affect the other pages.
 
@@ -59,9 +59,24 @@ The difference between this solution and the one we want to apply to the main pr
 
 # Proposal
 
+## Definition - MapStore Module
+
+A MapStore module is a React Component that implements a specific API to be loaded by MapStore asyncronously. 
+Once the module is rendered, it can : 
+- Register reducers and epics to the store
+- Define/ReDefine plugins implementations (maybe using with loadPlugin). 
+
+On unmount, the module can 
+- Unregister epics and reducers
+
 
 # Suggested Tasks
-- [ ] Deprecate 
+
+
+- Optional:
+   - [ ] Deprecate `loadPlugin/enabler` in favor of `React.lazy`
+   - [ ] Replace actual implememtations of `loadPlugin/enabler` for MapImport/Print/ThematicLayer
+
 
 [TBD]
 
