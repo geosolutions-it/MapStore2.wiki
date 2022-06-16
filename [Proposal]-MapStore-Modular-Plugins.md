@@ -103,7 +103,7 @@ Here some ideas:
 - A module can load multiple plugins at once. So we can organize code of interoperating plugins in a single modules. 
 - Even a Page can register plugins/epics/reducers instead of the plugin itself. So pages that require some specific plugins may take care of loading them, instad of delegating the plugin to lazy load everything.
 
-For the moment we will try to limit the loading of Modules only by plugin theirself. With this design, we can in the future 
+For the moment we will try to limit the loading of Modules only by plugin theirself.
 
 ## Suggested Implementation.
 
