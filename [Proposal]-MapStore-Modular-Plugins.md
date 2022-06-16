@@ -61,9 +61,9 @@ The difference between this solution and the one we want to apply to the main pr
 
 ## Definitions
 
-### MapStore Loader Component
+### MapStore Module Component
 
-A **MapStore Loader Component** is a **React Component** that uses a specific API, called **module API**, provided by MapStore, to:
+A **MapStore Module Component** is a **React Component** that uses a specific API, called **module API**, provided by MapStore, to:
 
 - Register Plugins, epics, reducers
 - Optionally unregister epics, reducers **see section about unregister**
