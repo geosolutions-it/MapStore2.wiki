@@ -32,8 +32,8 @@ Actually MapStore provides some partial implementations for dynamic load of plug
 
 The new feature should allow to: 
 
-- [ ] Load the code only when effectively required (e.g. when plugin is rendered)
-- [ ] Allow the extensions to do it too.
+- Load the code only when effectively required (e.g. when plugin is rendered)
+- Allow the extensions to do it too.
 
 After a first investigation and a implmentation attempt, we had a sync with dev team.
 
@@ -55,93 +55,147 @@ The difference between this solution and the one we want to apply to the main pr
 
 - The plugins in this case are loaded in page context. For the main project we should instead load plugins once for all, incrementally on needing
 - A nice to have is to create several modules, reusing and powering the extensions system, in order to make MapStore more modular. 
-- We need also to isolate the side effect as much as possible
+
 
 # Proposal
 
 ## Definitions
 
-### MapStore Module Component
+### Module API
 
-A **MapStore Module Component** is a **React Component** that uses a specific API, called **module API**, provided by MapStore, to:
+An API provided by MapStore `StandardApp` (using an enhancer or some hooks) to the react context to allow to: 
+- Register plugins (with a part called `pluginManager`)
+- register reducers and epics (with a part called `storeManager`)
+
+### MapStore Module Plugin
+
+A **MapStore Module Plugin** is a **MapStore Plugin** that has an initial definition that needs to be completed, using the **module API**, provided by MapStore, to:
 
 - Register Plugins, epics, reducers
-- Optionally unregister epics, reducers **see section about unregister**
-- Call an API callback to notify finalization. 
 
-On component mount, it can : 
+The `PluginContainer` or the `Page` component (to decide at development time) will be enhanced to load plugins implmentations incrementally using the pluginManager, that will cache the implementations, before the plugin have to be effectively rendered.
 
-- load implementation
-
-On implementation load it can: 
+On implementation load the plugin can: 
 
 - Register reducers and epics to the store
-- Define/ReDefine plugins implementations (maybe using with loadPlugin). 
-
-On component unmount, the module can **optionally**
-- Unregister epics and reducers
-- Unload plugin definition if it is not necessary.
+- Define/ReDefine plugins implementations (maybe using with `loadPlugin`). 
 
 ## Design
 
-The general idea is to delegate to a MapStore Module Component the possibility to dynamically load implementation of plugins and so register reducers, epics and even **plugins definitions** on the fly. 
+The general idea is to delegate to the the possibility to dynamically load implementation of plugins and so register reducers, epics and "complete" plugins definitions on the fly. 
+
+The main differences between the solution used in GeoNode and the one proposed here are: 
+
+- Instead of calling `augmentStore` after import, delegate to the plugin function to do the registering plugins/epics/reducers throw the Module API. The load operation in the plugin should be delegated anyway to a Promise, and the caller (to define page or plugincontainer) have to simply wait that all the load promises are resolved to render.
+- We need to evaluate if doing the load operations enhancing the Page or the PluginRenderer, taking into account the possible reuse/refactor of actual `loadPlugin/enabler` system and the needing that may be required at development time (e.g. showing a loading mask...). 
+- Generalizes the `augmentStore` with the concept of `storeManager` and the hook used with the concept of `pluginManager`, delegating to the plugin (usually the module transformation utility for the plugin)
+- The separation between module plugins (GNlazy) should be applied at the later level possible, in the Page/PluginContainer, anyway just before plugin rendering (in the GN implementation is done before, but making it transparent to the rest of the system should simplify the general implementation).
 
 ### Plugins
 
-Some utility function will allow to transform a plugin into a module with proper options to override some or all their parts.
-The module will remain a plugin, with the difference that on implementation load it can re-define it's own implementation by registering a plugin with the same name. 
+A utility function will allow to transform a plugin into a module plugin with proper options to override some or all their parts.
+At development time we will evaluate if makes sense to enhance the current `loadPlugin` API with possibility of adding the rest of the definition of plugin (containers, epics, reducers) or to reimplment it. 
 
-In particular a plugin that is a module, can override even it's own definition on the fly, finalizing the load of the implementation. 
+Also the extensions can be transformed into module plguins using the same utility functions. In this case the `withExtensions` enhancer will load the initial definition of plugin, with its load function, and then when the extension is effectively rendered it will load the rest of the plugin. 
 
 **This is the most delicate part of this proposal and so we should verify it with a proof of concept before to proceed with the rest of the implemnentation**
 
 ### Flexibility of modular design 
 
-This design allows to modularize MapStore in multiple ways. 
+This design that implements the *module API* allows to modularize MapStore in multiple ways. 
 
 Here some ideas: 
-- A module can load multiple plugins at once. So we can organize code of interoperating plugins in a single modules. 
-- Even a Page can register plugins/epics/reducers instead of the plugin itself. So pages that require some specific plugins may take care of loading them, instad of delegating the plugin to lazy load everything.
+
+- The module API can be reused in many context, allowing to load a whole page at runtime, with it's own plugins, in a single bundle.
+- In the future we can extend this API with the possibility to add routes to the router, and so pages. This may make MapStore event more modular and pluggable.
 
 For the moment we will try to limit the loading of Modules only by plugin theirself.
 
-## Suggested Implementation.
+## Suggested Implementation
 
-### Store support
+### Store Mananger
 
 The store is already provided in the react context. The idea is to add to the store the possibility to add/remove reducers and epics with a **store manager** like [this](https://redux.js.org/usage/code-splitting#using-a-reducer-manager). 
 The manager should have additional functions to register/unregister epics, in the way that actual `augmentStore` does on startup (note the usage of `rootEpic.next(epic)` that doesn't stop the current epics running) with the possibility to unregister the epic too, by name. 
 
 Finally we should change the implementation of `augmentStore` to use the new  methods from `storeManager` Api. 
 
-### Module support
+### Module API support
 
 The module support is provided at `StandardApp` level, with an enhancer called `withModuleSupport`. 
 
 The enhancer, applied **after** the `withExtensions` enhancer, will add the following functionalities:
 
 - Override `pluginsDef` property in a similar way of `withExtensions` registering plugins loaded dynamically. 
-- Adding a `moduleAPI` object to the react context.
+- Adding a `moduleAPI` objects to the react context.
 
-the `MapStoreModuleAPI` is an object with the following properties: 
+The `pluginManager` and the `storeManager` will take care of registering and caching registered epics/reducers/plugins. 
 
-- `registerPlugins`: the function can be called to register a new plugin definition
-- `storeManager` optional reference to storeManager of the store.
+### Plugins modularization utility
 
-The enhancer will be similar to `withExtension`, and it will apply to `pluginsDef` an override/add definition for some plugins. 
+A function should be provided to transform a plugin into a module. **note** some epics should need anyway to be loaded at runtime.
+For this reason, the plugin initial definition should allow anyway to register some epics/reducers, while the load allows to register all the epics that are needed at runtime.
 
-## About unregister epics / reducer
+Basically the implementation in MapStore is very good, the only thing to change is to invert the control.
 
-This is not properly a requirement, but more an idea that comes from the original needing of sandboxing some extensions, not well written, that may affect the rest of the application.
- 
-Anyway this may become very hard to manage. We may suggest instead some guidelines for writing plugins. Dynamic loading of the code when effectively used is already an improvement in that way. 
+Actually it has a load function that does the import. 
+
+```javascript
+function toModulePlugin({name, loadModule, overrides}) { // other parameters may be needed
+    const getLazyPlugin = ({pluginManager, storeManager}) => { // functions of Module API passed by the container.
+        return loadModule().then((mod) => {
+            // register plugins and epics to the API
+            };
+        });
+    };
+    getLazyPlugin.isModule = true;
+    return getLazyPlugin;
+
+
+## Isolating epics
+
+The original needing of sandboxing some extensions, not well written, that may affect the rest of the application made we think to allow to unregister epics/reducers.  Anyway this may become very hard to manage. We may suggest instead some guidelines for writing plugins. Dynamic loading of the code when effectively used is already an improvement in that way. 
+
+In order to satisfy this task, we may simply add an option to createPlugin utility (verify it is reusable for extensions) `isolateEpics`. 
+This option should block the epics listening if the component of the plugin is not rendered.
+
+Here some pseudo code to do it:
+
+```javascript
+[...]
+const startStop = new Subject();
+const rendered$ = subject.asObservable();
+
+if(isolateEpics) {
+    // function to isolate an epic 
+    const isolateEpic = () => startStopListening(rendered$.startWith(false))(epic$); // startStopListening function stop listening/emitting when rendered$ has last value is false, restart when true (similar to a semaphore)
+    // enhancer to apply to the plugin component
+    componentEnhancer = Cmp => props => {
+         useEffect( () => {
+              subject.next(true);
+              return () => subject.next(false);
+          }, []);
+
+     }
+     // ...enhance the component
+     // wrap the wpics with isolateEpic
+     epics = Object.entries(epics).reduce( (out, [k, epic]) => ({ [k]: isolateEpic(epic) })
+     // ...return the plugin modified
+}
+
+```
+
 
 # Suggested Tasks
 
+- [ ] Implement storeManager
+- [ ] Implement pluginManager (caching etc...)
+- [ ] Implement support for Module API
+- [ ] Implement utility function
+- [ ] Implement utility to isolate epics
+
 - Optional:
-   - [ ] Deprecate `loadPlugin/enabler` in favor of `React.lazy`
-   - [ ] Replace actual implememtations of `loadPlugin/enabler` for MapImport/Print/ThematicLayer
+   - [ ] Deprecate `loadPlugin/enabler` in favor of `React.lazy` (enabler function can be easely applied to a connect and used with React.lazy to have the same effect of defer the loading of certain big libs to the effective plugin opening). Note: `loadPlugin` is actually used by `withExtension`, anyway we can clean up also that implementation. 
 
 
-[TBD]
 
