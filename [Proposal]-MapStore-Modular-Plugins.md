@@ -13,9 +13,9 @@ The proposal is for 2022.02.00 (first version integrated with GeOrchestra).
 ## State
 
 - [ ] TBD
-- [x] Under Discussion
+- [ ] Under Discussion
 - [ ] In Progress
-- [ ] Completed
+- [X] Completed
 - [ ] Rejected
 - [ ] Deferred
 
