@@ -318,9 +318,12 @@ The wrapper also provides backward compatibility for one who uses the old approa
 ## Pros and Cons
 Cons: 
 
-- `security.integration` must be a **system property** or a **java property** (`-Dsecurity.integration=ldap`) and it can not be set in the data directory, for the limits of this solution.
+- `security.integration` must be a **system property** or a **java property** (`-Dsecurity.integration=ldap`) and it can not be set in the data directory, for the limits of this solution. We can try to avoid this problem with a solution like [this](https://gist.github.com/rponte/3989915) using and `env.properties` in classpath or datadir.
+- After applying this change, the java instance to run need the system property to be set (if no solution found).
 
 Pros: 
+- Easier configuration then building a different profile
+- 
 - Remove build profile for ldap. It can be activated via system property. 
 - Automatically supported by any project (applying migration guidelines on old projects)
 - Backward compatibility for old projects (customized spring security and old classes are not touched)
