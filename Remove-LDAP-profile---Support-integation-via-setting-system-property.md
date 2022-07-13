@@ -23,7 +23,7 @@ TBD
 
 The maintainance of a build profile 
 
-# Tecnical Background
+## Tecnical Background
 
 Actually the build profile is necessary because `spring-security-context.xml` have to be configured differently depending on the desired configuration.
 
@@ -133,6 +133,7 @@ Add this set of alias/beans to the configuration done for ldap.
     -->
 
 ### keycloak-direct-integration
+
 Need simply to add this set of alias and beans at the end of spring security context.
 
 ```xml
@@ -152,7 +153,11 @@ Need simply to add this set of alias and beans at the end of spring security con
 
 
 
-# Proposal
+## Proposal
+
+With these changes we want to allow to activate the integrations using a system property `security.integration=<name>` to activate keycloak-direct, ldap and ldap-direct. All the previous installation will remain backward compatity.
+
+**note**: it must be a **system property** or a **java property** (`-Dsecurity.integration=ldap`) and it can not be set in the data directory, for the limits of this solution.
 
 All the integration consists in :
 
@@ -310,9 +315,18 @@ The wrapper also provides backward compatibility for one who uses the old approa
     <alias name="ldapUserDAO" alias="userDAO"/>
 ```
 
+## Pros and Cons
+Cons: 
+
+- `security.integration` must be a **system property** or a **java property** (`-Dsecurity.integration=ldap`) and it can not be set in the data directory, for the limits of this solution.
+
+Pros: 
+- Remove build profile for ldap. It can be activated via system property. 
+- Automatically supported by any project (applying migration guidelines on old projects)
+- Backward compatibility for old projects (customized spring security and old classes are not touched)
 
 
-# Suggested Tasks
+## Suggested Tasks
 
 The changes are very simple
 
