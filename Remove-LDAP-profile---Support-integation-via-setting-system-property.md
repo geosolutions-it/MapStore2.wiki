@@ -157,7 +157,7 @@ Need simply to add this set of alias and beans at the end of spring security con
 
 With these changes we want to allow to activate the integrations using a system property `security.integration=<name>` to activate keycloak-direct, ldap and ldap-direct. All the previous installation will remain backward compatity.
 
-**note**: it must be a **system property** or a **java property** (`-Dsecurity.integration=ldap`) and it can not be set in the data directory, for the limits of this solution.
+**note**: it must be a **system property** or a **java property** (`-Dsecurity.integration=ldap`) and it can not be set in the data directory, for the limits of this solution. See **Limitations** section to a possible suggested solutions for this.
 
 All the integration consists in :
 
