@@ -306,7 +306,7 @@ The main idea is to use a property `security.integration=ldap|ldap-direct|keyclo
 
 ### security:authentication-manager entry for geostoreLdapProvider
 
-To solve this issue we can create a wrapper for `geostoreLdapProvider` that simply activate only if `geostoreLdapProvider' is present ( using the method `supports [see here](https://stackoverflow.com/questions/49012952/conditional-auth-provider-in-auth-manager)
+To solve this issue we can create a wrapper for `geostoreLdapProvider` that simply activate only if `geostoreLdapProvider` is present ( using the method `supports` [see here](https://stackoverflow.com/questions/49012952/conditional-auth-provider-in-auth-manager)
 
 # Suggested Tasks
 
