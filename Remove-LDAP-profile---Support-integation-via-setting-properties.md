@@ -156,14 +156,19 @@ Need simply to add this set of alias and beans at the end of spring security con
 
 All the integration consists in :
 
-1. adding something to the spring security context.
-2. Moreover we also need, only for LDAP configurations, to add `geostoreLdapProvider` to `security:authentication-manager`.
+1. Only for LDAP configurations, to add `geostoreLdapProvider` to `security:authentication-manager`.
+2. adding something to the spring security context.
+
 
 The main idea is to use a property `security.integration=ldap|ldap-direct|keycloak-direct|default` and use this value to : 
-- Include some files in the spring context
 - activate the `security:authentication-manager` ldap entry (by wrapping the ldap tool and the default and overriding the method `supports`)
+- Include some files in the spring context based on the property `security.integration`
 
-## 1 Add content to spring-security
+### 1. security:authentication-manager entry for geostoreLdapProvider
+
+To solve this issue we can create a wrapper for `geostoreLdapProvider` that simply activate only if `geostoreLdapProvider` is present ( using the method `supports` [see here](https://stackoverflow.com/questions/49012952/conditional-auth-provider-in-auth-manager)
+
+## 2. Add content to spring-security
 
 - add an import entry to the end of the file like this, in project and product.
 ```xml
@@ -304,9 +309,7 @@ The main idea is to use a property `security.integration=ldap|ldap-direct|keyclo
     <alias name="ldapUserDAO" alias="userDAO"/>
 ```
 
-### security:authentication-manager entry for geostoreLdapProvider
 
-To solve this issue we can create a wrapper for `geostoreLdapProvider` that simply activate only if `geostoreLdapProvider` is present ( using the method `supports` [see here](https://stackoverflow.com/questions/49012952/conditional-auth-provider-in-auth-manager)
 
 # Suggested Tasks
 
