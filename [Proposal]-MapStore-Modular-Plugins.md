@@ -164,16 +164,19 @@ Here some pseudo code to do it:
 ```javascript
 [...]
 const startStop = new Subject();
-const rendered$ = subject.asObservable();
+const rendered$ = startStop.asObservable();
 
 if(isolateEpics) {
-    // function to isolate an epic 
-    const isolateEpic = () => startStopListening(rendered$.startWith(false))(epic$); // startStopListening function stop listening/emitting when rendered$ has last value is false, restart when true (similar to a semaphore)
+    // function to isolate an epic (this is only a attempt implementation, please try and see what makes sense).
+    const isolateEpic = (epic) => (action$, store) => epic(action$.let(semaphore(rendered$.startWith(false))), store).let(semaphore(
+            rendered$.startWith(false)
+        ))
+    
     // enhancer to apply to the plugin component
     componentEnhancer = Cmp => props => {
          useEffect( () => {
-              subject.next(true);
-              return () => subject.next(false);
+              startStop.next(true);
+              return () => startStop.next(false);
           }, []);
 
      }
