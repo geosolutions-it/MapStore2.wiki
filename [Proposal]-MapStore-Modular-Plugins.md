@@ -150,7 +150,7 @@ function toModulePlugin({name, loadModule, overrides}) { // other parameters may
     };
     getLazyPlugin.isModule = true;
     return getLazyPlugin;
-
+```
 
 ## Isolating epics
 
