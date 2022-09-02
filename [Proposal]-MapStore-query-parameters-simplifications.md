@@ -18,7 +18,7 @@ The proposal is for 2022.02.01
 
 ## Proposal
 
-The goal is to leverage the current actions system in order to reduce the impact on the existing code base as well as to introduce a simplified mode for managing query parameters through GET requests. Therefore, the current implementation will remain available anyway.
+The goal is to leverage the current actions system in order to reduce the impact on the existing code base as well as to introduce a simplified mode for managing query parameters through GET requests. Therefore, the current implementation as currently described in [`online documentation`](https://mapstore.readthedocs.io/en/latest/developer-guide/map-query-parameters/) will remain available anyway.
 
 The final result will allow to use a simplified set of query parameters for the purpose. 
 
