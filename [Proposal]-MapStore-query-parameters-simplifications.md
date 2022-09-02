@@ -113,7 +113,7 @@ The new parameter will allow to specify the layer name to be loaded from the con
 
 Example:
 
-#/viewer/openlayers/{map_id}?background=workspace:layer
+`#/viewer/openlayers/{map_id}?background=workspace:layer`
 
 If that parameter is speficified as a query parameter in the URL the specified background layer will be added and activated in the Background Selector.
  
