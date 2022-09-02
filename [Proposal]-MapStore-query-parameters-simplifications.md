@@ -38,6 +38,10 @@ Some existing actions that are effectively relevant for this work:
 - Map Info (SEARCH:SEARCH_WITH_FILTER)
 - Add Layers (CATALOG:ADD_LAYERS_FROM_CATALOGS)
 
+New parameter to be added:
+
+- background: to allow to add a map background to the map and activate it
+
 ### featureInfo
 
 In the simplified mode there will be simply possible to specify the coordinates of the Identify request. 
@@ -102,4 +106,14 @@ or, for example:
 
 `#/viewer/openlayers/{map_id}?addLayers=topp:states&actions=[{"type":"SEARCH:SEARCH_WITH_FILTER","cql_filter":"STATE_FIPS=34","layer":"topp:states"}`
 
+### background
+
+There is anyway the need to have a query parameter to be able to specify the desired background layer in the URL. 
+The new parameter will allow to specify the layer name to be loaded from the configured default source (as specified above) if its type is one of the supported for background layers: WMS or WMTS
+
+Example:
+
+#/viewer/openlayers/{map_id}?background=workspace:layer
+
+If that parameter is speficified as a query parameter in the URL the specified background layer will be added and activated in the Background Selector.
  
