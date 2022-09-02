@@ -83,7 +83,11 @@ using simple query parameters like:
 
 `#/viewer/openlayers/{map_id}?addLayers=workspace1:layer1,workspace2:layer2,workspace3:layer3&layerFilters="NAME1='value1'","NAME2='value2'","NAME3='value3'"`
 
-The logic will be the same, therefore the layers present in the **addLayers** list will be added to the existing map as usual and CQL filters present in the **layerFilters** list will be applied to the corresponding layers respecting the same sequence of the **addLayers** list. 
+The logic will be the same, therefore the layers present in the **addLayers** list will be added to the existing map as usual and CQL filters present in the **layerFilters** list will be applied to the corresponding layers respecting the same sequence of the **addLayers** list. Therefore:
+
+workspace1:layer1 -> NAME1='value1'
+workspace2:layer2 -> NAME2='value2'
+workspace3:layer3 -> NAME3='value3'
 
 This simplified method has the only limitation that it is not possible to add layers from different sources. A default source will be used instead in this case. That default source (the same supported source types of the corresponding action) will be defined through a new dedicated configuration property in _localConfig_ instead of using the default of the catalog tool. This choice want to ensure that:
 
