@@ -48,7 +48,7 @@ In the simplified mode there will be simply possible to specify the coordinates 
 
 **Example:**
 
-`#/viewer/openlayers/{map_id}?featureinfo=43.077,12.656`
+`#/viewer/openlayers/{map_id}?featureinfo={lat},{lon}`
 
 ### Map Info
 
