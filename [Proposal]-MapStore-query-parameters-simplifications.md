@@ -44,7 +44,7 @@ New parameter to be added:
 
 ### featureInfo
 
-In the simplified mode there will be simply possible to specify the coordinates of the Identify request. 
+In the simplified mode it will be possible to specify only the coordinates to be used for the Identify request. 
 
 **Example:**
 
