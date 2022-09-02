@@ -93,7 +93,7 @@ The logic will be the same, therefore the layers present in the **addLayers** li
 - workspace2:layer2 -> NAME2='value2'
 - workspace3:layer3 -> NAME3='value3'
 
-This simplified method has the only limitation that it is not possible to add layers from different sources. A default source will be used instead in this case. That default source (the same supported source types of the corresponding action) will be defined through a new dedicated configuration property in _localConfig_ instead of using the default of the catalog tool. This choice want to ensure that:
+This simplified method has the only limitation that it is not possible to add layers from different sources. A default source will be used instead in this case. That default source (that should be one of the same supported source types of the corresponding action) will be defined through a new dedicated configuration property in _localConfig_ instead of using the default of the catalog tool. That new dedicated property can be configured with a complete source configuration as well as with only the ID of one of the sources listed for the catalog tool in localConfig. This choice wants to ensure that:
 
 - The same source will be used for all viewers (maps, contexts)
 - One of the supported source type is used: WMS, WMTS and WFS 
@@ -115,5 +115,5 @@ Example:
 
 `#/viewer/openlayers/{map_id}?background=workspace:layer`
 
-If that parameter is speficified as a query parameter in the URL the specified background layer will be added and activated in the Background Selector.
+If that parameter is speficified as a query parameter in the URL the background layer will be added and activated in the Background Selector.
  
