@@ -10,12 +10,9 @@
 [Work with Epics](https://docs.google.com/presentation/d/1Ts-yZGc12VMr9oG8xMqwptUmMjdsKI2uZh4Mr5shYhA/edit?usp=sharing)
 
 ## Proposals
-[Support for vector layers editing](https://github.com/geosolutions-it/MapStore2/wiki/Support-for-vector-layers-editing)
-
-[TOC Review](https://github.com/geosolutions-it/MapStore2/wiki/TOC-Review)
-
 [Extension system](https://github.com/geosolutions-it/MapStore2/wiki/%5BProposal%5D:-Extension-System)
 
+[Query parameters simplicications](https://github.com/geosolutions-it/MapStore2/wiki/%5BProposal%5D-MapStore-query-parameters-simplifications)
 
 ## Guidelines
 Basic Principles (TBD)
