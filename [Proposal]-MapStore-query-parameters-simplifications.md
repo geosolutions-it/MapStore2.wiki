@@ -110,7 +110,7 @@ or, for example:
 ### background
 
 There is anyway the need to have a query parameter to be able to specify the desired background layer in the URL. 
-The new parameter will allow to specify the layer name to be loaded from the configured default source (as specified above) if its type is one of the supported for background layers: WMS or WMTS
+The new parameter will allow to specify the layer name to be loaded from the configured default source (as specified above) if its type is one of the supported for background layers: WMS or WMTS. Otherwise the parameter will be ignored.
 
 Example:
 
