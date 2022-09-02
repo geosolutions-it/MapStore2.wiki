@@ -22,7 +22,7 @@ The goal is to leverage the current actions system in order to reduce the impact
 
 The final result will allow to use a simplified set of query parameters for the purpose.
 
-What are existing parameters that don't need to be considered for this enhancement because thay are already simple to use:
+What are existing parameters that don't need to be considered for this enhancement because they are already simple to use:
 
 - Center
 - Zoom
@@ -48,7 +48,7 @@ In the simplified mode there will be simply possible to specify the coordinates 
 
 ### Map Info
 
-A new set of query parameters will be introduced for this. At loading time of the viewer MS will be able to converts those parameters in the corresponding action (_SEARCH:SEARCH_WITH_FILTER_) and execute it.
+A new set of query parameters will be introduced for this. At loading time of the viewer MapStore will be able to converts those parameters in the corresponding action (_SEARCH:SEARCH_WITH_FILTER_) and execute it.
 
 **Example:**
 
@@ -66,7 +66,7 @@ using simple query parameters like:
 
 ### Add Layers
 
-Using the same logic a new set of query parameters will be introduced for this too. At loading time of the viewer MS will be able to converts those parameters in the corresponding action (_CATALOG:ADD_LAYERS_FROM_CATALOGS_) and execute it.
+Using the same logic as before a new set of query parameters will be introduced for this too. At loading time of the viewer MapStore will be able to converts those parameters in the corresponding action (_CATALOG:ADD_LAYERS_FROM_CATALOGS_) and execute it.
 
 **Example:**
 
@@ -74,7 +74,7 @@ It will be possible to run this action:
 
 `{`
     `"type": "CATALOG:ADD_LAYERS_FROM_CATALOGS",`
-    `"layers": ["workspace1:layer1", "workspace2:layer2", "workspace:externallayername"],`
+    `"layers": ["workspace1:layer1", "workspace2:layer2", "workspace3:layer3"],`
     `"sources": ["catalog1", "catalog2", {"type":"WMS","url":"https://example.com/wms"}],`
     `"options": [{"params":{"CQL_FILTER":"NAME1='value1'"}}, {"params":{"CQL_FILTER":"NAME2='value2'"}}, {"params":{"CQL_FILTER":"NAME3='value3'"}}]`
 `}`
