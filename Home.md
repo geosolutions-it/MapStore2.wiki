@@ -12,7 +12,7 @@
 ## Proposals
 [Extension system](https://github.com/geosolutions-it/MapStore2/wiki/%5BProposal%5D:-Extension-System)
 
-[Query parameters simplification](https://github.com/geosolutions-it/MapStore2/wiki/%5BProposal%5D-MapStore-query-parameters-simplifications)
+[Query parameters simplification](https://github.com/geosolutions-it/MapStore2/wiki/%5BProposal%5D-MapStore-query-parameters-simplification)
 
 ## Guidelines
 Basic Principles (TBD)
