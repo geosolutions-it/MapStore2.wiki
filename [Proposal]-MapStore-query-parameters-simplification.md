@@ -80,24 +80,21 @@ It will be possible to run this action:
 `{`
     `"type": "CATALOG:ADD_LAYERS_FROM_CATALOGS",`
     `"layers": ["workspace1:layer1", "workspace2:layer2", "workspace3:layer3"],`
-    `"sources": ["catalog1", "catalog2", {"type":"WMS","url":"https://example.com/wms"}],`
+    `"sources": ["catalog1", "catalog2"],`
     `"options": [{"params":{"CQL_FILTER":"NAME1='value1'"}}, {"params":{"CQL_FILTER":"NAME2='value2'"}}, {"params":{"CQL_FILTER":"NAME3='value3'"}}]`
 `}`
  
 using simple query parameters like:
 
-`#/viewer/openlayers/{map_id}?addLayers=workspace1:layer1,workspace2:layer2,workspace3:layer3&layerFilters="NAME1='value1'","NAME2='value2'","NAME3='value3'"`
+`#/viewer/openlayers/{map_id}?addLayers=workspace1:layer1;catalog1,workspace2:layer2;catalog2,workspace3:layer3&layerFilters="NAME1='value1'","NAME2='value2'","NAME3='value3'"`
 
-The logic will be the same, therefore the layers present in the **addLayers** list will be added to the existing map as usual and CQL filters present in the **layerFilters** list will be applied to the corresponding layers respecting the same sequence of the **addLayers** list. Therefore:
+The logic will be the same, therefore the layers present in the **addLayers** list will be added to the existing map as usual and CQL filters present in the **layerFilters** list will be applied to the corresponding layers respecting the same sequence of the **addLayers** list. The value after semicolon represents as usual the source ID used to load the layer; if no value is specified the usual default catalog source is used. Therefore:
 
-- workspace1:layer1 -> NAME1='value1'
-- workspace2:layer2 -> NAME2='value2'
-- workspace3:layer3 -> NAME3='value3'
+- workspace1:layer1 -> NAME1='value1' -> loaded from catalog source of ID _catalog1_ (eg. in localConfig or context config)
+- workspace2:layer2 -> NAME2='value2' -> loaded from catalog source of ID _catalog2_ (eg. in localConfig or context config)
+- workspace3:layer3 -> NAME3='value3' -> loaded from the default catalog source (eg. as configured in localConfig or context config)
 
-This simplified method has the only limitation that it is not possible to add layers from different sources. A default source will be used instead in this case. That default source (with one of the same supported source types of the corresponding action) will be defined through a new dedicated configuration property in _localConfig_ instead of using the default of the catalog tool. That new dedicated property can be configured with a complete source configuration as well as with only the ID of one of the sources listed for the catalog tool in _localConfig_. This choice wants to ensure that:
-
-- The same source will be used for all viewers (maps, contexts)
-- One of the supported source type is used: WMS, WMTS and WFS 
+With respect to the action, this simplified method has the only limitation that it is not possible to add layers from arbitrary sources than the ones already present in the configuration. As with the action, one of the supported source type is anyway supported: WMS, WMTS and WFS. 
 
 It will be always possible to concatenate query parameters as usual, like:
 
