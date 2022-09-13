@@ -107,11 +107,15 @@ or, for example:
 ### background
 
 There is anyway the need to have a query parameter to be able to specify the desired background layer in the URL. 
-The new parameter will allow to specify the layer name to be loaded from the configured default source (as specified above) if its type is one of the supported for background layers: WMS or WMTS. Otherwise the parameter will be ignored.
+The new parameter will work in the same way of _addLayers_ to allow to specify the layer name to be loaded from one of the supported source types (as specified in the above paragraph) if that type is one of the supported for background layers: WMS or WMTS. Otherwise the parameter will be ignored.
 
 **Example:**
 
-`#/viewer/openlayers/{map_id}?background=workspace:layer`
+`#/viewer/openlayers/{map_id}?background=workspace:layer;catalog1` -> bg layer added from the catalog source with ID _catalog1_
 
-If that parameter is speficified as a query parameter in the URL the background layer will be added and activated in the Background Selector.
+or, following the same logic as above:
+
+`#/viewer/openlayers/{map_id}?background=workspace:layer` -> bg layer added from the default catalog source
+
+If that parameter is specified as a query parameter in the URL the background layer will be added and activated in the Background Selector.
  
