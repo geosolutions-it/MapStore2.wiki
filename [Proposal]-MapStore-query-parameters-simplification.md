@@ -10,8 +10,8 @@ This proposal aims to review the current implementation of [MS query parameters]
 The proposal is for 2022.02.01
 
 ## State
-- [X] Under Discussion
-- [ ] Accepted
+- [] Under Discussion
+- [X] Accepted
 - [ ] In Progress
 - [ ] Completed
 - [ ] Rejected
