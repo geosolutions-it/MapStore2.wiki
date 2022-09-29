@@ -323,10 +323,10 @@ Cons:
 
 Pros: 
 - Easier configuration then building a different profile
-- 
 - Remove build profile for ldap. It can be activated via system property. 
 - Automatically supported by any project (applying migration guidelines on old projects)
 - Backward compatibility for old projects (customized spring security and old classes are not touched)
+- Probably it works also with docker instances (if you can pass the java env properties to the docker instance)
 
 
 ## Suggested Tasks
