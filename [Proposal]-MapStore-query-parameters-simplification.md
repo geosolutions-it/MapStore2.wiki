@@ -13,7 +13,7 @@ The proposal is for 2022.02.01
 - [ ] Under Discussion
 - [ ] Accepted
 - [ ] In Progress
-- [X] Completed
+- [X] Completed (https://github.com/geosolutions-it/MapStore2/issues/8597)
 - [ ] Rejected
 - [ ] Deferred
 
