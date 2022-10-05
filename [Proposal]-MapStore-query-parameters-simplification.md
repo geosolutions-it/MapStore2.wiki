@@ -12,8 +12,8 @@ The proposal is for 2022.02.01
 ## State
 - [ ] Under Discussion
 - [ ] Accepted
-- [X] In Progress
-- [ ] Completed
+- [ ] In Progress
+- [X] Completed
 - [ ] Rejected
 - [ ] Deferred
 
