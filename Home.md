@@ -1,4 +1,4 @@
-[Release Calendar](https://github.com/geosolutions-it/MapStore2/wiki/MapStore-Releases-2022)
+[Release Calendar](https://github.com/geosolutions-it/MapStore2/wiki/MapStore-Release-Calendars)
 
 [Documentation](https://mapstore2.geo-solutions.it/mapstore/docs/)
 
