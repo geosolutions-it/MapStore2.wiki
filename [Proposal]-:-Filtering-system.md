@@ -6,13 +6,6 @@ The goal of this improvement is to improve MapStore filter format to make it:
 - more consistent
 - easy to use in other contexts
 
-This improvement is proposed to support the following features:
-
-- <https://github.com/geosolutions-it/npa-cgg/issues/291>
-- <https://github.com/geosolutions-it/npa-cgg/issues/292>
-- <https://github.com/geosolutions-it/npa-cgg/issues/293>
-- maybe  geosolutions-it/score-platform-geonode#66
-
 ## Proposed By
 
 - Lorenzo Natali
