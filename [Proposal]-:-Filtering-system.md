@@ -16,9 +16,9 @@ The proposal is for 2023.01.00 .
 
 ## State
 
-- [x] Under Discussion
+- [ ] Under Discussion
 - [ ] In Progress
-- [ ] Completed
+- [x] Completed
 - [ ] Rejected
 - [ ] Deferred
 
