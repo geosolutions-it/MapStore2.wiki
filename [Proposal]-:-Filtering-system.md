@@ -12,7 +12,7 @@ The goal of this improvement is to improve MapStore filter format to make it:
 
 ## Assigned to Release
 
-The proposal is for 2022.01.00 (first version integrated with GeOrchestra).
+The proposal is for 2023.01.00 .
 
 ## State
 
