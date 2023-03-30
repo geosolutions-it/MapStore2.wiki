@@ -65,6 +65,10 @@ Actually the 3D map relies on EPSG:4326. We can configure a proper custom [Tilin
 - Testing with various CRS/Tile grids: (also developer need to test) 3pt
 
 
+## Temptative Implementation
+
+This (missing export getResolutionsForProjection from MapUtils) seems to work, but generates some MISS for first testing, to verify
+
 ```diff
 diff --git a/web/client/components/map/openlayers/plugins/WMSLayer.js b/web/client/components/map/openlayers/plugins/WMSLayer.js
 index 87ad6931c..516b376dc 100644
