@@ -42,6 +42,13 @@ We should implement some improvement to MapStore in order to:
    - default tilegrid settings for WMS source (advanced layer settings)
    - layer tilegrid settings for WMS Layer (layer settings)
 
+Here a sample about Tile grid settings button in WMS Source
+
+![image](https://user-images.githubusercontent.com/1279510/228895197-90fcd1aa-fc49-4365-844e-b022aafda2a9.png)
+
+The same will be present in layer settings.
+
+
 
 ## About 3D 
 
