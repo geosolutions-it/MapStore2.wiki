@@ -61,15 +61,15 @@ Actually the 3D map relies on EPSG:4326. We can configure a proper custom [Tilin
 
 ## Tasks Daft
 
-- Properly define new defaults (while deveolping): 1pt
-- Change WMSLayer in OpenLayers to use a `tileGrid` object: 2pt
-- Extract/export proper functionalities from MapUtils  (e.g. get resolutions for map): 1pt
+- Properly define new defaults (while deveolping)
+- Change WMSLayer in OpenLayers to use a `tileGrid` object
+- Extract/export proper functionalities from MapUtils  (e.g. get resolutions for map)
 - UI to insert configurations in WMS source and WMS Layer tile grid configuration (near tile-sizes, a new button, should allow to completely customize tile grid in a dialog): 
-    - allow to define origin(s), tileSize(s),resolutions (or scales) manually: 2-3pt
-    - Reuse the dialog in both layer properties and WMS source: 1pt
-    - Optional: retrieve them from WMTS (GeoServer only, helps to auto-load) 2-3pt
-- Optional: In map settings, allow to configure the scales/resolutions of the map manually: 2-3pt
-- Testing with various CRS/Tile grids: (also developer need to test) 3pt
+    - allow to define origin(s), tileSize(s),resolutions (or scales) manually
+    - Reuse the dialog in both layer properties and WMS source
+    - Optional: retrieve them from WMTS (GeoServer only, helps to auto-load) 
+- Optional: In map settings, allow to configure the scales/resolutions of the map manually
+- Testing with various CRS/Tile grids: (also developer need to test) 
 
 
 ## Temptative Implementation
