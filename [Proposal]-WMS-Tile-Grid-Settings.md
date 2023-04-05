@@ -78,7 +78,7 @@ This (missing export getResolutionsForProjection from MapUtils) seems to work, b
 
 ```diff
 diff --git a/web/client/components/map/openlayers/plugins/WMSLayer.js b/web/client/components/map/openlayers/plugins/WMSLayer.js
-index 87ad6931c..516b376dc 100644
+index 87ad6931c..a7b1dcd8b 100644
 --- a/web/client/components/map/openlayers/plugins/WMSLayer.js
 +++ b/web/client/components/map/openlayers/plugins/WMSLayer.js
 @@ -20,7 +20,7 @@ import { getConfigProp } from '../../../../utils/ConfigUtils';
@@ -127,7 +127,7 @@ index 87ad6931c..516b376dc 100644
 +    // if tileSizes is defined, it overrides tileSize.
 +    // tileSizes is an array of tile sizes for each resolution (array of same length of resolutions)
 +    // other openlayers TileGrid arguments are
-+    const extent = options.extent
++    const extent = options.extentsv
 +        || get(normalizedSrs).getExtent()
 +        || CoordinatesUtils.getExtentForProjection(normalizedSrs).extent;
 +    switch (strategy) {
@@ -161,6 +161,12 @@ index 87ad6931c..516b376dc 100644
 +        });
 +    }
 +};
+ 
+ const createLayer = (options, map) => {
+     const urls = getWMSURLs(isArray(options.url) ? options.url : [options.url]);
+@@ -215,20 +273,14 @@ const createLayer = (options, map) => {
+             })
+         });
      }
 -    const mapSrs = map && map.getView() && map.getView().getProjection() && map.getView().getProjection().getCode() || 'EPSG:3857';
 -    const normalizedSrs = CoordinatesUtils.normalizeSRS(options.srs || mapSrs, options.allowedSRS);
