@@ -151,6 +151,16 @@ index 87ad6931c..516b376dc 100644
 +
 +        });
 +    case 'default':
++    default:
++        return new TileGrid({
++            extent: extent,
++            tileSize,
++            resolutions: MapUtils.getResolutionsForProjection(normalizedSrs),
++            origin: [extent[0], extent[1]]
++            // calculate resolutions?
++        });
++    }
++};
      }
 -    const mapSrs = map && map.getView() && map.getView().getProjection() && map.getView().getProjection().getCode() || 'EPSG:3857';
 -    const normalizedSrs = CoordinatesUtils.normalizeSRS(options.srs || mapSrs, options.allowedSRS);
