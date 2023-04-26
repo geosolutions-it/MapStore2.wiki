@@ -3,11 +3,11 @@
 | Version     | Release Date | MapStore Services Version | Http-Proxy Version |   GeoStore Version    | Mapfish Print Version | Delay            |
 | ----------- | ------------ | ------------------------- | ------------------ | --------------------- | --------------------- | ---------------- |                  
 |v2023.01.00  | March 7      |          1.5.0            |        1.4.0       |         2.0.0         |   geosolutions-2.2.0  |                  |
-|v2023.01.01  | April 26     |          1.5.0            |        1.4.0       |         2.0.0         |   geosolutions-2.2.0  |                  |
-|v2023.01.02  | June 21      |          1.5.0*           |        1.4.0*      |         2.0.0*        |   geosolutions-2.2.0* |                  |
-|v2023.02.00  | September 19 |          1.5.0*           |        1.4.0*      |         2.0.0*        |   geosolutions-2.2.0* |                  |
-|v2023.02.01  | November 8   |          1.5.0*           |        1.4.0*      |         2.0.0*        |   geosolutions-2.2.0* |                  |
-|v2023.02.02  | December 13  |          1.5.0*           |        1.4.0*      |         2.0.0*        |   geosolutions-2.2.0* |                  |
+|v2023.01.01  | April 26     |          1.5.1            |        1.4.0       |         2.0.0         |   geosolutions-2.2.0  |                  |
+|v2023.01.02  | June 21      |          1.5.2*           |        1.4.0*      |         2.0.0*        |   geosolutions-2.2.0* |                  |
+|v2023.02.00  | September 19 |          1.6.0*           |        1.4.0*      |         2.0.0*        |   geosolutions-2.2.0* |                  |
+|v2023.02.01  | November 8   |          1.6.1*           |        1.4.0*      |         2.0.0*        |   geosolutions-2.2.0* |                  |
+|v2023.02.02  | December 13  |          1.6.2*           |        1.4.0*      |         2.0.0*        |   geosolutions-2.2.0* |                  |
 
 *Release number not yet established
 
