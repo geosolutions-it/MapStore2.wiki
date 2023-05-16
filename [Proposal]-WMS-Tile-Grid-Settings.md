@@ -339,7 +339,7 @@ example of layer configuration:
 }
 ```
 
-This is the generateTileGrid function for WMS layer in OpenLayers with an additional check to extract the custom tile grid.
+This is the generateTileGrid function for WMS layer in the OpenLayers implementation of MapStore with an additional check to extract the custom tile grid.
 The tile grid will be selected from the tileGrids array if:
 - if tileGrids property exists
 - the TILED param is applied
@@ -460,4 +460,6 @@ export const getLayerTileMatrixSetsInfo = (url, options) => {
 ```
 
 The UI should also display message error in case tile grids are not available for the custom option.
+
+In this proposal the Catalog tool will be using always the default strategy.
 
