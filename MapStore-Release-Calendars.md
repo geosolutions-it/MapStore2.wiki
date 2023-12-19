@@ -2,16 +2,16 @@
 
 | Version     | Release Date | MapStore Services Version | Http-Proxy Version |   GeoStore Version    | Mapfish Print Version | Delay            |
 | ----------- | ------------ | ------------------------- | ------------------ | --------------------- | --------------------- | ---------------- |                  
-|v2024.01.00  | March 12     |          1.7.0            |        1.5.0       |         2.1.0         |          2.3.0**      |                  |
-|v2024.01.01  | April 30     |          1.7.1            |        1.5.0       |         2.1.0         |          2.3.0**      |                  |
-|v2024.01.02  | June 25      |          1.7.2            |        1.5.0       |         2.1.0         |          2.3.0**      |                  |
-|v2024.02.00  | September 24 |          1.8.0            |        1.5.0*      |         2.1.0*        |          2.3.0**      |                  |
-|v2024.02.01  | November 5   |          1.8.1            |        1.5.0*      |         2.1.0*        |          2.3.0**      |                  |
-|v2024.02.02  | December 10  |          1.8.2            |        1.5.0*      |         2.1.0*        |          2.3.0**      |                  |
+|v2024.01.00  | March 12     |          1.7.0            |        1.5.0       |         2.1.0         |          2.3.1**      |                  |
+|v2024.01.01  | April 30     |          1.7.1            |        1.5.0       |         2.1.0         |          2.3.1**      |                  |
+|v2024.01.02  | June 25      |          1.7.2            |        1.5.0       |         2.1.0         |          2.3.1**      |                  |
+|v2024.02.00  | September 24 |          1.8.0            |        1.5.0*      |         2.1.0*        |          2.3.1**      |                  |
+|v2024.02.01  | November 5   |          1.8.1            |        1.5.0*      |         2.1.0*        |          2.3.1**      |                  |
+|v2024.02.02  | December 10  |          1.8.2            |        1.5.0*      |         2.1.0*        |          2.3.1**      |                  |
 
 *Release number not yet established
 
-**New [print-lib 2.3.0 version](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.3.0) coming from https://github.com/mapfish/mapfish-print-v2
+**New print-lib version coming from https://github.com/mapfish/mapfish-print-v2
 
 # Release Calendar 2023
 
