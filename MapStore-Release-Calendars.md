@@ -10,6 +10,7 @@
 |v2024.02.02  | December 10  |          1.8.2            |        1.5.0*      |         2.1.0*        |          2.3.0**      |                  |
 
 *Release number not yet established
+
 **New [print-lib 2.3.0 version](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.3.0) coming from https://github.com/mapfish/mapfish-print-v2
 
 # Release Calendar 2023
