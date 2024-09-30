@@ -9,7 +9,7 @@
 
 [MapStore Improvement Proposals](aaa)
 
-[Project Steering Committee](aa)
+[Project Steering Committee](https://github.com/geosolutions-it/MapStore2/wiki/Project-Steering-Committee)
 
 
 ## Presentations
