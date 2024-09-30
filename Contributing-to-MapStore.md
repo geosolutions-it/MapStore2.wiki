@@ -2,8 +2,9 @@
 
  1. [Getting Involved](#getting-involved)
  2. [Reporting Bugs](#reporting-bugs)
- 3. [Contributing Code](#contributing-code)
+ 3. [Contributing Code](#contributing-code) ([here](#recommendations-for-contributing-code-changes-to-mapstore-source) more recommendations on the topic)
  4. [Improving Documentation](#improving-documentation)
+ 
 
 ## Getting Involved
 
@@ -11,7 +12,6 @@ There are several ways you can contribute to MapStore development.
 If you are a developer, you can provide new features and bug fixes, by using pull requests.
 But you can also help by:
 
-- discovering and [reporting bugs](#reporting-bugs),
 - discovering and [reporting bugs](#reporting-bugs),
 - [contributing code](#contributing-code),
 - helping others on the [MapStore users mailing list](https://groups.google.com/d/forum/mapstore-users) or [MapStore developers mailing list](https://groups.google.com/d/forum/mapstore-developers),
