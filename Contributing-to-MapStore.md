@@ -11,10 +11,10 @@ There are several ways you can contribute to MapStore development.
 If you are a developer, you can provide new features and bug fixes, by using pull requests.
 But you can also help by:
 
-- discovering and [reporting bugs](#reporting-bugs);
-- discovering and [reporting bugs](#reporting-bugs);
-- [contributing code](#contributing-code);
-- helping others on the [MapStore users mailing list](https://groups.google.com/d/forum/mapstore-users) or [MapStore developers mailing list](https://groups.google.com/d/forum/mapstore-developers)
+- discovering and [reporting bugs](#reporting-bugs),
+- discovering and [reporting bugs](#reporting-bugs),
+- [contributing code](#contributing-code),
+- helping others on the [MapStore users mailing list](https://groups.google.com/d/forum/mapstore-users) or [MapStore developers mailing list](https://groups.google.com/d/forum/mapstore-developers),
 - helping others on the [GitHub issues](https://github.com/geosolutions-it/MapStore2/issues).
 
 ## Reporting Bugs
@@ -40,25 +40,11 @@ try asking [on the MapStore users mailing list](https://groups.google.com/d/foru
 
 ## Contributing Code
 
-### MapStore Improvement Proposals
-If someone is thinking to proposea  change to MapStore that is particularly destabilizing or far-reaching, a MapStore Improvement Proposal (MIP) is required. MIP are tracked github issues and provide an opportunity for committers and users alike to provide feedback about the design of a proposed feature or architectural change. The proposal should be iteratively edited in response to community feedback.
+The information below will cover the process to contributing code back to MapStore. Obviously the process for small contributions is going to be more agile that the process for large contributions.
 
-To upgrade an issue to a MIP, an active committer should give the ticket the 'MIP' label in the issue tracker, and announce the issue on the developer mailing list.
+### Proposing small contributions
 
-If a ticket has a MIP label, its patch can't be committed unless it also has the 'Approved' label. To be approved, it must pass community vote (see below).
-
-When a MIP is announced, committers should review and provide feedback in the issue comments. Feedback should take the form of:
-
-- +1 (with optional comment)
-- -1, with mandatory rationale and suggestion for a better approach. The suggestion may be omitted if the objection doesn't have a straightforward solution - we don't want to withhold feedback just because problems with a proposal are hard to solve.
-
-After receiving feedback, the proposal's author should discuss the feedback on the list if necessary and adjust the proposal in response.
-
-A proposal can be Approved when there are 3 +1 responses (including the author's implicit approval) and no -1 responses from committers; and no feedback is offered in 3 days. If a proposal fails to receive multiple +1 responses within 5 days of the request for feedback it is rejected and the issue should be closed (but the author is free to draft similar proposals in the future.) Any committer may reverse or withdraw votes on a proposal until the proposal is closed.
-
-If a user would like to submit a GNIP, they are welcome to write it as a ticket but should find an active committer willing to promote it to GNIP status.
-
-### Considerations for Accepting Patches
+For a small change to a handful source files a project committer can review and apply the change on your behalf. This is a quick workaround allowing us to correct spelling mistakes in the documentation, clarify a javadoc, or accept a very small fix. We understand that fixing a single source file may require changes to several test case files to verify the fix addresses its intended problem.
 
 While we happily accept patches, we're also committed to quality.
 So bugfixes, performance optimizations and small improvements that don't add a lot of code
@@ -75,6 +61,26 @@ and ask yourself two questions:
 
 If your feature did get merged into master,
 please consider submitting another pull request with the corresponding [documentation update](#improving-documentation).
+
+### Proposing Large Contributions: the role of MapStore Improvement Proposals
+If someone is thinking to propose a  change to MapStore that is particularly destabilizing or far-reaching, a MapStore Improvement Proposal (MIP) is required. MIP are tracked github issues and provide an opportunity for committers and users alike to provide feedback about the design of a proposed feature or architectural change. The proposal should be iteratively edited in response to community feedback.
+
+To upgrade an issue to a MIP, an active committer should give the ticket the 'MIP' label in the issue tracker, and announce the issue on the developer mailing list.
+
+If a ticket has a MIP label, its patch can't be committed unless it also has the 'Approved' label. To be approved, it must pass community vote (see below).
+
+When a MIP is announced, committers should review and provide feedback in the issue comments. Feedback should take the form of:
+
+- +1 (with optional comment)
+- -1, with mandatory rationale and suggestion for a better approach. The suggestion may be omitted if the objection doesn't have a straightforward solution - we don't want to withhold feedback just because problems with a proposal are hard to solve.
+
+After receiving feedback, the proposal's author should discuss the feedback on the list if necessary and adjust the proposal in response.
+
+A proposal can be Approved when there are 3 +1 responses (including the author's implicit approval) and no -1 responses from committers; and no feedback is offered in 3 days. If a proposal fails to receive multiple +1 responses within 5 days of the request for feedback it is rejected and the issue should be closed (but the author is free to draft similar proposals in the future.) Any committer may reverse or withdraw votes on a proposal until the proposal is closed.
+
+If a user would like to submit a GNIP, they are welcome to write it as a ticket but should find an active committer willing to promote it to GNIP status.
+
+
 
 ### Making Changes to MapStore Source
 
