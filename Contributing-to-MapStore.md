@@ -17,7 +17,6 @@ But you can also help by:
 - helping others on the [GitHub issues](https://github.com/geosolutions-it/MapStore2/issues).
 
 ## Reporting Bugs
-
 Before reporting a bug on the project's [issues page](https://github.com/geosolutions-it/MapStore2/issues),
 first make sure that your issue is caused by MapStore, not your application code
 (e.g. passing incorrect arguments to methods, etc.).
@@ -39,6 +38,24 @@ If you just want some help with your project,
 try asking [on the MapStore users mailing list](https://groups.google.com/d/forum/mapstore-users) instead.
 
 ## Contributing Code
+
+### MapStore Improvement Proposals
+If someone is thinking to proposea  change to MapStore that is particularly destabilizing or far-reaching, a MapStore Improvement Proposal (MIP) is required. MIP are tracked github issues and provide an opportunity for committers and users alike to provide feedback about the design of a proposed feature or architectural change. The proposal should be iteratively edited in response to community feedback.
+
+To upgrade an issue to a MIP, an active committer should give the ticket the 'MIP' label in the issue tracker, and announce the issue on the developer mailing list.
+
+If a ticket has a MIP label, its patch can't be committed unless it also has the 'Approved' label. To be approved, it must pass community vote (see below).
+
+When a MIP is announced, committers should review and provide feedback in the issue comments. Feedback should take the form of:
+
+- +1 (with optional comment)
+- -1, with mandatory rationale and suggestion for a better approach. The suggestion may be omitted if the objection doesn't have a straightforward solution - we don't want to withhold feedback just because problems with a proposal are hard to solve.
+
+After receiving feedback, the proposal's author should discuss the feedback on the list if necessary and adjust the proposal in response.
+
+A proposal can be Approved when there are 3 +1 responses (including the author's implicit approval) and no -1 responses from committers; and no feedback is offered in 3 days. If a proposal fails to receive multiple +1 responses within 5 days of the request for feedback it is rejected and the issue should be closed (but the author is free to draft similar proposals in the future.) Any committer may reverse or withdraw votes on a proposal until the proposal is closed.
+
+If a user would like to submit a GNIP, they are welcome to write it as a ticket but should find an active committer willing to promote it to GNIP status.
 
 ### Considerations for Accepting Patches
 
