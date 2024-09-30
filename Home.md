@@ -5,7 +5,7 @@
 [Demo Site](https://mapstore2.geo-solutions.it/)
 
 ## Community Bylaws
-
+[Contributing to MapStore](https://github.com/geosolutions-it/MapStore2/wiki/Contributing-to-MapStore)
 
 
 ## Presentations
