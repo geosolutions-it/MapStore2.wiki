@@ -81,7 +81,7 @@ A proposal can be Approved when there are 3 +1 responses (including the author's
 If a user would like to submit a GNIP, they are welcome to write it as a ticket but should find an active committer willing to promote it to GNIP status.
 
 
-
+## Recommendations for contributing code changes to MapStore source
 ### Making Changes to MapStore Source
 
 If you're not yet familiar with the way GitHub works (forking, pull requests, etc.),
