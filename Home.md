@@ -4,6 +4,10 @@
 
 [Demo Site](https://mapstore2.geo-solutions.it/)
 
+## Community Bylaws
+
+
+
 ## Presentations
 [Develop with MapStore](https://docs.google.com/presentation/d/1DdBLY504JqwU-OCpMLQSk8XXjbk82B7OjDxVbtarkSs/edit#slide=id.g1e69abae07_0_21)
 
