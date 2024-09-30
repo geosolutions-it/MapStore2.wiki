@@ -12,7 +12,8 @@ If you are a developer, you can provide new features and bug fixes, by using pul
 But you can also help by:
 
 - discovering and [reporting bugs](#reporting-bugs);
-- improving [documentation](#improving-documentation);
+- discovering and [reporting bugs](#reporting-bugs);
+- [contributing code](#contributing-code);
 - helping others on the [MapStore users mailing list](https://groups.google.com/d/forum/mapstore-users) or [MapStore developers mailing list](https://groups.google.com/d/forum/mapstore-developers)
 - helping others on the [GitHub issues](https://github.com/geosolutions-it/MapStore2/issues).
 
