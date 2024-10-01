@@ -62,7 +62,7 @@ and ask yourself two questions:
 If your feature did get merged into master,
 please consider submitting another pull request with the corresponding [documentation update](#improving-documentation).
 
-### Proposing Large Contributions: the role of MapStore Improvement Proposals
+### Proposing Large Contributions: the role of MapStore Improvement Proposals (UNDER DISCUSSION)
 If someone is thinking to propose a  change to MapStore that is particularly destabilizing or far-reaching, a MapStore Improvement Proposal (MIP) is required. MIP are tracked github issues and provide an opportunity for committers and users alike to provide feedback about the design of a proposed feature or architectural change. The proposal should be iteratively edited in response to community feedback.
 
 To upgrade an issue to a MIP, an active committer should give the ticket the 'MIP' label in the issue tracker, and announce the issue on the developer mailing list.
