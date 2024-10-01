@@ -41,7 +41,7 @@ try asking [on the MapStore users mailing list](https://groups.google.com/d/foru
 
 ## Contributing Code
 
-The information below will cover the process to contributing code back to MapStore. Obviously the process for small contributions is going to be more agile that the process for large contributions.
+The information below will cover the process to contributing code to MapStore. Obviously the process for small contributions is going to be more agile that the process for large contributions. In any case, signing a [contributor license agreement](#contributor-license-agreement) is required to provide contributions.
 
 ### Proposing small contributions
 
@@ -64,22 +64,51 @@ If your feature did get merged into master,
 please consider submitting another pull request with the corresponding [documentation update](#improving-documentation).
 
 ### Proposing Large Contributions: the role of MapStore Improvement Proposals
-If someone is thinking to propose a  change to MapStore that is particularly destabilizing or far-reaching, a MapStore Improvement Proposal (MIP) is required. MIP are tracked github issues and provide an opportunity for committers and users alike to provide feedback about the design of a proposed feature or architectural change. The proposal should be iteratively edited in response to community feedback.
+If someone is thinking to propose a  change to MapStore that is particularly destabilizing or far-reaching, a MapStore Improvement Proposal (MIP) is required. MIP are tracked github issues and provide an opportunity for PSC members and users alike to provide feedback about the design of a proposed feature or architectural change. The proposal should be iteratively edited in response to community feedback.
 
-To upgrade an issue to a MIP, an active committer should give the ticket the 'MIP' label in the issue tracker, and announce the issue on the developer mailing list.
+To upgrade an issue to a MIP, an active PSC memeber should give the ticket the 'MIP' label in the issue tracker, and announce the issue on the developer mailing list.  If a ticket has a MIP label, its resulting work can't be committed unless it also has the 'Approved' label. To be approved, it must pass community vote (see below). When a MIP is announced, PSC members should review and provide feedback in the issue comments. 
 
-If a ticket has a MIP label, its patch can't be committed unless it also has the 'Approved' label. To be approved, it must pass community vote (see below).
+If a user would like to submit a MIP, they are welcome to write it as a ticket but should find an active PSC member willing to promote it to MIP status.
 
-When a MIP is announced, committers should review and provide feedback in the issue comments. Feedback should take the form of:
+The voting process works as follows:
 
-- +1 (with optional comment)
-- -1, with mandatory rationale and suggestion for a better approach. The suggestion may be omitted if the objection doesn't have a straightforward solution - we don't want to withhold feedback just because problems with a proposal are hard to solve.
+1. Proposals may be made by any interested party (PSC, Non-PSC, committer,user,etc…). All community members are encouraged to review proposals, and provide their support and feedback.
+2. Each PSC member may vote one of the following in support of the proposal:
+* +1 : For
+* +0: Mildly for, but mostly indifferent
+* -0: Mildly against, but mostly indifferent
+* -1 : Against, accompanied with a detailed reason of being against
+3. Voting remains open for ten days or until all PSC members have cast their vote.
 
-After receiving feedback, the proposal's author should discuss the feedback on the list if necessary and adjust the proposal in response.
+* At the end of ten days time any remaining votes are assumed to be +0.
+* Any active PSC member can during ten days request an extension of voting for an additional ten days; the voting period can only be extended once.
+* Any PSC member who votes “-1” against a proposal must provide a reasonable explanation as to why.
+* Any PSC member who votes “-1” against a proposal has a limited time to provide constructive feedback as to how their -1 vote can be addressed.
 
-A proposal can be Approved when there are 3 +1 responses (including the author's implicit approval) and no -1 responses from committers; and no feedback is offered in 3 days. If a proposal fails to receive multiple +1 responses within 5 days of the request for feedback it is rejected and the issue should be closed (but the author is free to draft similar proposals in the future.) Any committer may reverse or withdraw votes on a proposal until the proposal is closed.
+The GSIP author must incorporate any reasonable feedback into the proposal.
 
-If a user would like to submit a GNIP, they are welcome to write it as a ticket but should find an active committer willing to promote it to GNIP status.
+The PSC member who voted “-1” must consider whether their feedback has been addressed and whether they wish to change their vote.
+4. Voting results:
+* A vote of “+1” means support for a proposal
+* The neutral votes “+0”, “0”, and “-0” all count the same as “0” but permit PSC members to indicate a slight tendency for, neutral, or against a proposal respectively
+* A vote of “-1” means opposition to the proposal
+
+A unanimous response is:
+* Successful: No -1 votes against it, or
+* Unsuccessful: No +1 votes for it.
+
+5. A GSIP is accepted if it receives:
+* at least 30% “+1” votes, and
+* no “-1” votes (or all feedback from any “-1” votes has been addressed and any “-1” voters have changed their votes)
+
+6. In the event of an successful non unanimous vote, the following steps are taken:
+
+* Each member who votes -1 may supply an alternative with which the original author can use to rework the proposal in order to satisfy that PSC member.
+* If at least one -1 voting PSC member supplies some alternative criteria, the original author must rework the proposal and resubmit, and the voting * process starts again from scratch.
+* If no -1 voters are able to supply alternative criteria, the proposal is accepted.
+
+7. In the event of an unsuccessful vote, the author may choose to rework and submit.
+A proposal may not be resubmitted after being rejected three times.
 
 
 ## Recommendations for contributing code changes to MapStore source
