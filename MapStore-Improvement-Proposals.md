@@ -10,7 +10,7 @@ This process ensures that all major updates align with MapStore's goals and main
 
 ## Completed and/or Scheduled for Release
 
-## OLD
+## old and/or rejected
 -[Filtering system](https://github.com/geosolutions-it/MapStore2/wiki/%5BProposal%5D-:-Filtering-system)
 -[MapStore Modular Plugins](https://github.com/geosolutions-it/MapStore2/wiki/%5BProposal%5D-MapStore-Modular-Plugins)
 -[MapStore query parameters simplification](https://github.com/geosolutions-it/MapStore2/wiki/%5BProposal%5D-MapStore-query-parameters-simplification)
