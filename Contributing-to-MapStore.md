@@ -1,9 +1,10 @@
 # Contributing to MapStore
 
- 1. [Getting Involved](#getting-involved)
- 2. [Reporting Bugs](#reporting-bugs)
- 3. [Contributing Code](#contributing-code) ([here](#recommendations-for-contributing-code-changes-to-mapstore-source) more recommendations on the topic)
- 4. [Improving Documentation](#improving-documentation)
+ - [Getting Involved](#getting-involved)
+ - [Reporting Bugs](#reporting-bugs)
+ - [Contributing Code](#contributing-code) ([here](#recommendations-for-contributing-code-changes-to-mapstore-source) more recommendations on the topic)
+ - [Improving Documentation](#improving-documentation)
+ - [Contributor License Agreement (WPI)](#contributor-license-agreement)
  
 
 ## Getting Involved
