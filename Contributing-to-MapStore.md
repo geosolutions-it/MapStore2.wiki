@@ -4,7 +4,7 @@
  - [Reporting Bugs](#reporting-bugs)
  - [Contributing Code](#contributing-code) ([here](#recommendations-for-contributing-code-changes-to-mapstore-source) more recommendations on the topic)
  - [Improving Documentation](#improving-documentation)
- - [Contributor License Agreement (WPI)](#contributor-license-agreement)
+ - [Contributor License Agreement (WIP)](#contributor-license-agreement)
  
 
 ## Getting Involved
@@ -243,6 +243,11 @@ Please try to **not** rewrite the history of a pull request after the first revi
 All MapStore objects (i.e. components, plugins, actions, reducers etc) should be properly documented in their JS documentation, please follow the required **JSDoc** syntax looking at the online documentation available in the [JSDoc web site](http://usejsdoc.org/index.html) for more details.
 
 Thank you for every contribution that helps to keep updated the MapStore's documentation.
+
+## Contributor License Agreement 
+
+A **Contributor License Agreement (CLA)** is a common and beneficial practice for projects like MapStore. By having contributors sign a CLA, it ensures that all contributions are legally permitted and that contributors give permission for the project maintainers to use, modify, and distribute their contributions. This helps protect the project from future legal issues and provides clarity on the ownership of the code, which is important if we decided to start the process of becoming an OSGEO project.
+The current WIP for a CLA is available here.
 
 ## Thank You
 
