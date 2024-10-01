@@ -85,15 +85,15 @@ The voting process works as follows:
 * Any PSC member who votes “-1” against a proposal must provide a reasonable explanation as to why.
 * Any PSC member who votes “-1” against a proposal has a limited time to provide constructive feedback as to how their -1 vote can be addressed.
 
-The GSIP author must incorporate any reasonable feedback into the proposal.
+    The GSIP author must incorporate any reasonable feedback into the proposal.
 
-The PSC member who voted “-1” must consider whether their feedback has been addressed and whether they wish to change their vote.
+    The PSC member who voted “-1” must consider whether their feedback has been addressed and whether they wish to change their vote.
 4. Voting results:
 * A vote of “+1” means support for a proposal
 * The neutral votes “+0”, “0”, and “-0” all count the same as “0” but permit PSC members to indicate a slight tendency for, neutral, or against a proposal respectively
 * A vote of “-1” means opposition to the proposal
 
-A unanimous response is:
+    A unanimous response is:
 * Successful: No -1 votes against it, or
 * Unsuccessful: No +1 votes for it.
 
