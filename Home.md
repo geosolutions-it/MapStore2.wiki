@@ -7,7 +7,7 @@
 ## Community Bylaws
 [Contributing to MapStore](https://github.com/geosolutions-it/MapStore2/wiki/Contributing-to-MapStore)
 
-[MapStore Improvement Proposals](aaa)
+[MapStore Improvement Proposals](https://github.com/geosolutions-it/MapStore2/wiki/MapStore-Improvement-Proposals)
 
 [Project Steering Committee](https://github.com/geosolutions-it/MapStore2/wiki/Project-Steering-Committee)
 
