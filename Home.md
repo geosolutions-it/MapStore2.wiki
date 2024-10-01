@@ -5,11 +5,11 @@
 [Demo Site](https://mapstore2.geo-solutions.it/)
 
 ## Community Bylaws
-[Contributing to MapStore](https://github.com/geosolutions-it/MapStore2/wiki/Contributing-to-MapStore)
+[Contributing to MapStore (WIP)](https://github.com/geosolutions-it/MapStore2/wiki/Contributing-to-MapStore)
 
-[MapStore Improvement Proposals](https://github.com/geosolutions-it/MapStore2/wiki/MapStore-Improvement-Proposals)
+[MapStore Improvement Proposals (WIP)](https://github.com/geosolutions-it/MapStore2/wiki/MapStore-Improvement-Proposals)
 
-[Project Steering Committee](https://github.com/geosolutions-it/MapStore2/wiki/Project-Steering-Committee)
+[Project Steering Committee (WIP)](https://github.com/geosolutions-it/MapStore2/wiki/Project-Steering-Committee)
 
 
 ## Presentations
