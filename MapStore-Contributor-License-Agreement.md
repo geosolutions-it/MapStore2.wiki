@@ -39,6 +39,4 @@ This agreement is governed by and construed under the laws of the jurisdiction i
 ## 9. Termination
 The rights granted to GeoSolutions SRL and the MapStore project under this CLA are irrevocable. However, if You withdraw or modify a submission before it is incorporated into the project, GeoSolutions may choose not to use that contribution.
 
----
-
 By submitting a contribution to the MapStore project, You indicate your acceptance of these terms.
