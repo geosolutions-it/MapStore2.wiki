@@ -166,7 +166,7 @@ If you are testing a specific component follow the following convention:
 
 MapStore follows a strict coding style, enforced by [ESLint](http://eslint.org/) rules.
 
-The set of used rules can be found in the ESLint config package[eslint-config-mapstore](https://github.com/geosolutions-it/MapStore2/blob/master/utility/eslint/index.js) file, deployed on npm and configured in the `package.json`.
+The set of used rules can be found in the ESLint config package [eslint-config-mapstore](https://github.com/geosolutions-it/MapStore2/blob/master/utility/eslint/index.js) file, deployed on npm and configured in the `package.json`.
 
 Additionally if you use VScode these are the extensions to install that will help notify lint errors on the fly
 
@@ -190,7 +190,7 @@ This is the standard file header:
 
 ```javascript
 /**
- * Copyright <year>, GeoSolutions Sas.
+ * Copyright <year>, GeoSolutions Srl.
  * All rights reserved.
  *
  * This source code is licensed under the BSD-style license found in the
@@ -269,7 +269,7 @@ Please try to **not** rewrite the history of a pull request after the first revi
 
 ## Improving Documentation
 
-All MapStore objects (i.e. components, plugins, actions, reducers etc) should be properly documented in their JS documentation, please follow the required **JSDoc** syntax looking at the online documentation available in the [JSDoc web site](http://usejsdoc.org/index.html) for more details.
+All MapStore objects (i.e. components, plugins, actions, reducers etc) should be properly documented in their JS documentation, please follow the required **JSDoc** syntax looking at the online documentation available in the [JSDoc web site](https://jsdoc.app/) for more details.
 
 Thank you for every contribution that helps to keep updated the MapStore's documentation.
 
