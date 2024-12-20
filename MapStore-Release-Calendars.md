@@ -1,3 +1,16 @@
+# Release Calendar 2025
+
+| Version     | Release Date | MapStore Services Version | Http-Proxy Version |   GeoStore Version    | Mapfish Print Version | Delay            |
+| ----------- | ------------ | ------------------------- | ------------------ | --------------------- | --------------------- | ---------------- |                  
+|v2025.01.00  | March 26     |          1.9.0            |        1.5.0*      |         2.3.0         |          2.3.1        |                  |
+|v2025.01.01  | May 21       |          1.9.1            |        1.5.0*      |         2.3.0*        |          2.3.1*       |                  |
+|v2025.01.02  | July 9       |          1.9.2            |        1.5.0*      |         2.3.0*        |          2.3.1*       |                  |
+|v2025.02.00  | October 15   |          2.0.0            |        1.5.0*      |         2.3.0*        |          2.3.1*       |                  |
+|v2025.02.01  | November 12  |          2.1.1            |        1.5.0*      |         2.3.0*        |          2.3.1*       |                  |
+|v2025.02.02  | December 10  |          2.2.2            |        1.5.0*      |         2.3.0*        |          2.3.1*       |                  |
+
+*Release number not yet established
+
 # Release Calendar 2024
 
 | Version     | Release Date | MapStore Services Version | Http-Proxy Version |   GeoStore Version    | Mapfish Print Version | Delay            |
@@ -6,8 +19,8 @@
 |v2024.01.01  | May 8        |          1.7.1            |        1.5.0       |         2.1.0         |          2.3.1**      |   **05-06-2024** |
 |v2024.01.02  | June 25      |          1.7.2            |        1.5.0       |         2.1.0         |          2.3.1**      |   **10-07-2024** |
 |v2024.02.00  | September 24 |          1.8.0            |        1.5.0       |         2.2.0         |          2.3.1**      |   **07-10-2024** |
-|v2024.02.01  | November 5   |          1.8.1            |        1.5.0*      |         2.2.1         |          2.3.1**      |   **13-11-2024** |
-|v2024.02.02  | December 10  |          1.8.2            |        1.5.0*      |         2.2.1*        |          2.3.1**      |   **11-12-2024** |
+|v2024.02.01  | November 5   |          1.8.1            |        1.5.0       |         2.2.1         |          2.3.1**      |   **13-11-2024** |
+|v2024.02.02  | December 10  |          1.8.2            |        1.5.0       |         2.2.1         |          2.3.1**      |   **11-12-2024** |
 
 *Release number not yet established
 
