@@ -189,7 +189,7 @@ In addition, take care of adding the standard file header in each javascript / c
 This is the standard file header:
 
 ```javascript
-/**
+/*
  * Copyright <year>, GeoSolutions Srl.
  * All rights reserved.
  *
