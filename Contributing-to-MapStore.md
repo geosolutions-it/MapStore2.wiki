@@ -139,19 +139,16 @@ Your pull request must:
 
 - Be possible to merge automatically.
 
-### The `test` and `lint` build targets
+### The `test` build targets
 
 It is strongly recommended that you run
 
     npm test
-    npm run lint
 
 before every commit.  This will catch many problems quickly, and it is much
 faster than waiting for the CI integration tests to run.
 
-The `test` build target runs a number of quick tests on your code.
-
-The `lint` build target runs ESLint checks on your code.
+The `test` build target runs a number of quick tests on your code and it includes the `lint` script to check ESLint problems on your files
 
 ### File Naming Conventions
 
@@ -210,9 +207,13 @@ http://editorconfig.org/#download) site links to plugins for various editors.
 
 The integration tests contain a number of automated checks to ensure that the
 code follows the MapStore style and does not break tests or examples.  You
-can run the integration tests locally using the `test` target:
+can run the integration tests locally using the following commands:
 
-    npm test
+  - `npm run md` checks if the markdown files are correctly formatted
+  - `npm run i18n` checks if there are missing translation messages in the mandatory languages
+  - `npm run jsdoc:build` checks and compiles the JSDoc documentation
+  - `npm run lint` checks coding style based on the ESLint configuration (includes the `npm run md` script)
+  - `npm test` runs all the unit tests (includes the `npm run lint` script)
 
 ### Address a single issue or add a single item of functionality
 
