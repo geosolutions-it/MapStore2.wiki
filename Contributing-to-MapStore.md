@@ -4,7 +4,7 @@
  - [Reporting Bugs](#reporting-bugs)
  - [Contributing Code](#contributing-code) ([here](#recommendations-for-contributing-code-changes-to-mapstore-source) more recommendations on the topic)
  - [Improving Documentation](#improving-documentation)
- - [Contributor License Agreement (WIP)](#contributor-license-agreement)
+ - [Contributor License Agreement](#contributor-license-agreement)
  
 
 ## Getting Involved
