@@ -31,7 +31,7 @@ GeoSolutions SRL and the MapStore project are under no obligation to use or inco
 ## 7. Contribution Process
 Before Your contribution can be merged into the project, You must:
 - Review and sign this Contributor License Agreement.
-- Follow the standard contribution guidelines outlined in the [MapStore Contribution Guide](link_to_contributing.md).
+- Follow the standard contribution guidelines outlined in the [MapStore Contribution Guide](Contributing-to-MapStorelink_to_contributing.md).
 
 ## 8. Governing Law
 This agreement is governed by and construed under the laws of the jurisdiction in which GeoSolutions SRL is registered, without regard to its conflict of laws principles.
