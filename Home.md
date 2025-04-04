@@ -9,5 +9,7 @@
 
 [MapStore Improvement Proposals](https://github.com/geosolutions-it/MapStore2/wiki/MapStore-Improvement-Proposals)
 
+[MapStore Contributor License Agreement (CLA)](https://github.com/geosolutions-it/MapStore2/wiki/MapStore-Contributor-License-Agreement)
+
 [Project Steering Committee](https://github.com/geosolutions-it/MapStore2/wiki/Project-Steering-Committee)
 
