@@ -1,4 +1,4 @@
-# MapStore Contributor License Agreement (CLA) (THIS IS A WIP)
+# MapStore Contributor License Agreement (CLA)
 
 ## 1. Definitions
 - **“You”** refers to the individual or entity submitting a contribution to the MapStore project.
