@@ -277,10 +277,9 @@ Thank you for every contribution that helps to keep updated the MapStore's docum
 ## Contributor License Agreement 
 
 A **Contributor License Agreement (CLA)** is a common and beneficial practice for projects like MapStore. By having contributors sign a CLA, it ensures that all contributions are legally permitted and that contributors give permission for the project maintainers to use, modify, and distribute their contributions. This helps protect the project from future legal issues and provides clarity on the ownership of the code, which is important if we decided to start the process of becoming an OSGEO project.
-The current CLA is available [here (v01.00)]().
+The current CLA is available [here (v01.00)](https://github.com/user-attachments/files/19634082/MapStore.CLA.2025_v01.00.pdf).
 
 ## Thank You
-[MapStore CLA 2025_v01.00.pdf](https://github.com/user-attachments/files/19634082/MapStore.CLA.2025_v01.00.pdf)
 
 At the end, however you decide to contribute to the project, your help is very
 welcome and we would like to thank you for doing it.
