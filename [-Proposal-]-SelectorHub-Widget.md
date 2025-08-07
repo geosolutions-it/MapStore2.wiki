@@ -1,0 +1,196 @@
+# Overview
+
+The goal of this improvement is to create a new Widget, the "SelectorHub", that acts as a centralized filter controller. This widget will allow users to filter the main map's layers and multiple other widgets (e.g., charts, tables, map(s) layers) from a single panel. The tool is aiming to provide a more intuitive and manageable user experience for creating complex, interactive dashboards and maps.
+
+## Proposed By
+
+- Lorenzo Natali
+
+## Assigned to Release
+
+TBD
+
+## State
+
+- [x] TBD
+- [ ] Under Discussion
+- [ ] In Progress
+- [ ] Completed
+- [ ] Rejected
+- [ ] Deferred
+
+## Motivation
+
+The primary motivation stems from a specific user requirement for a unified filtering experience, where a single side panel can control all dashboard components.
+The current widget dependency system in MapStore, while powerful, presents some challenges:
+* The dependency logic is defined on the dependent widget, making it difficult for users to configure and get a clear overview of all the connections from a single point.
+* The system's complexity can be hard to manage, especially in advanced scenarios involving transitive dependencies or nested charts.
+
+This proposal aims to introduce a more intuitive, centralized, and user-friendly approach to creating and managing these filter dependencies, improving the overall usability for the end-user.
+
+## Tecnical Background
+
+The current inter-widget connection system in MapStore relies on a `dependenciesMap` object within each dependent widget's configuration. This object maps properties of the widget (e.g., filter, layers) to specific data paths in the application state, which often point to a controlling widget.
+
+An example of the current dependency structure is:
+
+```json
+{
+  "dependenciesMap": {
+    "viewport": "widgets[...].maps[...].viewport",
+    "layers": "widgets[...].maps[...].layers",
+    "filter": "widgets[...].filter",
+    "quickFilters": "widgets[...].quickFilters",
+    "layer": "widgets[...].layer",
+    "options": "widgets[...].options",
+    "mapSync": "widgets[...].mapSync",
+    "dependenciesMap": "widgets[...].dependenciesMap"
+  }
+}
+```
+
+`dependenciesMap` is translated by `depedenciesToWidget` enhancer to the effective values, passed with `dependencies` attribute (except `dependenciesMap` entry that is evaluated to override the keys with transitive dependencies from other widgets. 
+E.g. if "filter" is defined in `dependenciesMap.dependenciesMap` the value will be taken evaluating the last `dependenciesMap` object, recursively. 
+
+So the final dependencies object is this. 
+
+```json
+{
+  "dependencies": {
+    "viewport": [1,2,3,4],
+    "layers": [{"id":...}, {"id": ...}],
+    "filter": [...},
+    "quickFilters": [...],
+    "layer": {...},
+    "options": {...}
+  }
+}
+
+
+
+## Proposal
+
+We propose the creation of a new widget type, the "SelectorHub". This widget will serve as a container for various filter controls (e.g., dropdowns, button groups, check/switches) and will manage the filtering logic for multiple targets, including other widgets and the main map layers.
+
+### "SelectorHub" Widget Structure
+
+The "SelectorHub" widget will have a configuration that defines its controls and the actions they trigger.
+
+```json
+{
+    "id": "f1a9b2c0-2d3e-11ef-a1b2-c3d4e5f6g7h8",
+    "widgetType": "selectorHub",
+    "title": "Dashboard Controller",
+    "dataGrid": {
+        ...
+    },
+    "controls": [
+        {
+            "id": "123456678",
+            "type": "combobox",
+            "label": "Filter by Sub-Region",
+            "icon": "...",
+            "data": {...}, // list of options, from layer...
+            "labelAttribute": "STATE_NAME",
+            "multi": true
+        },
+        {
+            "id": "p7896523457676",
+            "type": "button-group",
+            "icon": "...",
+            "label": "Filter by Female Population Ratio",
+            "multi": false,
+            "data": {
+               "type": "local", 
+               "options" [
+	                { "label": "All", "value": null },
+	                { "label": "Female < 49%", "value": "P_FEMALE < 49" },
+	                { "label": "Female > 51%", "value": "P_FEMALE > 51" }
+	            ]
+            },
+            "labelAttribute": "label",
+            "actions": [
+					{
+						"type": "widget",
+						"target": "map.layers['<layer-id>']",
+						"outputId": "e13df4c0-53c8-11ea-bc50-9931c4e30b1f",
+						"actionType": "filter",
+                                                "options": {"...": "define options for the actionType",
+						"value": "{controls.population_ratio_buttons.value}"
+					}
+			],
+        },
+        "actions":  [
+				{
+					"type": "filter",
+					"target": "widgets[...].charts[...]",
+					"targetAttribute": "SUB_REGION",
+					"value": "{controls.sub_region_selector.value}"
+				},
+				{
+					"type": "filter",
+					"target": "map.layers['<layer-id>']",
+					"attribute": "SUB_REGION",
+					"value": "{controls.sub_region_selector.value}"
+				}
+			]
+		}
+    ],
+     "output": {
+	    "86009090-53c8-11ea-bc50-9931c4e30b1f": { "filter": ... },
+	    "e13df4c0-53c8-11ea-bc50-111111111111": { "filter": ... },
+	    "53c8-53c8-53c811ea-bc50-9931c4e30b1f": { "filter": ... }
+     }    
+}
+```
+
+- `controls`: lists the interactive tools. Now `dropdowns` and `button-group`. Future can be checkboxes etc...
+	- `type`: is the type of the control.
+	- `data` represent the data source for the control. Depends on the control. for `dropdowns` can make sense to have a list of presets, or WFS data as source.
+- `actions`:  each control can have some actions to perform. These actions can have:
+		- `type`: `filter`, (future zoom, center...). Depending on the target, the configurer will prompt different possible targets, and the configuration of the action. Note: filter generation can have multiple strategy (from cql_template replacing from data attributes, to complex UI)
+		- `targetID`: an id where to put in output the result of the action. It will be in fact a change of 
+		- ... other options depending on the filter, TBD. 
+- `output`: each action will produce here a result, that will be dependencies to pull
+
+
+
+### New Dependency Key: `controlledBy`
+
+To connect other widgets to the "SelectorHub", we will introduce a new dependency key: `controlledBy`. A dependent widget's `dependenciesMap` will look like this:
+
+```json
+{
+    "dependenciesMap": {
+      "controlledBy": "widgets['<selector-hub-id>'].output['<some-output-id>']"
+    }
+}
+```
+
+where: 
+- the `'selector-hub-id'` represents the ID of the ControllerHub widget
+- `some-output-id` represent a specific key of the `output` object. The object pointed by this key will contain the effective properties to pass to the widget. 
+
+```
+ "output": {
+	    "86009090-53c8-11ea-bc50-9931c4e30b1f": { "filter": ... },
+	    "e13df4c0-53c8-11ea-bc50-111111111111": { "filter": ... },
+	    "53c8-53c8-53c811ea-bc50-9931c4e30b1f": { "filter": ... }
+     } 
+```
+
+
+In fact `controlledBy` will work in a similar way of `dependenciesMap`, by injecting properties. But instead of `dependenciesMap`, it will take the values directly form the `output` value stored of the widget state. The output value in widget controller will be generated accordingly to the action system configured.
+
+so the final `filter` attribute of the widget will come from `widget.output[<id>].filter` of the other widget
+
+> [!NOTE]
+> we can decide to pass new  variables  (not only filters and layers ) or enhance the existing system by allowing combination of data.
+
+This approach centralizes the filtering logic in the "SelectorHub" and makes the connection on the dependent widget a simple, single-line pointer.
+
+The `buildDependencies` function will be updated to handle this new key, retrieving the payload (e.g., { "filter": "..." }) from the "SelectorHub"'s output and spreading it into the dependent widget's props.
+
+### Filtering Map Layers
+
+Actions can target layer IDs directly (e.g., "target": "map.layers['...']"). A dedicated epic will listen for these actions and apply the corresponding filters to the map layers.
