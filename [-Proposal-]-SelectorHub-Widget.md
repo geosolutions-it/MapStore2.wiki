@@ -225,13 +225,14 @@ The adaptability option need to be designed.
 > The current widget layout may not be optimal to show a list of many components. For this reason the user may need to create multiple widgets to adapt the UI. An alternative idea is to allow to render widgets in a new tab, in the TOC. 
 > Anyway **this task is not part of this proposal**
 > Here we report only a preview of the idea as a proof of concept. 
+> 
 > <img width="568" height="559" alt="image" src="https://github.com/user-attachments/assets/7fe06853-1fb2-4bdf-ac07-ddc273935bd6" />
 
 
 
 ### Selector Configurer
 
-The detailed mockup about this selector need to be designed.
+The detailed mockup about this selector need to be designed. Anyway the general wizard will depend first on the control type.
 When adding a new selector, the user can choose several types of selector. For now the 4 allowed types will be: 
 
 - button bar
@@ -239,9 +240,78 @@ When adding a new selector, the user can choose several types of selector. For n
 - checkbox
 - radio
 
+Future controls can be number or slider, that can have different wizards. But for these 4 types, we will have essentially the same workflow that consists in: 
+
+- Control selection (type: button bar, dropdown...) 
+- Data source ( static list of data, WFS )
+- Control options (title, label attribute, single, multi-select)
+- Actions (the operation to perform)
+
+#### Control selection
+
+Here it will be only the metter of selecting one of the 4 types available
+
 #### Data source
-Button bar, dropdown, options selector or radio will have all a data source. The datasource is generically an array of data. From this array of data, the user can later on select the values to use as label, filter etc...
+Button bar, dropdown, options selector or radio will have all the same data source configuration. The datasource is generically an array of data. From this array of data, the user can later on select the values to use as label, filter etc...
+
+For the moment we limit the datasource will allow only to "Insert a static JSON array". It will be a JSON editor, prefilled like this
 
 
+```json
+[{
+   "label": "Label 1",
+   "value": "Value1"
+},
+{ 
+ "label" : "Label 2",
+ "value" : "Value 2"
+}]
+```
+- The user can fill any record of the array with the attributes needed, useful for the next steps. 
+- The user **must** also indicate
+   - an attribute to use as "Unique Identifier", to identify Uniquely the selection, preset to "value".
+   - an attribute to use as "label", preset to "label" from the default
+- More option may need to be defined later 
 
+> [!note] 
+> Future evolution may include the possibility to insert data from WFS. So the JSON input is only one option.
+
+#### Control options
+
+In this section, depending on the control and data selection, the user will be able to select if the tool can be: 
+- Label (The heading of the control) 
+- Icon
+- Placeholder (to display when not selected)
+- Presentation (e.g. for button bar inline/separated)
+- Single/multi selection
+- Other options to be defined (e.g. default select first/last, layout, show reset button, and future changes may include, depending on datasoruce pagination option/search for WFS)
+
+
+#### Actions
+
+The actions section is the more complex part of the widget. Here will be shown for each action type, the possible targets. Multiple actions can be performed at the same time by selecting at least one of the target for the action type. 
+The actions selectable will be only: 
+- "Filter": in this section will be listed
+   - main map (if present)
+      - list (WMS/WFS) layers.
+   - map widgets (if present)
+      - for each map widgets the maps inside
+        - for each map list (WMS/WFS) layers.
+   - chart widgets
+      - for each chart, the traces, that corrispond to a list of (WMS/WFS) layers.
+   - table widgets
+      - for each table (it should be only 1), the list of WMS/WFS layers
+- "Style":
+   - main map (if present)
+      - list (WMS) layers.
+   - map widgets (if present)
+      - for each map widgets the maps inside
+          - list (WMS/WFS) layers
+
+For each selected element, the UI will show the options to configure the proper action
+
+
+###### Filter action
+
+For the filter action
 
