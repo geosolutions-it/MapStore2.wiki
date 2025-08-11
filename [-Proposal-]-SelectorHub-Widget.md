@@ -193,4 +193,15 @@ The `buildDependencies` function will be updated to handle this new key, retriev
 
 ### Filtering Map Layers
 
-Actions can target layer IDs directly (e.g., "target": "map.layers['...']"). A dedicated epic will listen for these actions and apply the corresponding filters to the map layers.
+Actions can target layer IDs directly (e.g., `"target": "map.layers['...']"`). A dedicated epic will listen for these actions and apply the corresponding filters to the map layers.
+
+
+## Mockup
+
+When try to create a widget from Dashboard or Map, a new entry "Selector" will be shown.
+
+
+<img width="504" height="843" alt="image" src="https://github.com/user-attachments/assets/682c2d81-e823-4b1e-bec0-072938442f56" />
+
+
+
