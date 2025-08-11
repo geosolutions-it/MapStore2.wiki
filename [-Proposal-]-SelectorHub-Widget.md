@@ -198,6 +198,8 @@ Actions can target layer IDs directly (e.g., `"target": "map.layers['...']"`). A
 
 ## Mockup
 
+### General Idea
+
 When try to create a widget from Dashboard or Map, a new entry "Selector" will be shown.
 
 
@@ -216,3 +218,30 @@ At the end the list will show the preview of the list controls selected. This is
 The widget content will adapts and organize the content inside accrodingly, depending on the size. 
 
 <img width="567" height="546" alt="image" src="https://github.com/user-attachments/assets/0a499c40-b4e8-4f1d-88cc-a28cd591118c" />
+
+The adaptability option need to be designed. 
+
+> [!Note]
+> The current widget layout may not be optimal to show a list of many components. For this reason the user may need to create multiple widgets to adapt the UI. An alternative idea is to allow to render widgets in a new tab, in the TOC. 
+> Anyway **this task is not part of this proposal**
+> Here we report only a preview of the idea as a proof of concept. 
+> <img width="568" height="559" alt="image" src="https://github.com/user-attachments/assets/7fe06853-1fb2-4bdf-ac07-ddc273935bd6" />
+
+
+
+### Selector Configurer
+
+The detailed mockup about this selector need to be designed.
+When adding a new selector, the user can choose several types of selector. For now the 4 allowed types will be: 
+
+- button bar
+- drop down 
+- checkbox
+- radio
+
+#### Data source
+Button bar, dropdown, options selector or radio will have all a data source. The datasource is generically an array of data. From this array of data, the user can later on select the values to use as label, filter etc...
+
+
+
+
