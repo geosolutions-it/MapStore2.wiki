@@ -12,8 +12,8 @@ TBD
 
 ## State
 
-- [x] TBD
-- [ ] Under Discussion
+- [ ] TBD
+- [x] Under Discussion
 - [ ] In Progress
 - [ ] Completed
 - [ ] Rejected
