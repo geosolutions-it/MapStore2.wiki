@@ -203,5 +203,16 @@ When try to create a widget from Dashboard or Map, a new entry "Selector" will b
 
 <img width="504" height="843" alt="image" src="https://github.com/user-attachments/assets/682c2d81-e823-4b1e-bec0-072938442f56" />
 
+When the selector is selected, you will see a list, intially empty, where you can add many selectors.
 
+The user can add controls from the "+" button. 
 
+The "+" button will allow to select datasource of the control, control type and options (including layout options, mutual exclusion) and actions. 
+
+At the end the list will show the preview of the list controls selected. This is the preview of the widget content. 
+
+<img width="424" height="651" alt="image" src="https://github.com/user-attachments/assets/4a08b400-075e-466c-81b9-2312c7c6a3a9" />
+
+The widget content will adapts and organize the content inside accrodingly, depending on the size. 
+
+<img width="567" height="546" alt="image" src="https://github.com/user-attachments/assets/0a499c40-b4e8-4f1d-88cc-a28cd591118c" />
