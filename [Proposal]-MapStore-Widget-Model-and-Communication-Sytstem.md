@@ -37,18 +37,33 @@ Core Architectural Components
 2. Wiring Map: A flat list of directional arcs (Source $\to$ Target) defining active connections.
 3. Routing Middleware: The logic component that intercepts WIDGET_ACTION and uses the Wiring Map to dispatch targeted WIDGET_UPDATE actions.
 
+## Current interactions
+
+1. Map widget can:
+	1. filter by extent other widget (table, chart, counter). This can be done only if target as a geom
+		1. table - single dependency
+		2. chart - multiple charts, multiple layers --> this actually happens on every chart.
+		3. single dependency.
+    2. pass layers/groups information to other widgets (legend)
+    3. control center and zoom of another map
+1. Table widget can:
+	1. apply filter on columns to other widget (`quickFilters`)
+	2. apply a filter and so filter the same layer by name on map
+	3. apply a filter to a trace of a chart of a chart widget
+	4. zoom to extent using filter on columns bounds in map widget (`quickFilters`)
+	5. zoom to a single feature in map widget
+2. Legend widget can:
+	1. update visibility, expanded and opacity properties of layers in map widget
+	2. apply interactive legend filter when available
+3. dependency propagation
+4. `mapSync` flag
+5. `viewparams` management.
+6. Global Map as source
+7. Global Map layers as target
+8. timeline as source can add current time/Range.
+
+
 # Proposal
-
-## Definitions
-
-| **Term**               | **Description**                                                                                                                                                                                        |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Widget Metadata**    | The hierarchical JSON structure describing all standard interaction points (`actions`, `acceptableAttributes`) of a widget and its nested elements (e.g., `map_object`, `layer_object`).               |
-| **Node Path**         | The unique, composite, and logical identifier (e.g., `widget[ID].maps[ID]layers[ID].viewport`) used for routing, generated from the Metadata hierarchy.                                         |
-| **Action Emitted**     | A standardized command triggered by a widget (e.g., `onDataSelect`). This is a public contract.                                                                                                        |
-| **Target Attribute**   | The standardized dependency property the widget is prepared to receive (e.g., `filter`, `viewport`).                                                                                                   |
-| **Filter Composition** | The internal mechanism within a target element (Layer, Trace) to combine static filters, local filters, and external filters (received via `dependencies.filters`) using an **AND logical** operation. |
-
 
 ## Design
 
@@ -62,15 +77,46 @@ The general architecture is dual:
 - The connectable elements of this tree can contain some metadata regarding possible connections
 - A graph represents the ineractions between the elements.
 
-
 ### 1. Configuration
 
 The first enhance that we need to do in order to make the system more flexible and manageble is to transform the logic from pull into push.
 In odrder to properly manage the communication between a set of nodes, we need to create a graph structure rather then a tree structure.
 This allows items to be connected with a matrix straegy, and use graph theory algorithm to manage the items and the connections.
 
+So, near to the `widgets`, we will persist a new `interactions` entry, that represents the archs.
 
+This `interactions` is an array of entries like the following: 
 
+```javascript
+{
+  "id": "interaction-1234",
+  "source": {
+    "nodePath": "widgets['86009090-53c8-11ea-bc50-9931c4e30b1f'].maps['map-1-id']", // navigable path from root tree
+    "eventType": "eventType"   // matches interactionMetadata.eventType
+  },
+  "target": {
+    "nodePath": "widgets['6df30870-53c8-11ea-bc50-9931c4e30b1f'].maps['ee158970-1a53-11ed-9687-73e2d620f2c0'],
+    "target": "viewport",           // semantic property (from interactionMetadata.targets.targetProperty)
+    "mode": "update"
+  },
+  "transform": [{
+    "id": "transform-bbox-to-viewport", // optional transformer
+    "params": {}
+  }],
+  "enabled": true
+}
+```
+
+Properties
+
+* `nodePath` Fully navigable path inside the generated metadata tree. Same logic as JavaScript bracket notation but evaluated by a custom resolver, not by JS itself.
+* `eventType`Must match one entry in interactionMetadata.emitters.
+* `target`Must match one interactionMetadata.targets.targetProperty.
+* `mode`Interpreted by target adapter:
+  * "update": overwrite property
+  * "upsert": update or append depending on data type, the item is identified by an ID to identify if the object is present or not (typically filters inside the `filters` of a MapStore filter can be done in this way.
+  * "replace": replace whole object
+* `transform` Array of ordered transformations. Each transform receives { data, sourceNode, targetNode } and must output modified data.
 
 ### 2. Component Structure and Hierarchy
 
@@ -160,11 +206,12 @@ With this abstraction we want to represent:
     - `emitters`: an array of entries that have:
       - `eventType` an event that triggers the event.
       - `dataType` the data type emitted.
-      - `eventProperties`: some specific event properties, to be used as additional utility for data matching (e.g. layer, attributeName ...).
+      - `eventProperties`: some specific event properties, to be used as additional utility for data matching (e.g. `layer`, `attributeName` ...). These can be decided at development time due to effective development needings.
     - `targets`: an array of have that have:
         - `expectedDataType`: The `dataType` expected.
         - `targetProperty` the attribute where to "write" the received data.
         - `mode` (update, upsert).
+        - `default` What happens in initial condition (TBD)
 
 This model allows, given the widget i'm implementing, to
 - easely identify the events emitted (by `dataType`) of a widget. In case of new widget we suggest to have a function that extract this data recursively from a generic node.
@@ -280,10 +327,148 @@ Here the root in case of map
 }
 ```
 
-#### List of emitters, targets, transformers
+#### List of dataType. emitters, targets, transformers
+
+##### DataTypes
+
+- `viewport` or `bbox` TBD
+- `mapstoreFilter`
+- `string`, `number`, `string[]`, `number[]` (probably not used...)
+- future: `date`, `datetime`...
+
+##### Map Widget / Map
+
+Map can:
+- emit viewport change
+- receive viewport change
+- receive a `layers_config_change` (as visibility, opacity etc...) - this is managed on map level
+
+#### Legend widget
+- legend widget can emit `layers_config_change`. 
+   - when connected always receives also information from map ( `resolution/scale`, `bbox`, `layers`...)
+
+So this 2-way binding have to be managed. We can maintain the actual system or define an additinal strategy inside the system to manage it.
+
+##### Layer
+
+Layer can:
+- Receive filters.
+
+##### chart widget
+
+- no events at the moment
+
+##### chart 
+
+- no events at the moment
+
+##### chart trace
+
+- can receive filters
 
 
+#### Transformations
 
+A transformation can be a list of possible conversions. 
+
+Example definition:
+
+```json
+{
+   name: 'box-to-filter',
+   inputDataType: 'bbox',
+   outputDataType: 'filter',
+   parameters: [{ name: 'geometryAttributeName', type: "string"}]
+}
+```
+
+-`bbox_to_filter`: Actually we can trasform a bbox in a filter, given that: 
+    - the projection is well defined (should be propagated in the event object)
+    - the target element has a geometry to filter with.
+
+From the UI we can input the parameters. If possible, from the target layer attributes, we can automatically deduce the geom type.
+
+
+### Dynamic filter
+
+This implementation will be developed to provide the user the possibility to use a `dynamicFilter` widget that allows the user to do some selection and apply the effects. 
+
+The dynamic filter will emit
+
+- single values (string, number)
+- multiple values (string[], number[]).
+
+Is always necessary to apply a transformation in this case. From the UI, depending on the target element (e.g. a layer), we can apply a filter to the layer and the value will need to be used as a 
+Furure changes may allow to toggle some layer visibility or something else
+
+### Backward comaptibility
+
+In order to maintain guarantee a better migration, on dashboard/map load the settings will be transformed in the new system. 
+
+A notification will be sent to the user (if able to edit the current map/dashboard) that tells the user that the current wiring has been converted and to re-save the current resource to persist the new version.
+A link to migration guidelines in the notification will explain the user what are the parts that can not be migrated automatically and how to manually work on them. 
+
+In case of errors in conversion, a notification tells the user that an unexpected error happened during the widget migration, therefore all connections has been removed.
+
+Because probably there will be additional enhancements to this system, it is useful to provide a `version` to save with together with  `interactions`, `widgets` etc... in the resource, to properly manage future migration (by incremental apply of migration function).
+
+#### Automatic migration
+
+In order to automatically migrate the dependencies here I report some examples of current wiring system. 
+
+```
+	   // map 
+	   dependenciesMap": {
+        "filter": "widgets[86009090-53c8-11ea-bc50-9931c4e30b1f].filter",
+        "quickFilters": "widgets[86009090-53c8-11ea-bc50-9931c4e30b1f].quickFilters",
+        "layer": "widgets[86009090-53c8-11ea-bc50-9931c4e30b1f].layer",
+        "options": "widgets[86009090-53c8-11ea-bc50-9931c4e30b1f].options",
+        "dependenciesMap": "widgets[86009090-53c8-11ea-bc50-9931c4e30b1f].dependenciesMap",
+        "mapSync": "widgets[86009090-53c8-11ea-bc50-9931c4e30b1f].mapSync"
+      },
+      // chart
+	   "dependenciesMap": {
+        "viewport": "widgets[6df30870-53c8-11ea-bc50-9931c4e30b1f].maps[ee158970-1a53-11ed-9687-73e2d620f2c0].viewport",
+        "layers": "widgets[6df30870-53c8-11ea-bc50-9931c4e30b1f].maps[ee158970-1a53-11ed-9687-73e2d620f2c0].layers",
+        "filter": "widgets[6df30870-53c8-11ea-bc50-9931c4e30b1f].filter",
+        "quickFilters": "widgets[6df30870-53c8-11ea-bc50-9931c4e30b1f].quickFilters",
+        "layer": "widgets[6df30870-53c8-11ea-bc50-9931c4e30b1f].layer",
+        "options": "widgets[6df30870-53c8-11ea-bc50-9931c4e30b1f].options",
+        "mapSync": "widgets[6df30870-53c8-11ea-bc50-9931c4e30b1f].mapSync",
+        "dependenciesMap": "widgets[6df30870-53c8-11ea-bc50-9931c4e30b1f].dependenciesMap"
+      },
+      
+      // legend
+      "dependenciesMap": {
+        "layers": "widgets[6df30870-53c8-11ea-bc50-9931c4e30b1f].maps[ee158970-1a53-11ed-9687-73e2d620f2c0].layers",
+        "zoom": "widgets[6df30870-53c8-11ea-bc50-9931c4e30b1f].maps[ee158970-1a53-11ed-9687-73e2d620f2c0].zoom",
+        "viewport": "widgets[6df30870-53c8-11ea-bc50-9931c4e30b1f].maps[ee158970-1a53-11ed-9687-73e2d620f2c0].viewport",
+        "dependenciesMap": "widgets[6df30870-53c8-11ea-bc50-9931c4e30b1f].dependenciesMap",
+        "mapSync": "widgets[6df30870-53c8-11ea-bc50-9931c4e30b1f].mapSync"
+      },
+      // counter 
+      "dependenciesMap": {
+        "filter": "widgets[86009090-53c8-11ea-bc50-9931c4e30b1f].filter",
+        "quickFilters": "widgets[86009090-53c8-11ea-bc50-9931c4e30b1f].quickFilters",
+        "layer": "widgets[86009090-53c8-11ea-bc50-9931c4e30b1f].layer",
+        "options": "widgets[86009090-53c8-11ea-bc50-9931c4e30b1f].options",
+        "dependenciesMap": "widgets[86009090-53c8-11ea-bc50-9931c4e30b1f].dependenciesMap",
+        "mapSync": "widgets[86009090-53c8-11ea-bc50-9931c4e30b1f].mapSync"
+      },
+
+```
+
+`dependenciesMap` defines wich attributes a widget receives.The dependencies were spreaded automatically identifying the same layer property. 
+With the new wiring definition, the wiring must be spreaded explicitly following the same approach.
+
+In order to widely test the features, we have to preventively export old dashboards significative use cases to create valid unit tests.
+
+#### Things left to evaluate during development
+
+Some special cases found during this investigation still need to be evaluated.
+
+- evaluate the viewparams use case
+- evaluate the timeline shapes use case: in case of date axis, we may receive current time from timeline, as a shape. We can evaluate to keep it as it is now or to map, maybe in the future, as an improvement.
 
 
 
