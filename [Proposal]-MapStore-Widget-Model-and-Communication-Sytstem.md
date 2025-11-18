@@ -119,9 +119,6 @@ flowchart TD
     WMAP1 --> WLAYER_COLL["layers (collection)"]
     WLAYER_COLL --> WLAYER1["layer[id=layer-id-1] (element)"]
 
-    %% Table Widget
-    W3 --> WTABLE["tables (collection)"]
-
 ```
 
 > [!note]
