@@ -129,7 +129,11 @@ map widget:
               { "eventType": "viewportChange", "dataType": "BBOX_COORDINATES" }
             ],
             "targets": [
-              { "attributeName": "viewport", "expectedDataType": "BBOX_COORDINATES", "mode": "update" }
+              { 
+                "attributeName": "viewport",
+                "expectedDataType": "BBOX_COORDINATES",
+                "mode": "update" 
+              }
             ]
           },
          "children": [{
@@ -141,7 +145,12 @@ map widget:
                     "emitters": [
                     ],
                     "targets": [
-                      { "attributeName": "filter", "expectedDataType": "MAPSTORE_FILTER", "mode": "upsert", "targetKey": "layerFilter.filters" },
+                      { 
+                        "attributeName": "filter",
+                        "expectedDataType": "MAPSTORE_FILTER",
+                        "mode": "upsert",
+                        "targetKey": "layerFilter.filters" 
+                       }
                     ]
                   }
                 }
