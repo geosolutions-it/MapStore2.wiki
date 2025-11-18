@@ -99,10 +99,7 @@ This `interactions` is an array of entries like the following:
     "target": "viewport",           // semantic property (from interactionMetadata.targets.targetProperty)
     "mode": "update"
   },
-  "transform": [{
-    "id": "transform-bbox-to-viewport", // optional transformer
-    "params": {}
-  }],
+  "transform": [],
   "enabled": true
 }
 ```
@@ -304,12 +301,25 @@ Here the root in case of map
         "name": "map",
         "interactionMetadata": {
             "emitters": [
-              { "eventType": "viewportChange", "dataType": "BBOX_COORDINATES" }
+              { "eventType": "viewportFilter", "dataType": "BBOX_FILTER" },
+              { "eventType": "viewportChange", "dataType": "BBOX_COORDINATES"},
+              { "eventType":"centerChange", "dataType": "POINT"},
+              { "eventType":"zoomChange", "dataType": "NUMBER"},
             ],
             "targets": [
               { 
                 "attributeName": "viewport",
                 "expectedDataType": "BBOX_COORDINATES",
+                "mode": "update" 
+              },
+              { 
+                "attributeName": "center",
+                "expectedDataType": "POINT",
+                "mode": "update" 
+              },
+              { 
+                "attributeName": "zoom",
+                "expectedDataType": "MU",
                 "mode": "update" 
               }
             ]
@@ -327,7 +337,7 @@ Here the root in case of map
 }
 ```
 
-#### List of dataType. emitters, targets, transformers
+#### List of dataType. emitters, targets
 
 ##### DataTypes
 
