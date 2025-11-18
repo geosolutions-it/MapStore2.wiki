@@ -138,14 +138,14 @@ The **path** to each node is identified by `name` or `id`. They can not be both 
 
 With this abstraction we want to represent:
 - `widgets` is a collection, containing all the widgets identifieable by `id`. 
-- `widgets['w-id-1'] is an element
-- `widgets['w-id-1'].charts is a collection.
-- `widgets['w-id-1'].charts['chart-id-1'] is an element
-- `widgets['w-id-1'].charts['chart-id-1'].traces is a collection
-- `widgets['w-id-1'].charts['chart-id-1'].traces['trace-id'] is an element
-- `widgets['w-id-1'].maps is a collaction
-- `widgets['w-id-1'].maps['map-id-1'] is an element
-- `widgets['w-id-1'].maps['map-id-1'].layers is a collection
+- `widgets['w-id-1']` is an element
+- `widgets['w-id-1'].charts is` a collection.
+- `widgets['w-id-1'].charts['chart-id-1']` is an element
+- `widgets['w-id-1'].charts['chart-id-1'].traces` is a collection
+- `widgets['w-id-1'].charts['chart-id-1'].traces['trace-id']` is an element
+- `widgets['w-id-1'].maps` is a collaction
+- `widgets['w-id-1'].maps['map-id-1']` is an element
+- `widgets['w-id-1'].maps['map-id-1'].layers` is a collection
 - `map` is an element (only in case of widgets on map).
 - `map.layers`: is a collection, containing several elements: `map.layers['layer-1']`, `map.layers['layer-2'].
 
