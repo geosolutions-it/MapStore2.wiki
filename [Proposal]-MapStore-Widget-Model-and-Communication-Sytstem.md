@@ -70,7 +70,34 @@ This tree, properly filtered, can be used to propose the UI to the user for sele
 
 #### General tree structure and definitions
 
-Every node of the tree will have the folling attributes: 
+Every node of the tree can be of 2 types:
+
+- `element` 
+- `collection`
+
+##### Element
+
+| **Attribute**             | **Definition**                                                                         | **Routing Role**                                                                  | **Examples**                                            |
+| ------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| **`type`**: `element`     | Represents a functional or physical instance with interaction capabilities.            | Identifies the functional object type in the path (e.g., `widget`, `map_object`). | `widget`, `map_object`, `trace_object`, `layer_object`. |
+| **`id`**                  | The unique, global identifier (UUID or key) of the instance. **Required for routing.** | Used to create the **array notation** in the path: `['id']`.                      | `widget-123`, `map-456`, `trace-789`.                   |
+| **`name`**                | The human-readable label shown in the UI tree.                                         | Used only for UI visualization.                                                   | "Chart Widget 1", "Trace Land Km".                      |
+| **`interactionMetadata`** | Object containing the definitions of `emitters` and `targets`.                         | Contains the **interaction contract** for the node.                               | —                                                       |
+| **`children`**            | Array of child nodes (must be `collection` type).                                      | Defines structural containment within the widget.                                 | —                                                       |
+
+#### Collection
+
+
+| **Attribute**             | **Definition**                                                                        | **Routing Role**                                             | **Examples**                  |
+| ------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------- |
+| **`type`**: `collection`  | Represents a logical grouping or array of elements (e.g., all traces within a chart). | Identifies the structural break in the path.                 | `charts`, `layers`, `traces`. |
+| **`name`**                | The collective name for the group (e.g., "traces"). **Required for routing.**         | Used to create the **object notation** in the path: `.name`. | "charts", "layers", "traces". |
+| **`id`**                  | Not required, as the node is identified by its parent's ID and its own `name`.        | Not used in the routing path.                                | —                             |
+| **`interactionMetadata`** | Not allowed.                                                                          | Collection nodes are non-interactive.                        | —                             |
+| **`children`**            | Array of child nodes (must be `element` type).                                        | Contains the functional elements being grouped.              | —                             |
+
+
+
 
 - `type`: can be `element` or `collection`. 
 - `name` name of the type `element`.
