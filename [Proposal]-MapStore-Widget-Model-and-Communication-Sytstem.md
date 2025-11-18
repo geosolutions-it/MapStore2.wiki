@@ -83,8 +83,6 @@ This tree, properly filtered, can be used to propose the UI to the user for sele
 ```mermaid
 flowchart TD
 
-flowchart TD
-
     %% ROOT
     ROOT["root (element)"]
 
