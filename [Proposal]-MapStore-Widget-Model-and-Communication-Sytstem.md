@@ -53,7 +53,7 @@ This proposal aims to replace the Pull Model (Target pulls data) with a robust, 
 7. Global Map layers as target
 8. timeline as source can add current time/Range.
 
-The new architecture leverages the existing Redux Store as the event bus. The core innovation is the introduction of a central Wiring Map managed by a Redux Middleware, which decouples the emitters from the receivers.
+The new architecture leverages the existing Redux Store as the event bus. The core innovation is the introduction of a central Wiring Map managed by a Redux Middleware, which decouples the actions from the targets.
 
 Core Architectural Components
 1. Event Bus (Redux): The central channel for standardized actions (WIDGET_ACTION).
@@ -108,7 +108,7 @@ This `interactions` is an array of entries like the following:
 Properties
 
 * `nodePath` Fully navigable path inside the generated metadata tree. Same logic as JavaScript bracket notation but evaluated by a custom resolver, not by JS itself.
-* `eventType`Must match one entry in interactionMetadata.emitters.
+* `eventType`Must match one entry in interactionMetadata.eventType.
 * `target`Must match one interactionMetadata.targets.targetProperty.
 * `mode`Interpreted by target adapter:
   * "update": overwrite property
@@ -202,8 +202,8 @@ With this abstraction we want to represent:
 - `title`: title to describe the element ( to be localized ).
 - `icon`: optional icon to show in UI. can have the prefix `ms-` for mapstore icon, `fa-` for font-awsome icons.
 - `children`: an array of element that belong to the element.
-- `interactionMetadata` only element can have them. Define the contract in terms of `emitters` and `targets`.
-    - `emitters`: an array of entries that have:
+- `interactionMetadata` only element can have them. Define the contract in terms of `actions` and `targets`.
+    - `actions`: an array of entries that have:
       - `eventType` an event that triggers the event.
       - `dataType` the data type emitted.
       - `eventProperties`: some specific event properties, to be used as additional utility for data matching (e.g. `layer`, `attributeName` ...). These can be decided at development time due to effective development needings.
@@ -233,7 +233,7 @@ map widget:
           "id": "map-1-id",
           "type": "element",
           "interactionMetadata": {
-            "emitters": [
+            "actions": [
               { "eventType": "viewportChange", "dataType": "BBOX_COORDINATES" }
             ],
             "targets": [
@@ -250,7 +250,7 @@ map widget:
             "children": [{
                "id": "layer-id-1", 
                "interactionMetadata": {
-                    "emitters": [
+                    "actions": [
                     ],
                     "targets": [
                       { 
@@ -303,7 +303,7 @@ Here the root in case of map
         "type": "element",
         "name": "map",
         "interactionMetadata": {
-            "emitters": [
+            "actions": [
               { "eventType": "viewportFilter", "dataType": "BBOX_FILTER" },
               { "eventType": "viewportChange", "dataType": "BBOX_COORDINATES"},
               { "eventType":"centerChange", "dataType": "POINT"},
