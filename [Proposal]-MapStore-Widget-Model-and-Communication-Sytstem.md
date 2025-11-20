@@ -28,15 +28,6 @@ The existing dependency model (`dependenciesMap: { "target_attr": "widgets[sourc
 
 This proposal aims to replace the Pull Model (Target pulls data) with a robust, pluggable event push Model (source pushes actions).
 
-# Tecnical Background
-
-The new architecture leverages the existing Redux Store as the event bus. The core innovation is the introduction of a central Wiring Map managed by a Redux Middleware, which decouples the emitters from the receivers.
-
-Core Architectural Components
-1. Event Bus (Redux): The central channel for standardized actions (WIDGET_ACTION).
-2. Wiring Map: A flat list of directional arcs (Source $\to$ Target) defining active connections.
-3. Routing Middleware: The logic component that intercepts WIDGET_ACTION and uses the Wiring Map to dispatch targeted WIDGET_UPDATE actions.
-
 ## Current interactions
 
 1. Map widget can:
@@ -61,6 +52,13 @@ Core Architectural Components
 6. Global Map as source
 7. Global Map layers as target
 8. timeline as source can add current time/Range.
+
+The new architecture leverages the existing Redux Store as the event bus. The core innovation is the introduction of a central Wiring Map managed by a Redux Middleware, which decouples the emitters from the receivers.
+
+Core Architectural Components
+1. Event Bus (Redux): The central channel for standardized actions (WIDGET_ACTION).
+2. Wiring Map: A flat list of directional arcs (Source $\to$ Target) defining active connections.
+3. Routing Middleware: The logic component that intercepts WIDGET_ACTION and uses the Wiring Map to dispatch targeted WIDGET_UPDATE actions.
 
 
 # Proposal
