@@ -381,33 +381,36 @@ Finally, the legend or other tools can update layers at all, without to need to 
 
 Here a draft on how the tree can be implemented (**TBC**).
 
-```json
+```javascript
 { 
     "type": "element",
     "name": "map",
     "interactionMetadata": {
         "events": [
-            { "eventType": "viewportChange", "dataType": "BBOX_COORDINATES"},
-            { "eventType":"centerChange", "dataType": "POINT"},
-            { "eventType":"zoomChange", "dataType": "NUMBER"}
+            { "eventType": "viewportChange", "dataType": "BBOX_COORDINATES"}, // triggered when map viewport changes
+            { "eventType":"centerChange", "dataType": "GEOMETRY_POINT"}, // triggered when pan
+            { "eventType":"zoomChange", "dataType": "NUMBER" } // Triggered when zoom
         ],
         "targets": [
             { 
-            "targetType": "zoomToViewport",
-            "attributeName": "viewport",
-            "expectedDataType": "BBOX_COORDINATES",
-            "mode": "update" 
+                "targetType": "zoomToViewport",
+                "attributeName": "viewport",
+                "expectedDataType": "BBOX_COORDINATES",
+                "mode": "update"
             },
             { 
-            "attributeName": "center",
-            "expectedDataType": "POINT",
-            "mode": "update" 
+                "targetType": "changeCenter",
+                "attributeName": "center",
+                "expectedDataType": "POINT",
+                "mode": "update" 
             },
             { 
-            "attributeName": "zoom",
-            "expectedDataType": "NUMBER",
-            "mode": "update" 
-            }
+                "targetType": "changeZoom",
+                "attributeName": "zoom",
+                "expectedDataType": "NUMBER",
+                "mode": "update" 
+            }, {
+                
         ]
         },
         "children": [{
@@ -423,9 +426,9 @@ Here a draft on how the tree can be implemented (**TBC**).
                     "targets": [
                         {
                             "targetType": "applyFilter",
-                            "expectedDataType": "MAPSTORE_FILTER",
+                            "expectedDataType": "LAYER_FILTER",
                             "constraints": {
-                                "layer": "layer-bcsdf12345"
+                                "layer": { "name": "topp:states" }
                             },
                             "mode": "upsert"
                         },
@@ -443,25 +446,43 @@ Here a draft on how the tree can be implemented (**TBC**).
 
 ```
 
+#### Map Widget
 
+Map Widget contains many maps, so basically the shape is the same. 
 
-
-In order to 
+```javascript
+ { 
+    "type": "collection",
+    "name": "widgets",
+    "children": [{
+      "type": "element",
+      "id": "map-widget-1234-5676",
+      "children": [{
+        "type": "collection",
+        "name": "maps"
+        "title": "Maps",
+        "children": [{ // HERE THE SAME MAP OF THE MAIN MAP EXAMPLE
+            "type": "element",
+            "id": "map-1234-6789rgfg£-45fdgh5",
+            "interactionMetadata": {...},
+            "children": [...] // here a collection of layers
+        }]
+    }]
+}
+```
 
 #### Legend widget
-- legend widget can emit `layers_config_change`. 
+
+Legend widget is a special case. It NEEDS to have to be connected to a widget and the widget will connect directly to the state of this  widget that will be configured on legend widget creation.
    - when connected always receives also information from map ( `resolution/scale`, `bbox`, `layers`...)
+   - when the user clicks on a checkbox or something, the map layer's visibility have to update.
 
 So this 2-way binding have to be managed. We can maintain the actual system or define an additinal strategy inside the system to manage it.
-
-##### Layer
-
-Layer can:
-- Receive filters.
+As an option, to define, we can do for legend widget a custom UI that anyway defines several interactions between the components, ovoiding the UI
 
 ##### chart widget
 
-- no events at the moment
+
 
 ##### chart 
 
