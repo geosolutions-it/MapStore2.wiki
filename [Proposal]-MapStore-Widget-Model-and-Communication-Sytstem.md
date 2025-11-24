@@ -418,13 +418,16 @@ Moreover, in order to avoid to have a unique big function that hardcodes the beh
 The ideal is to make it pluggable, but for the moment lets be limited to having it defined statically. 
 
 E.g. 
-```
+```javascript
+// utility functions
 function generateWidgetMetadataTree(widget, widgetRegistry) {
     if(widgetRegistry?.[widget.type]?.interactionMetadataTreeGenerator) {
          return widgetRegistry?.[widget.type]?.interactionMetadataTreeGenerator(widget);
     }
     }
+    // defaults?
 }
+
 function generateWidgetsMetataTree(widgets) {
     const collection = { 
        type: 'collection', 
@@ -432,6 +435,7 @@ function generateWidgetsMetataTree(widgets) {
        children: widgets.map(w => generateWidgetMetadataTree() };
     ;
 }
+// main selector (evaluate to use `redux-select` to cache, or `react` caching system)
 function generateInteractionMetadataTree(state, {pluginsRegistry, widgetRegistry} ) { // widgetRegistry can contain specific implementations of tree generation by type.
    const root = { type: 'element', name: 'root', children: [] };
    let map = undefined;
@@ -446,7 +450,6 @@ function generateInteractionMetadataTree(state, {pluginsRegistry, widgetRegistry
    }
      
 ```    
-
 
 
 #### 2.7 Events and targets by widget
