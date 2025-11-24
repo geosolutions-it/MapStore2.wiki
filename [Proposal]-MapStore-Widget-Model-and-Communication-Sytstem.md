@@ -116,6 +116,63 @@ Properties
   * "replace": replace whole object
 * `transform` Array of ordered transformations. Each transform receives { data, sourceNode, targetNode } and must output modified data.
 
+### 1.2 Contract, event triggers
+
+When an interaction is registered to at least one target, the application will emit on the eventevent an `INTERACTION_EVENT` action on redux. Like this: 
+
+```javascript
+{
+  "type": "INTERACTION_EVENT",
+  "payload": {
+    "eventType": "viewportChange",
+    "dataType": "BBOX_COORDINATES",
+    "data": { "minx": 1, "miny": 2, "maxx": 3, "maxy": 4, "crs": "EPSG:3857" }, // effective payload
+    "sourceNodePath": "widgets['w-id'].maps['map-1-id']",
+    "extra": { "zoom": 12, "scale": 5000 } // extra information, if needed
+  }
+}
+```
+
+This will translate into propert "WIDGET_UPDATE" ( OR `CHANGE_LAYER_PROPERTIES` or whatever) by a dedicated epic.
+The event should be triggered by the widget itself. 
+
+### 1.3 Canonical lists
+
+#### 1.3.1 `datatypes`
+
+Here a list of examples of possible datatypes to be triggered. During development we will define them definitevely.
+
+- BBOX_COORDINATES → `{minx,miny,maxx,maxy,crs}`
+- LAYER_FILTER → `{ filter: <MAPSTORE_FILTER>, layer: {name, url }`
+- POINT → `{ x,y,crs }`
+- NUMBER → { value: number }
+- STRING → { value: string }
+- STRING_ARRAY → { values: string[] }
+- OBJECT_ARRAY: { values: [{prop1: value1, prop2: value2 ] } // ths have to be defined well, probably for multi-selection in dyn filter.
+- FEATURE → { properties, geometry }
+- FEATURE_ARRAY → { features: [] }
+
+(future) DATE, DATETIME
+
+##### 1.3.2 `events`
+
+Here a list of examples of possible events to be triggered. During development we will define them definitevely.
+
+- Map: viewportChange (BBOX_COORDINATES), centerChange (POINT), zoomChange (NUMBER), featureClick (FEATURE)
+- (future) Chart: traceClick (FEATURE or properties), traceFilterChange (STRING_ARRAY/STRING)
+- Table: quickFilterChange (STRING or STRING_ARRAY), zoomClick (FEATURE)
+- Legend: visibilityToggle (LAYER_FILTER or layerId + visible boolean) <-- to evaluate how to implement connection with legend
+- DynamicFilter: (sub-section) selectionChange (FEATURE_ARRAY, FEATURE, STRING_ARRAY, STRING), depending on the type. >> TODO: decide if we can rely always on ARRAY in any case (e.g. using transformations in case of needing or what).
+
+#### 1.3.4 `targetType` examples
+
+- zoomToViewport (expects BBOX_COORDINATES, mode update) >> IN CASE OF FILTER on table that generates a zoom to feature, we have transformation.
+- applyFilter (expects LAYER_FILTER, mode upsert)
+- changeCenter (POINT)
+- changeZoom (NUMBER)
+- toggleLayerVisibility (expects { layerId, visible }) >> TODO: decide if needed or not.
+- highlightFeature (FEATURE)
+
 ### 2. Metadata
 
 ### 2.1 Component Structure and Hierarchy
@@ -307,7 +364,6 @@ Here the root in case of map
         "name": "map",
         "interactionMetadata": {
             "events": [
-              { "eventType": "viewportFilter", "dataType": "BBOX_FILTER" },
               { "eventType": "viewportChange", "dataType": "BBOX_COORDINATES"},
               { "eventType":"centerChange", "dataType": "POINT"},
               { "eventType":"zoomChange", "dataType": "NUMBER"},
@@ -353,9 +409,7 @@ Here the root in case of map
 
 #### 2.7 Events and targets by widget
 
-We need to create a function that produces for each element (Widget or sub-part of it) a tree, recursively. This allows to iterate widgets and produce the tree, that can be:
-- filtered to create the UI of MapStore for editing.
-- 
+We need to create a function that produces for each element (Widget or sub-part of it) a tree, recursively. This allows to iterate widgets and produce the tree, that can be filtered to create the UI of MapStore for editing.
 
 ### 2.7.1 Map
 
@@ -373,8 +427,8 @@ receive:
 Moreover the map can have several layers. Each layer has an ID. We may decide to show them in groups via UI, or show groups as targets too in the future, but for now is ok to represent layers as a sub-collection of the Map. 
 
 Layers can :
-- receive filters from the feature grid (quick filters). In this case, we can make match the same name.
-- receive filters by dynamic Filter (e.g. a category selected). This needs to be configured with the CQL_FILTER template. e.g. `attribute_name = ${feature.properties.attribute_to_filter}.
+- receive filters from the feature grid (quick filters). In this case, we can make match the same layer.
+- receive filters by dynamic Filter (e.g. a category selected). This needs to be configured with the CQL_FILTER template. e.g. `attribute_name = ${feature.properties.attribute_to_filter}`
 - (future) receive filters by viewport or by selected feature(s) (e.g. intersect)
 
 Finally, the legend or other tools can update layers at all, without to need to collect single layers.
@@ -482,15 +536,55 @@ As an option, to define, we can do for legend widget a custom UI that anyway def
 
 ##### chart widget
 
+Contains multiple charts. Now only chart traces can receive,
 
+So the chart will be something like
 
-##### chart 
+```
+{
+      "type": "element",
+      "id": "widget",
+      "children": [{
+        "type": "collection",
+        "name": "charts",
+        "title": "Chart 1",
+        "children": [{
+            "type": "collection",
+            "name": "traces",
+            "interactionMetadata": {},
+            "children": [{
+                "type": "element",
+                "title": "peolple states",
+                "icon": "bar-chart",
+                "id": "trace1-sdfsdf-sdfsd-fdsf",
+                "interactionMetadata": {
+                    "events": [
+                    ],
+                    "targets": [
+                        {
+                            "targetType": "applyFilter",
+                            "expectedDataType": "LAYER_FILTER",
+                            "targetProperty": "dependencies.filters",
+                            "constraints": {
+                                "layer": { "name": "topp:states" }
+                            },
+                            "mode": "upsert"
+                        },
+                        {
+                            "targetType": "filterByViewport",
+                            "targetProperty": "dependencies.viewports",
+                            "expectedDataType": "BBOX_COORDINATES",
+                            "mode": "upsert"
+                        }
+                    ]
+                }
+            }] 
+        }]
+    }]
+}
+```
 
-- no events at the moment
-
-##### chart trace
-
-- can receive filters
+An effective connection example 
 
 #### Transformations
 
@@ -597,6 +691,8 @@ Some special cases found during this investigation still need to be evaluated.
 
 - evaluate the viewparams use case
 - evaluate the timeline shapes use case: in case of date axis, we may receive current time from timeline, as a shape. We can evaluate to keep it as it is now or to map, maybe in the future, as an improvement.
+
+
 
 
 
