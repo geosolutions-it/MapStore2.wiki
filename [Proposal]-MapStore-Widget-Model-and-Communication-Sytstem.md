@@ -61,8 +61,33 @@ Core Architectural Components
 2. Wiring Map: A flat list of directional arcs (Source $\to$ Target) defining active connections.
 3. Routing Middleware: The logic component that intercepts INTERACTION_EVENT and uses the Wiring Map to dispatch targeted WIDGET_UPDATE actions (or other, like LAYER_UPDATE... depending on the target).
 
+```mermaid
+graph LR
+    %% Widgets and Layers
+    W1["Widget A (Emitter)"]
+    W2["Widget B (Receiver)"]
+    L1["Map Layer C (Receiver)"]
+    F1["Quick Filter D (Receiver)"]
+
+    %% Event Bus
+    EB["Event Bus"]
+
+    %% Event flow
+    W1 -->|FILTER_CHANGED| EB
+    EB --> W2
+    EB --> L1
+    EB --> F1
+```
 
 # Proposal
+
+
+## Note: 
+
+Some special cases found during this investigation still need to be evaluated.
+
+- evaluate the `viewparams` use case.
+- evaluate the `timeline` shapes use case: in case of date axis, we may receive current time from timeline, as a shape. We can evaluate to keep it as it is now or to map, maybe in the future, as an improvement.
 
 ## Design
 
@@ -75,6 +100,7 @@ The design is centered on the following processes:
 The general architecture is dual:
 - A graph represents the ineractions between the elements. 
 - A **metadata tree**, that represents our interactive elements, and define the rules of possible connections
+
 
 ### 1. Configuration
 
@@ -819,12 +845,7 @@ With the new wiring definition, the wiring must be spreaded explicitly following
 
 In order to widely test the features, we have to preventively export old dashboards significative use cases to create valid unit tests.
 
-#### Things left to evaluate during development
 
-Some special cases found during this investigation still need to be evaluated.
-
-- evaluate the viewparams use case
-- evaluate the timeline shapes use case: in case of date axis, we may receive current time from timeline, as a shape. We can evaluate to keep it as it is now or to map, maybe in the future, as an improvement.
 
 
 
