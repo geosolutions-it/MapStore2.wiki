@@ -722,10 +722,26 @@ Here an example for the table widget on `topp:states`.
 > When filter changes
    > 🗺️ Map Widget
      > Map 1 
-      > Zoom to feature   '⚙️' '🔌'
+      > Zoom to features      '🔌'
       > Layers 
         > "States"  
-           > Filter Layer      '🔌'
+           > Filter Layer     '🔌'
+> When click on zoom 
+   > 🗺️ Map Widget
+     > Map 1 
+      > Zoom to feature       '🔌'
+```
+In case it need a con figuration '⚙️' should be added. Clicking on it, you can insert in the node the configuration to add to the binding.
+
+E.g. on dynamic filter 
+
+> Tool 1: On selection
+   > 🗺️ Map Widget
+     > Map 1 
+      > Zoom to features     '⚙️' '🔌'
+      > Layers 
+        > "States"  
+           > Filter Layer         '🔌'
 ```
 
 
@@ -733,6 +749,8 @@ In the case of main map as source of event, we need to design the proper interfa
 Maybe it is possible to make it configurable:
 - From target widget (to make the configuration easier and less convolute)
 - From map settings (as a possible alternative).
+
+This have to be decided at app design time.
 
 ### 4. Backward comaptibility
 
