@@ -66,7 +66,7 @@ graph LR
     %% Widgets and Layers
     W1["Table widget T (Emitter)"]
     W2["Map widget M (Receiver)"]
-    L1["Map Layer L (Receiver)"]
+    L1["Map Layer L (Receiver, part of Map widget)"]
     F1["Chart trace D (Receiver)"]
 
     %% Event Bus
