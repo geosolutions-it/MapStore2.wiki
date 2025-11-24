@@ -73,15 +73,15 @@ The design is centered on the following processes:
 4. Backward compatibility
 
 The general architecture is dual:
-- A **metadata tree**, that represents our GUI components, with elements directly descendent (widgets --> mapWidget --> map_1--> layer_1, widgets --> chartWidget --> chart_1 --> trace_1, map, map --> layers --> layer_1 ). The connectable elements of this tree can contain some metadata regarding possible connections
-- A graph represents the ineractions between the elements. Also interactions can contain configured operations.
+- A graph represents the ineractions between the elements. 
+- A **metadata tree**, that represents our interactive elements, and define the rules of possible connections
 
 ### 1. Configuration
 
 #### 1.1 Graph of interactions
 
 The first enhance that we need to do in order to make the system more flexible and manageble is to transform the logic from pull into push.
-In odrder to properly manage the communication between a set of nodes, we need to create a graph structure rather then a tree structure.
+In order to properly manage the communication between a set of nodes, we need to create a graph structure rather then a tree structure.
 This allows items to be connected with a matrix straegy, and use graph theory algorithm to manage the items and the connections.
 
 So, near to the `widgets`, we will persist a new `interactions` entry, that represents the archs.
@@ -108,15 +108,17 @@ This `interactions` is an array of entries like the following:
 Properties
 
 * `nodePath` Fully navigable path inside the generated metadata tree. Same logic as JavaScript bracket notation but evaluated by a custom resolver, not by JS itself.
-* `eventType`Must match one entry in interactionMetadata.eventType.
-* `target`Must match one interactionMetadata.targets.targetProperty.
+* `eventType` Must match one entry in `interactionMetadata.events.eventType` in metadata.
+* `target` Must match one `interactionMetadata.targets.targetProperty`.
 * `mode`Interpreted by target adapter:
-  * "update": overwrite property
-  * "upsert": update or append depending on data type, the item is identified by an ID to identify if the object is present or not (typically filters inside the `filters` of a MapStore filter can be done in this way.
-  * "replace": replace whole object
-* `transform` Array of ordered transformations. Each transform receives { data, sourceNode, targetNode } and must output modified data.
+  * "upsert": Only if there is a n array as target they are replaced if already exist (identify by id). update or append depending on data type, the item is identified by an ID to identify if the object is present or not.  Typically filters inside the `filters` of a MapStore filter can be done in this way. So in this case we need to replace an element with the same id, if exists, or to insert 
+  * "replace": replace whole object.
+* `transform` Array of ordered transformations. Each transform receives { data, source, target } and modifies the data type or do some operation on it (e.g. a intermediate request, like in the case of 'zoom to features' that should invoke the WPS to calculate bbox).
 
-### 1.2 Contract, event triggers
+> [!note] 
+> For upsert, also delete of the widget and so interaction should be considered. On widget removal interactions need to be removed, and some data may need to e removed (e.g. filter applied in upsert mode). This should be considered during development. A possible solution can be to use an object like `dependencies` that is generated on the fly. But this can apply only on widgets, not on layer. So clean-up policy for map will need anyway to be done. This makes evident that this is the policy that should be used also on widgets.
+
+### 1.2 Example implementation
 
 When an interaction is registered to at least one target, the application will emit on the eventevent an `INTERACTION_EVENT` action on redux. Like this: 
 
@@ -124,17 +126,25 @@ When an interaction is registered to at least one target, the application will e
 {
   "type": "INTERACTION_EVENT",
   "payload": {
+    "traceId": "1234-asddfgf" // uniquely generated trace-id on event trigger. This can be used if we need to prevent loops.
     "eventType": "viewportChange",
     "dataType": "BBOX_COORDINATES",
     "data": { "minx": 1, "miny": 2, "maxx": 3, "maxy": 4, "crs": "EPSG:3857" }, // effective payload
     "sourceNodePath": "widgets['w-id'].maps['map-1-id']",
-    "extra": { "zoom": 12, "scale": 5000 } // extra information, if needed
+    "extra": { "zoom": 12, "scale": 5000, "originTraceId": "uuid-v4" } // extra information, if needed
   }
 }
 ```
 
-This will translate into propert "WIDGET_UPDATE" ( OR `CHANGE_LAYER_PROPERTIES` or whatever) by a dedicated epic.
-The event should be triggered by the widget itself. 
+The event should can be triggered by the widget itself and can be triggered by:
+- changing a property (e.g. viewport change, filter change)
+- user inserts something (click on zoom to Viewport)
+
+This will translate into propert "WIDGET_UPDATE" ( OR `CHANGE_LAYER_PROPERTIES` or whatever) by a dedicated epic that:
+- Monitors the interactions array, collecting and listening for the events.
+- On each `INTERACTION_EVENT`, find the interactions that involve the event triggered (By source path and type). For each interaction found dispatches the proper actions.
+    - on the widgets --> and so change widget proprties.
+    - on the map --> and so trigger the proper events on layers
 
 ### 1.3 Canonical lists
 
@@ -151,27 +161,26 @@ Here a list of examples of possible datatypes to be triggered. During developmen
 - OBJECT_ARRAY: { values: [{prop1: value1, prop2: value2 ] } // ths have to be defined well, probably for multi-selection in dyn filter.
 - FEATURE → { properties, geometry }
 - FEATURE_ARRAY → { features: [] }
-
-(future) DATE, DATETIME
+- (future) DATE, DATETIME
 
 ##### 1.3.2 `events`
 
 Here a list of examples of possible events to be triggered. During development we will define them definitevely.
 
 - Map: viewportChange (BBOX_COORDINATES), centerChange (POINT), zoomChange (NUMBER), featureClick (FEATURE)
-- (future) Chart: traceClick (FEATURE or properties), traceFilterChange (STRING_ARRAY/STRING)
-- Table: quickFilterChange (STRING or STRING_ARRAY), zoomClick (FEATURE)
+- (future) Chart: traceClick (FEATURE or properties), layerFilterChange (LAYER_FILTER)
+- Table: layerFilterChange (LAYER_FILTER), zoomClick (FEATURE)
 - Legend: visibilityToggle (LAYER_FILTER or layerId + visible boolean) <-- to evaluate how to implement connection with legend
 - DynamicFilter: (sub-section) selectionChange (FEATURE_ARRAY, FEATURE, STRING_ARRAY, STRING), depending on the type. >> TODO: decide if we can rely always on ARRAY in any case (e.g. using transformations in case of needing or what).
 
 #### 1.3.4 `targetType` examples
 
 - zoomToViewport (expects BBOX_COORDINATES, mode update) >> IN CASE OF FILTER on table that generates a zoom to feature, we have transformation.
-- applyFilter (expects LAYER_FILTER, mode upsert)
+- viewportFilter (extect BBOX_COORDINATES)
+- applyFilter (expects LAYER_FILTER, mode upsert, with **LAYER** corrispondence)
+
 - changeCenter (POINT)
 - changeZoom (NUMBER)
-- toggleLayerVisibility (expects { layerId, visible }) >> TODO: decide if needed or not.
-- highlightFeature (FEATURE)
 
 ### 2. Metadata
 
@@ -400,12 +409,45 @@ Here the root in case of map
 }
 ```
 
-#### 2.6 List of dataTypes
+#### 2.6 Metadata tree generator 
 
-- `viewport` or `bbox` TBD
-- `mapstoreFilter`
-- `string`, `number`, `string[]`, `number[]` (probably not used...)
-- future: `date`, `datetime`...
+There should be a `interactionMetadataTreeSelector` that takes the application state and generates the metadata tree. 
+Because this structure can be very big, it should be properly memorized using the selectors. 
+Moreover, in order to avoid to have a unique big function that hardcodes the behaviors, it should be break in pieces properly tested and reusable.
+
+The ideal is to make it pluggable, but for the moment lets be limited to having it defined statically. 
+
+E.g. 
+```
+function generateWidgetMetadataTree(widget, widgetRegistry) {
+    if(widgetRegistry?.[widget.type]?.interactionMetadataTreeGenerator) {
+         return widgetRegistry?.[widget.type]?.interactionMetadataTreeGenerator(widget);
+    }
+    }
+}
+function generateWidgetsMetataTree(widgets) {
+    const collection = { 
+       type: 'collection', 
+       name: 'widgets', 
+       children: widgets.map(w => generateWidgetMetadataTree() };
+    ;
+}
+function generateInteractionMetadataTree(state, {pluginsRegistry, widgetRegistry} ) { // widgetRegistry can contain specific implementations of tree generation by type.
+   const root = { type: 'element', name: 'root', children: [] };
+   let map = undefined;
+   let widgets = undefined;
+   if (state.map && hasMapPlugin(plugins)) {
+         map = generateMapMetadataTree(state.map, pluginsRegistry);
+         // add map to root
+    }; 
+    if (hasWidgets && hasWidgetsPlugin(plugins) {
+         widgets = generateWidgetsMetataTree(state.widgets, widgetsRegistry); 
+         // add widgets too root
+   }
+     
+```    
+
+
 
 #### 2.7 Events and targets by widget
 
@@ -482,7 +524,8 @@ Here a draft on how the tree can be implemented (**TBC**).
                             "targetType": "applyFilter",
                             "expectedDataType": "LAYER_FILTER",
                             "constraints": {
-                                "layer": { "name": "topp:states" }
+                                "layer": {"name": "topp:states", "url": "https://demo.mapstore.org/geoserver/wfs"} 
+                                
                             },
                             "mode": "upsert"
                         },
@@ -500,7 +543,7 @@ Here a draft on how the tree can be implemented (**TBC**).
 
 ```
 
-#### Map Widget
+#### 2.7.2 Map Widget
 
 Map Widget contains many maps, so basically the shape is the same. 
 
@@ -525,7 +568,7 @@ Map Widget contains many maps, so basically the shape is the same.
 }
 ```
 
-#### Legend widget
+#### 2.7.3 Legend widget
 
 Legend widget is a special case. It NEEDS to have to be connected to a widget and the widget will connect directly to the state of this  widget that will be configured on legend widget creation.
    - when connected always receives also information from map ( `resolution/scale`, `bbox`, `layers`...)
@@ -584,34 +627,60 @@ So the chart will be something like
 }
 ```
 
-An effective connection example 
+#### 2.7.4 Table widget
 
-#### Transformations
+The table widget has actually only one table. It can trigger the events of filter change and zoomToFeature.
+old quickfilters will be transformed into a filter change.
 
-A transformation can be a list of possible conversions. 
-
-##### 2.8 DataTypes
-
-
-
-Example definition:
-
-```json
+```
 {
-   name: 'box-to-filter',
-   inputDataType: 'bbox',
-   outputDataType: 'filter',
-   parameters: [{ name: 'geometryAttributeName', type: "string"}]
+      "type": "element",
+      "id": "widget-123-4556",
+      "title": "My table", 
+      "icon": "table",
+      "interactionMetadata": {
+        "events": [
+            { 
+                "eventType": "filterChange", 
+                "dataType": "LAYER_FILTER", 
+                "layer": {"name": "topp:states", "url": "https://demo.geo-solutions.it/geoserver/wfs"} 
+            },
+            { 
+                "eventType": "zoomToFeature", 
+                "dataType": "FEATURE",
+                "layer": {"name": "topp:states", "url": "https://demo.geo-solutions.it/geoserver/wfs"} 
+            }
+        ],
+        "targets": [
+            {
+                "targetType": "applyFilter",
+                "expectedDataType": "LAYER_FILTER",
+                "targetProperty": "dependencies.filters",
+                "constraints": {
+                    "layer": {"name": "topp:states", "url": "https://demo.geo-solutions.it/geoserver/wfs"} 
+                },
+                "mode": "upsert"
+            },
+            {
+                "targetType": "filterByViewport",
+                "targetProperty": "dependencies.viewports",
+                "expectedDataType": "BBOX_COORDINATES",
+                "mode": "upsert"
+            }
+        ]
+    }
 }
 ```
 
--`bbox_to_filter`: Actually we can trasform a bbox in a filter, given that: 
-    - the projection is well defined (should be propagated in the event object)
-    - the target element has a geometry to filter with.
+> [!note]
+> In this case we can notice several particular things that have to be managed.
+> 1. The layer must match to apply events. This means that the UI should propose only the target filters that use the same layer (or that have a proper transformation).
+> 2. The tool emits and receives filters. Of course in the UI we should deny to apply events when source and target path are the same.
+> 3. The tool has an additional filter as viewport. The emitted filter must contain also the viewport filter.
+> 4. The filter is in mode `upsert`. This means that the source data must have an ID that allows to properly update or insert, depending on the presence of the old filter.
+> 5. The interaction that filter the layer on the filter change can be applied to the target `layer` of a map. Anyway the zoom is an additional interaction that needs a transformation.
 
-From the UI we can input the parameters. If possible, from the target layer attributes, we can automatically deduce the geom type.
-
-### Dynamic filter
+#### 2.7.5 Dynamic filter
 
 This implementation will be developed to provide the user the possibility to use a `dynamicFilter` widget that allows the user to do some selection and apply the effects. 
 
@@ -621,7 +690,49 @@ The dynamic filter will emit
 - multiple values (string[], number[]).
 
 Is always necessary to apply a transformation in this case. From the UI, depending on the target element (e.g. a layer), we can apply a filter to the layer and the value will need to be used as a 
-Furure changes may allow to toggle some layer visibility or something else
+Furure changes may allow to toggle some layer visibility or something else.
+
+#### 2.8 Transformations
+
+A transformation can be a list of possible conversions. 
+
+Example definition:
+
+```json
+{
+   name: 'layer-filter-to-bbox',
+   inputDataType: 'LAYER_FILTER',
+   outputDataType: 'BBOX_COORDINATES',
+   parameters: [{ name: 'geometryAttributeName', type: "string"}]
+}
+```
+
+-`'layer-filter-to-bbox'`: Actually we can trasform layer into a bbox, by invoking the WPS.
+
+### 3 Building the UI
+
+Given the layer of interaction metadata, for a given widget or tool, we can derive the list of events emitted. From the same tree, we can find: 
+- the targets that can receive the event because of the same data type.
+- the targets that can receive the evente because of the same data type after an available transformation. In the case we need a UI for the proper transformation.
+
+Typically the interactions UI is a tree of type
+
+Here an example for the table widget on `topp:states`.
+```
+> When filter changes
+   > 🗺️ Map Widget
+     > Map 1 
+      > Zoom to feature   '⚙️' '🔌'
+      > Layers 
+        > "States"  
+           > Filter Layer      '🔌'
+```
+
+
+In the case of main map as source of event, we need to design the proper interface to bind this particular behavior.
+Maybe it is possible to make it configurable:
+- From target widget (to make the configuration easier and less convolute)
+- From map settings (as a possible alternative).
 
 ### 4. Backward comaptibility
 
