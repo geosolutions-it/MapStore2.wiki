@@ -734,10 +734,12 @@ Here an example for the table widget on `topp:states`.
      > Map 1 
       > Zoom to feature       '🔌'
 ```
+
 In case it need a con figuration '⚙️' should be added. Clicking on it, you can insert in the node the configuration to add to the binding.
 
 E.g. on dynamic filter 
 
+```
 > Tool 1: On selection
    > 🗺️ Map Widget
      > Map 1 
