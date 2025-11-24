@@ -67,16 +67,16 @@ graph LR
     W1["Widget A (Emitter)"]
     W2["Widget B (Receiver)"]
     L1["Map Layer C (Receiver)"]
-    F1["Quick Filter D (Receiver)"]
+    F1["Chart trace D (Receiver)"]
 
     %% Event Bus
-    EB["Event Bus"]
+    EB["Event Bus (forwards interaction events to all the listeners triggering the proper action)"]
 
     %% Event flow
-    W1 -->|FILTER_CHANGED| EB
-    EB --> W2
-    EB --> L1
-    EB --> F1
+    W1 -->|INTERACTION_EVENT(Filter Layer)| EB
+    EB -->|ZOOM_TO_FEATURES| W2
+    EB -->|FILTER_LAYER| L1
+    EB -->|FILTER_LAYER| F1
 ```
 
 # Proposal
