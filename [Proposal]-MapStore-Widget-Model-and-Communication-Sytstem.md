@@ -64,16 +64,16 @@ Core Architectural Components
 ```mermaid
 graph LR
     %% Widgets and Layers
-    W1["Widget A (Emitter)"]
-    W2["Widget B (Receiver)"]
-    L1["Map Layer C (Receiver)"]
+    W1["Table widget T (Emitter)"]
+    W2["Map widget M (Receiver)"]
+    L1["Map Layer L (Receiver)"]
     F1["Chart trace D (Receiver)"]
 
     %% Event Bus
     EB["Event Bus (forwards interaction events to all the listeners triggering the proper action)"]
 
     %% Event flow
-    W1 -->|INTERACTION_EVENT(Filter Layer)| EB
+    W1 -->|INTERACTION_EVENT| EB
     EB -->|ZOOM_TO_FEATURES| W2
     EB -->|FILTER_LAYER| L1
     EB -->|FILTER_LAYER| F1
