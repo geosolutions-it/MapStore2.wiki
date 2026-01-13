@@ -8,6 +8,7 @@ The MapStore Project Steering Committee governs the MapStore project by (e.g.) v
 * Tobia Di Pisa (**email:** tobia.dipisa@geosolutionsgoup.com **github:** https://github.com/tdipisa)
 * Lorenzo Natali (**email:** lorenzo.natali@geosolutionsgroup.com **github:** https://github.com/offtherailz)
 * Matteo Velludini (**email:** matteo.velludini@geosolutionsgroup.com **github:** https://github.com/MV88)
+* Giovanni Allegri (**email:** giovanni.allegri@geosolutionsgroup.com **github:** https://github.com/giohappy)
 
 ## Former Members
 
