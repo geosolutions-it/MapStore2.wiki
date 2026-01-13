@@ -2,7 +2,7 @@ The MapStore Improvement Proposal (MIP) process is designed to manage significan
 
 This process ensures that all major updates align with MapStore's goals and maintain high standards of quality. Contributions from the community are encouraged and valued.
 
-MIPs are tracked by Github issue with MIP label assigned as described in the related [MIP section](https://github.com/geosolutions-it/MapStore2/wiki/Contributing-to-MapStore#proposing-large-contributions-the-role-of-mapstore-improvement-proposals) of the MapStore contributing rules  
+MIPs are tracked by Github issue with MIP label assigned as described in the related [MIP section](https://github.com/geosolutions-it/MapStore2/wiki/Contributing-to-MapStore#proposing-large-contributions-the-role-of-mapstore-improvement-proposals) of the MapStore contributing rules. An issue template is available for this. 
 
 ## Old and/or rejected MIPs 
 - [Filtering system](https://github.com/geosolutions-it/MapStore2/wiki/%5BProposal%5D-:-Filtering-system)
