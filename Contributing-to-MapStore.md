@@ -85,7 +85,7 @@ The voting process works as follows:
 * Any PSC member who votes “-1” against a proposal must provide a reasonable explanation as to why.
 * Any PSC member who votes “-1” against a proposal has a limited time to provide constructive feedback as to how their -1 vote can be addressed.
 
-  The GSIP author must incorporate any reasonable feedback into the proposal.
+  The MIP author must incorporate any reasonable feedback into the proposal.
 
   The PSC member who voted “-1” must consider whether their feedback has been addressed and whether they wish to change their vote.
 4. Voting results:
@@ -97,7 +97,7 @@ The voting process works as follows:
 * Successful: No -1 votes against it, or
 * Unsuccessful: No +1 votes for it.
 
-5. A GSIP is accepted if it receives:
+5. A MIP is accepted if it receives:
 * at least 30% “+1” votes, and
 * no “-1” votes (or all feedback from any “-1” votes has been addressed and any “-1” voters have changed their votes)
 
