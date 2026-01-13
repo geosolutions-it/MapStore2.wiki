@@ -39,7 +39,7 @@ PSC Chair is nominated following the same procedures as PSC members.
 
 If you find you cannot make meetings for a month or two, or have been unable to vote on proposals, by all means step aside. Thank you so much for your time, if you want to groom a successor and then nominate them that is cool, but the nomination process still applies.  
 
-If we do not hear from you for six months we will assume you lost, send out a search party and nominate your replacement.  
+If we do not hear from you for six months, we assume you are unable to attend and a replacement will be appointed.
 
 That is to say, status on PSC is lost if not active at all in a two month period of time.  Of course you can come back on to the PSC if you become active again, but a new nomination procedure will be needed.  
 
@@ -105,7 +105,7 @@ Long term project management. Duties include:
 
 #### Project Policies
 
-The PSC is responsible for defining project policies and practiced. Examples include:
+The PSC is responsible for defining project policies and practices. Examples include:
  
  - Development Practices:
    - Code Reviews
