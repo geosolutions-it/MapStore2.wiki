@@ -1,4 +1,4 @@
-Welcome to the MapStore organizational system. As with any open source project, we start with people. The MapStore Project Steering Committee governs the MapStore project by (e.g.) voting on project policies. 
+Welcome to the MapStore organizational system. As with any open source project, we start with people. The **MapStore Project Steering Committee** governs the MapStore project by (e.g.) voting on project policies. 
 
 ## Summary
 
