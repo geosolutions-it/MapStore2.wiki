@@ -61,13 +61,13 @@ The primary role of the PSC is to make decisions relating to project management.
 
 A MapStore Improvement Proposals (MIP) is needed for any action that:
 
-  * Please refer to rules reported in the [Proposing Large Contributions](https://github.com/geosolutions-it/MapStore2/wiki/Contributing-to-MapStore#proposing-large-contributions-the-role-of-mapstore-improvement-proposals) section of this WIKI
+- Please refer to rules reported in the [Proposing Large Contributions](https://github.com/geosolutions-it/MapStore2/wiki/Contributing-to-MapStore#proposing-large-contributions-the-role-of-mapstore-improvement-proposals) section of this WIKI
 
 ### Snap Decisions
 
 A MIP proposal is NOT needed for:
 
-* Please refer to rules reported in the [Proposing small contributions](https://github.com/geosolutions-it/MapStore2/wiki/Contributing-to-MapStore#proposing-small-contributions) section of this WIKI
+- Please refer to rules reported in the [Proposing small contributions](https://github.com/geosolutions-it/MapStore2/wiki/Contributing-to-MapStore#proposing-small-contributions) section of this WIKI
 
 ## Responsibilities
 
@@ -80,7 +80,7 @@ Responsibilities of PSC members fall into the following categories:
 
 Day to day project management. Duties include:
 
-#### Mailing List Participation**
+#### Mailing List Participation
 
 PSC members are expected to be active on both the MapStore User and the MapStore Dev mailing lists, subject to open-source mailing list etiquette of course.
 
