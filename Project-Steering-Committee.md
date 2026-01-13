@@ -44,10 +44,7 @@ If we do not hear from you for six months we will assume you lost, send out a se
 That is to say, status on PSC is lost if not active at all in a two month period of time.  Of course you can come back on to the PSC if you become active again, but a new nomination procedure will be needed.  
 
 ### Bootstrapping
-
-First a chair is chosen by the current group of "active" committers. The Chair is then removed from the nominee list.
-
-Everyone on the email lists gets 5 votes for PSC,. Once the list is accepted by those nominated, a volunteer will privately gather the votes posting the results. The 7 nominees receiving the most 5 votes will be selected as the PSC.
+The PSC begins with MapStore "active" founders. First a chair is chosen by the current PSC group of "active" members. The Chair is then removed from the nominee list.
 
 ### Dissolution of PSC
 
