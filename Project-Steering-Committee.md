@@ -52,7 +52,7 @@ Every time a Chair should be elected, a nominee list is collected and presented 
  
 ### Dissolution of PSC
 
-If there are no suitable replacements, the PSC can decide to go down in number.  If the number of active PSC members drops below 5, however, more people need to be included to reach the minimum limit for a valid PSC.
+If there are no suitable replacements, the PSC **can** decide to go down in number to maintain an odd number of participants. If the number of active PSC members drops below 5, however, more people need to be included to reach the minimum limit for a valid PSC.
 
 ## Process
 
