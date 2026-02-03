@@ -125,4 +125,4 @@ The PSC is responsible for defining project policies and practices. Examples inc
  - Release Procedures:
    - Frequency 
    - Version numbering
-   - Stable vs Maintenance vs R&D
+   - Stable vs Maintenance vs R&D (Research & Development)
