@@ -35,6 +35,8 @@ Nominated PSC members must receive a majority of +1 vote's from the PSC, and no 
 
 PSC Chair is nominated following the same procedures as PSC members.
 
+PSC membership nominations should be notified and collected via the PSC mailing list: [mapstore-psc@geosolutionsgroup.com](mailto:mapstore-psc@geosolutionsgroup.com).  
+
 ### Stepping Down
 
 If you find you cannot make meetings for a month or two, or have been unable to vote on proposals, by all means step aside. Thank you so much for your time, if you want to groom a successor and then nominate them that is cool, but the nomination process still applies.  
