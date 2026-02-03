@@ -92,9 +92,9 @@ It is a requirement that all PSC members maintain good public visibility with re
 
 **Note:** Our community is subject to both a responsible disclosure policy and a code of conduct; this is the responsibility of all participants and is not limited to the PSC.
 
-#### Monthly Video Meeting Attendance
+#### Bimonthly Video Meeting Attendance
 
-PSC members are encouraged to attend monthly meetings. Of course this is not always possible due to various reasons. If known in advance that a member cannot attend a meeting it is polite to email the PSC's list in response to the meeting reminder. No reason need to be given for not attending the meeting.
+PSC members are encouraged to attend bimonthly meetings. Of course this is not always possible due to various reasons. If known in advance that a member cannot attend a meeting it is polite to email the PSC's list in response to the meeting reminder. No reason need to be given for not attending the meeting.
    
 Meetings are a chance to quickly discuss project activities, review difficult pull requests and cut down on email.
 
