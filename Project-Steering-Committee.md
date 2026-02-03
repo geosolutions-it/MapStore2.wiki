@@ -62,9 +62,16 @@ The primary role of the PSC is to make decisions relating to project management.
 
 A MapStore Improvement Proposals (MIP) is needed for any action that implies [large contributions](https://github.com/geosolutions-it/MapStore2/wiki/Contributing-to-MapStore#proposing-large-contributions-the-role-of-mapstore-improvement-proposals).
 
+The mailing list can be always used to know if a contribution necessarily requires a MIP. The PSC can intervene also for this purpose and, in case of doubts, this is always the preferred way to go.
+
 ### Snap Decisions
 
-A MIP proposal is NOT needed for [proposing small contributions](https://github.com/geosolutions-it/MapStore2/wiki/Contributing-to-MapStore#proposing-small-contributions).
+A MIP proposal is NOT needed for [proposing small contributions](https://github.com/geosolutions-it/MapStore2/wiki/Contributing-to-MapStore#proposing-small-contributions). For example are involved:
+
+- Small improvements to specific tools or functionalities 
+- A bug fix that doesn’t rework anything substantially
+- Documentation improvements or fixes
+- any other contribution that doesn’t rework anything substantially
 
 ## Responsibilities
 
