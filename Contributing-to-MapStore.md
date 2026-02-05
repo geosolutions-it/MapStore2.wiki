@@ -66,7 +66,7 @@ please consider submitting another pull request with the corresponding [document
 ### Proposing Large Contributions: the role of MapStore Improvement Proposals
 If someone is thinking to propose a  change to MapStore that is particularly destabilizing or far-reaching, a MapStore Improvement Proposal (MIP) is required. MIP are tracked github issues and provide an opportunity for PSC members and users alike to provide feedback about the design of a proposed feature or architectural change. The proposal should be iteratively edited in response to community feedback.
 
-To upgrade an issue to a MIP, an active PSC memeber should give the ticket the 'MIP' label in the issue tracker, and announce the issue on the developer mailing list.  If a ticket has a MIP label, its resulting work can't be committed unless it also has the 'Approved' label. To be approved, it must pass community vote (see below). When a MIP is announced, PSC members should review and provide feedback in the issue comments. 
+To upgrade an issue to a MIP, an active PSC memeber should give the ticket the 'MIP' label in the issue tracker, and announce the issue on the developer mailing list.  If a ticket has a MIP label, its resulting work can't be committed unless it also has the 'MIP Approved' label. To be approved, it must pass community vote (see below). When a MIP is announced, PSC members should review and provide feedback in the issue comments. 
 
 If a user would like to submit a MIP, they are welcome to write it as a ticket but should find an active PSC member willing to promote it to MIP status.
 
