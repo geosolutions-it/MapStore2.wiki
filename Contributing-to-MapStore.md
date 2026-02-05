@@ -68,7 +68,7 @@ If someone is thinking to propose a  change to MapStore that is particularly des
 
 To upgrade an issue to a MIP, an active PSC memeber should give the ticket the 'MIP' label in the issue tracker, and announce the issue on the developer mailing list.  If a ticket has a MIP label, its resulting work can't be committed unless it also has the 'MIP Approved' label. To be approved, it must pass community vote (see below). When a MIP is announced, PSC members should review and provide feedback in the issue comments. 
 
-If a user would like to submit a MIP, they are welcome to write it as a ticket but should find an active PSC member willing to promote it to MIP status.
+If users would like to submit a MIP, they are welcome to write it as a ticket but they should find an active PSC member willing to promote it to MIP status. For this reason, we recommend to use the mailing list to start a discussion before raising a MIP.
 
 The voting process works as follows:
 
