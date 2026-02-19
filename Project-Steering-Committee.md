@@ -55,7 +55,7 @@ The PSC begins with MapStore "active" founders. First a chair is chosen by the c
 
 Every time a Chair should be elected, a nominee list is collected and presented by the old Chair. The new PSC Chair is nominated following the aforementioned procedures. 
 
-A chair is in charge for 1 year, then a new Chair will be voted by following the same procedures. The same Chair cannot be nominated more than two consecutive times to allow turnover.
+A chair is in charge for 1 year, then a new chair need to be elected following the same procedure. The same Chair cannot be nominated more than two consecutive times to allow turnover.
 
 Chair is always responsible to moderate and coordinate PSC activities (e.g. meetings, votes etc.). 
  
