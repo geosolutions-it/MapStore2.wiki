@@ -18,7 +18,7 @@ Turnover is allowed and expected to accommodate people only able to become activ
 * Matteo Velludini (**email:** matteo.velludini@geosolutionsgroup.com **github:** https://github.com/MV88)
 * Giovanni Allegri (**email:** giovanni.allegri@geosolutionsgroup.com **github:** https://github.com/giohappy)
 
-Current PSC Chair: Tobia Di Pisa
+**Current PSC Chair:** Tobia Di Pisa
 
 Former Members
 --------------
