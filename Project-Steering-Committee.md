@@ -12,11 +12,14 @@ Turnover is allowed and expected to accommodate people only able to become activ
 
 ## Current PSC members
 
-* Stefano Bovio (**email:** stefano.bovio@geosolutionsgroup.com **github:** https://github.com/allyoucanmap)
-* Tobia Di Pisa (**email:** tobia.dipisa@geosolutionsgoup.com **github:** https://github.com/tdipisa)
-* Lorenzo Natali (**email:** lorenzo.natali@geosolutionsgroup.com **github:** https://github.com/offtherailz)
-* Matteo Velludini (**email:** matteo.velludini@geosolutionsgroup.com **github:** https://github.com/MV88)
-* Giovanni Allegri (**email:** giovanni.allegri@geosolutionsgroup.com **github:** https://github.com/giohappy)
+| Members                 | Company      | Email                                  | Github                          |
+| ----------------------- | ------------ | -------------------------------------- | ------------------------------- |
+| Giovanni Allegri        | GeoSolutions | giovanni.allegri@geosolutionsgroup.com | https://github.com/giohappy     |
+| Stefano Bovio           | GeoSolutions | stefano.bovio@geosolutionsgroup.com    | https://github.com/allyoucanmap |
+| Tobia Di Pisa           | GeoSolutions | tobia.dipisa@geosolutionsgoup.com      | https://github.com/tdipisa      |
+| Lorenzo Natali          | GeoSolutions | lorenzo.natali@geosolutionsgroup.com   | https://github.com/offtherailz  |
+| Jonas Naursgaard Jensen | Nordiq       | JNA@nordiq-group.dk                    | https://github.com/jna4k        |
+| Matteo Velludini        | GeoSolutions | matteo.velludini@geosolutionsgroup.com | https://github.com/MV88         |
 
 **Current PSC Chair:** Tobia Di Pisa
 
