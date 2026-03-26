@@ -2,9 +2,9 @@
 
 | Version     | Release Date | MapStore Services Version | Http-Proxy Version |   GeoStore Version    | Mapfish Print Version | Delay            |
 | ----------- | ------------ | ------------------------- | ------------------ | --------------------- | --------------------- | ---------------- |                  
-|v2026.01.00  | March 25     |          1.11.0           |        [1.5.0](https://github.com/geosolutions-it/http-proxy/releases/tag/v1.5.0)      |         2.5.0         |          [2.4.0](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.4.0)        |   **April 1**               |
-|v2026.01.01  | April 29     |          1.11.1           |        [1.5.0](https://github.com/geosolutions-it/http-proxy/releases/tag/v1.5.0)       |         2.5.1*        |          [2.4.0](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.4.0)       |                  |
-|v2026.01.02  | May 27       |          1.11.2           |        [1.5.0](https://github.com/geosolutions-it/http-proxy/releases/tag/v1.5.0)       |         2.5.2*        |          [2.4.0](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.4.0)       |                  |
+|v2026.01.00  | March 25     |          1.11.0           |        [1.5.0](https://github.com/geosolutions-it/http-proxy/releases/tag/v1.5.0)      |         2.5.0         |          [2.3.4](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.3.4)        |   **April 1**               |
+|v2026.01.01  | April 29     |          1.11.1           |        [1.5.0](https://github.com/geosolutions-it/http-proxy/releases/tag/v1.5.0)       |         2.5.1*        |          [2.3.4](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.3.4)       |                  |
+|v2026.01.02  | May 27       |          1.11.2           |        [1.5.0](https://github.com/geosolutions-it/http-proxy/releases/tag/v1.5.0)       |         2.5.2*        |          [2.3.4](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.3.4)       |                  |
 |v2026.02.00  | July 1       |          1.12.0           |        1.6.0*      |         2.7.0*        |          2.5.0*       |                  |
 |v2026.02.01  | August 5     |          1.12.1           |        1.6.0*      |         2.7.1*        |          2.5.0*       |                  |
 |v2026.02.02  | September 2  |          1.12.2           |        1.6.0*      |         2.7.2*        |          2.5.0*       |                  |
