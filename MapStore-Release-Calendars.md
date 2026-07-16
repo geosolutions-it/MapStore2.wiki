@@ -9,9 +9,9 @@
 |v2026.02.00  | July 1       |          1.12.0           |        1.6.0       |         2.6.0        |          [2.3.5](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.3.5)    |     **22 Jul**                |
 |v2026.02.01  | August 5     |          1.12.1           |        1.6.0      |         2.6.1         |          [2.3.5](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.3.5)       |     **26 Aug**             |
 |v2026.02.02  | September 2  |          1.12.2           |        1.6.0      |         2.6.2*        |          [2.3.5](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.3.5)       |      **23 Sept**            |
-|v2026.03.00  | October 7    |          1.13.0           |        1.5.0*      |         2.7.0*        |          2.5.0*       |      **28 Oct**            |
-|v2026.03.01  | November 11  |          1.13.1           |        1.5.0*      |         2.7.1*        |          2.5.0*       |       **2 Dec**           |
-|v2026.03.02  | December 9   |          1.13.2           |        1.5.0*      |         2.7.2*        |          2.5.0*       |       **13 Jan 2026**           |
+|v2026.03.00  | October 7    |          1.13.0           |        1.7.0      |         2.7.0*        |          2.5.0*       |      **28 Oct**            |
+|v2026.03.01  | November 11  |          1.13.1           |        1.7.0      |         2.7.1*        |          2.5.0*       |       **2 Dec**           |
+|v2026.03.02  | December 9   |          1.13.2           |        1.7.0      |         2.7.2*        |          2.5.0*       |       **13 Jan 2026**           |
 
 *Release number not yet established
 
