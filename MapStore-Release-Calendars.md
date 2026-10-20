@@ -17,7 +17,6 @@
 | Version     | Release Date | MapStore Services Version | Http-Proxy Version |   GeoStore Version    | Mapfish Print Version | Delay            |
 | ----------- | ------------ | ------------------------- | ------------------ | --------------------- | --------------------- | ---------------- | 
 |v2025.02.03  | April 2026   |          1.10.3           |        1.5.0       |         2.4.0         |          2.3.4        |                  |     
-|v2025.02.04  | October 2026 |          1.10.4           |        1.5.0       |         2.4.1         |          2.3.4        |                  |
 |v2026.02.03  | October 2026 |          1.12.3           |        1.6.0       |         2.6.2         |          2.3.5        |                  |
 
 *Release number not yet established
