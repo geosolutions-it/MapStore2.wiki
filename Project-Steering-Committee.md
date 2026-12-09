@@ -16,7 +16,7 @@ Turnover is allowed and expected to accommodate people only able to become activ
 | ----------------------- | ------------ | -------------------------------------- | ------------------------------- |
 | Giovanni Allegri        | GeoSolutions | giovanni.allegri@geosolutionsgroup.com | https://github.com/giohappy     |
 | Stefano Bovio           | GeoSolutions | stefano.bovio@geosolutionsgroup.com    | https://github.com/allyoucanmap |
-| Tobia Di Pisa           | GeoSolutions | tobia.dipisa@geosolutionsgoup.com      | https://github.com/tdipisa      |
+| Tobia Di Pisa           | GeoSolutions | tobia.dipisa@geosolutionsgroup.com     | https://github.com/tdipisa      |
 | Lorenzo Natali          | GeoSolutions | lorenzo.natali@geosolutionsgroup.com   | https://github.com/offtherailz  |
 | Jonas Naursgaard Jensen | Nordiq       | JNA@nordiq-group.dk                    | https://github.com/jna4k        |
 | Matteo Velludini        | GeoSolutions | matteo.velludini@geosolutionsgroup.com | https://github.com/MV88         |
