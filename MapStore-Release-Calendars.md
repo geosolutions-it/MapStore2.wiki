@@ -1,20 +1,20 @@
 # Release Calendar 2026
 
-| Version     | Release Date | MapStore Services Version | Http-Proxy Version |   GeoStore Version    | Mapfish Print Version | Delay            |
-| ----------- | ------------ | ------------------------- | ------------------ | --------------------- | --------------------- | ---------------- |      
-|v2026.01.00  |              |                           |                    |                       |                       |                  |
-|v2026.01.00  |              |                           |                    |                       |                       |                  |
-|v2026.01.00  |              |                           |                    |                       |                       |                  |
-|v2026.01.00  |              |                           |                    |                       |                       |                  |
-|v2026.01.00  |              |                           |                    |                       |                       |                  |
-|v2026.01.00  |              |                           |                    |                       |                       |                  |
-|v2026.01.00  |              |                           |                    |                       |                       |                  |
-|v2026.01.00  |              |                           |                    |                       |                       |                  |
-|v2026.01.00  |              |                           |                    |                       |                       |                  |
+| Version              | Release Date | Mapfish Print Version | Delay            |
+| -------------------- | ------------ | --------------------- | -------------    |     
+|v2.9.0 (v2027.01.00)  | Feb 24       |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |  
+|v2.9.1 (v2027.01.01)  | March 24     |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |   
+|v2.9.2 (v2027.01.02)  | April 21     |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |  
+|v2.10.0 (v2027.02.00)  | May 26      |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |  
+|v2.10.1 (v2027.01.01)  | June 23     |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |   
+|v2.10.2 (v2027.01.02)  | July 21     |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |  
+|v2.11.0 (v2027.03.00)  | Sept 22     |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |  
+|v2.11.1 (v2027.01.01)  | October 26  |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |   
+|v2.11.2 (v2027.01.02)  | November 24 |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |  
 
 *Release number not yet established
 
-## Scheduled maintenance releases
+## Scheduled maintenance releases 2027
 
 | Version     | Release Date | MapStore Services Version | Http-Proxy Version |   GeoStore Version    | Mapfish Print Version | Delay            |
 | ----------- | ------------ | ------------------------- | ------------------ | --------------------- | --------------------- | ---------------- | 
@@ -37,7 +37,7 @@
 
 *Release number not yet established
 
-## Scheduled maintenance releases
+## Scheduled maintenance releases 2026
 
 | Version     | Release Date | MapStore Services Version | Http-Proxy Version |   GeoStore Version    | Mapfish Print Version | Delay            |
 | ----------- | ------------ | ------------------------- | ------------------ | --------------------- | --------------------- | ---------------- | 
