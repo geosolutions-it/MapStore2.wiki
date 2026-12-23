@@ -1,4 +1,4 @@
-# Release Calendar 2026
+# Release Calendar 2027
 
 | Version              | Release Date | Mapfish Print Version | Delay            |
 | -------------------- | ------------ | --------------------- | -------------    |     
