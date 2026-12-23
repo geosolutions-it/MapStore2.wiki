@@ -6,11 +6,11 @@
 |v2.9.1 (v2027.01.01)  | March 24     |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |   
 |v2.9.2 (v2027.01.02)  | April 21     |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |  
 |v2.10.0 (v2027.02.00)  | May 26      |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |  
-|v2.10.1 (v2027.01.01)  | June 23     |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |   
-|v2.10.2 (v2027.01.02)  | July 21     |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |  
+|v2.10.1 (v2027.02.01)  | June 23     |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |   
+|v2.10.2 (v2027.02.02)  | July 21     |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |  
 |v2.11.0 (v2027.03.00)  | Sept 22     |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |  
-|v2.11.1 (v2027.01.01)  | October 26  |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |   
-|v2.11.2 (v2027.01.02)  | November 24 |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |  
+|v2.11.1 (v2027.03.01)  | October 26  |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |   
+|v2.11.2 (v2027.03.02)  | November 24 |   [2.5.3*](https://github.com/mapfish/mapfish-print-v2/releases/tag/release%2F2.5.3)                 |                  |  
 
 *Release number not yet established
 
